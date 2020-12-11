@@ -1,0 +1,12 @@
+
+user = "<the-kids-linux-username>"
+
+mqtt_server = "<your-mqtt-server"
+mqtt_port = 1883
+
+topic_command = "timekpr/command"
+topic_log = "timekpr/log"
+topic_spent = "timekpr/spent"
+topic_left = "timekpr/left"
+
+max_retries = 5
