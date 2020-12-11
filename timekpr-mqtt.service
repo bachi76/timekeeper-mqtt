@@ -1,0 +1,16 @@
+[Unit]
+Description=timekpr-mqtt service
+[Service]
+User=root
+# The configuration file application.properties should be here:
+#change this to your workspace
+WorkingDirectory=/home/bachi/timekpr-mqtt
+#path to executable.
+#executable is a bash script which calls jar file
+ExecStart=/home/bachi/timekpr-mqtt/timekpr-mqtt-run.sh
+SuccessExitStatus=143
+TimeoutStopSec=10
+Restart=on-failure
+RestartSec=5
+[Install]
+WantedBy=multi-user.target
