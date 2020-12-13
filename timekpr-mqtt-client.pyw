@@ -8,15 +8,11 @@ be able to run it in the background.
 
 """
 
-import subprocess
 import time
-import logging
 import traceback
-import sys
 import atexit
 
 import paho.mqtt.client as client
-import paho.mqtt.publish as pub
 import os
 import logging
 
@@ -96,6 +92,8 @@ try:
                 retry_counter = 0
                 logging.info("Master timekeeper is not online - logging out in 30sec...\n")
                 logout(30)
+        else:
+            retry_counter = 0
 
         if status_time_left < 1:
             logging.info("Master says time is over - logging out in 60 sec...\n")
