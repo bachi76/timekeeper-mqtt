@@ -1,3 +1,4 @@
+import os
 import subprocess
 import time
 import logging
@@ -8,13 +9,16 @@ import paho.mqtt.client as client
 
 import config as cfg
 
+dir_path = os.path.dirname(os.path.realpath(__file__))
+logging.basicConfig(filename=dir_path + '/timekpr-mqtt.log', filemode="a", level=logging.INFO)
+
 
 def publish_stats():
     mqttc.publish(cfg.topic_log, "Online", retain=True)
 
     info = userinfo(cfg.user)
-    mqttc.publish(cfg.topic_left, int(int(info['TIME_LEFT_DAY']) / 60))
-    mqttc.publish(cfg.topic_spent, int(int(info['TIME_SPENT_DAY']) / 60))
+    mqttc.publish(cfg.topic_left, int(int(info['TIME_LEFT_DAY']) / 60), retain=True)
+    mqttc.publish(cfg.topic_spent, int(int(info['TIME_SPENT_DAY']) / 60), retain=True)
 
 
 def userinfo(user):
@@ -38,7 +42,8 @@ def userinfo(user):
 
 
 def on_connect(mqttc, obj, flags, rc):
-    print("rc: " + str(rc))
+    logging.info("Connected to MQTT broker.")
+    mqttc.subscribe(cfg.topic_command, 0)
 
 
 def on_message(mqttc, obj, msg):
@@ -54,12 +59,12 @@ def on_message(mqttc, obj, msg):
         time = cmd[2]
         result: subprocess.CompletedProcess = subprocess.run(["timekpra", "--settimeleft", cfg.user, mode, time])
         if result.returncode == 0:  # timekpra doesn't return non-0 when an error happens :-/
-            print("Success!")
+            logging.info("Set time left: {}{}".format(mode, time))
             mqttc.publish(cfg.topic_log, "Success!")
             publish_stats()
 
         else:
-            print("Error!")
+            logging.error("Returncode from payload '{}' was non-zero".format(payload))
             mqttc.publish(cfg.topic_log, "Error!")
 
 
@@ -68,11 +73,13 @@ def on_publish(mqttc, obj, mid):
 
 
 def on_subscribe(mqttc, obj, mid, granted_qos):
-    print("Subscribed: " + str(mid) + " " + str(granted_qos))
-
+    #print("Subscribed: " + str(mid) + " " + str(granted_qos))
+    pass
 
 def on_log(mqttc, obj, level, string):
-    print(string)
+    logging.debug(string)
+
+logging.info("Starting timekpr-mqtt...")
 
 mqttc = client.Client()
 mqttc.on_message = on_message
@@ -83,7 +90,7 @@ mqttc.on_subscribe = on_subscribe
 # mqttc.on_log = on_log
 mqttc.will_set(cfg.topic_log, 'Offline', 0, retain=True)
 mqttc.connect(cfg.mqtt_server, cfg.mqtt_port, 60)
-mqttc.subscribe(cfg.topic_command, 0)
+# Subscribe in on_connect
 
 mqttc.loop_start()
 
@@ -91,6 +98,7 @@ try:
     while True:
         publish_stats()
         time.sleep(60)
+
 
 except Exception as e:
     logging.error(traceback.format_exc())

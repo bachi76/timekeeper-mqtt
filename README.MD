@@ -7,7 +7,6 @@ I've built this mainly for my own needs: Control the total time across multiple 
 This is not exactly a plug-and-play install, you'll need some determination :-).
 
 ## Setup
-
 Install _timekpr-next_ (on the main linux computer only)
 
 `sudo add-apt-repository ppa:mjasnik/ppa
@@ -50,6 +49,10 @@ Install `timekpr-mqtt-client.pyw` as user-started program. For windows use `pyth
 window opening. On Linux, rename it to `.py` and start as usual.
 
 You might want to display the log in `timekpr-mqtt.log` to show status updates to the user.
+
+## Timekpr priorities
+Timekpr's daily time restrictions have priority over the time left: If the user cannot log in
+while Timekpr shows time left, it's likely due to access time restrictions in timekpr.
 
 ## More to do
 There's much to be improved. Multile child accounts for example (I have no need for that). Or commands than just settime.

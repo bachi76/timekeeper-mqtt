@@ -1,0 +1,4 @@
+
+Integrate on Windows:
+https://www.devdungeon.com/content/windows-desktop-notifications-python
+https://www.devdungeon.com/content/run-python-script-windows-service
