@@ -1,1 +1,4 @@
-paho-mqtt
+paho-mqtt~=1.5.0
+rich~=9.6.1
+textdistance~=4.2.0
+pandas~=1.1.5

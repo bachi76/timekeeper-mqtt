@@ -1,0 +1,22 @@
+
+user = "<the-kids-linux-username>"
+
+mqtt_server = "<your-mqtt-server"
+mqtt_port = 1883
+
+topic_command = "timekpr/command"
+topic_log = "timekpr/log"
+topic_spent = "timekpr/spent"
+topic_left = "timekpr/left"
+
+max_retries = 5
+
+# Active trainer modules
+trainers = ['einmaleins', 'english']
+
+# Points needed per additional minute game time
+points_per_minute = 10
+
+# Import config to have the root logger configured
+dir_path = os.path.dirname(os.path.realpath(__file__))
+logging.basicConfig(filename=dir_path + '/../logs/timekpr-mqtt.log', filemode="a", level=logging.INFO)

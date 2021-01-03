@@ -16,7 +16,7 @@ import paho.mqtt.client as client
 import os
 import logging
 
-import config as cfg
+import conf.config as cfg
 
 
 dir_path = os.path.dirname(os.path.realpath(__file__))
