@@ -1,3 +1,8 @@
 venv
 config.py
+trainer/data/*.pickle
+.pytest_cache
+__pycache__
 .idea
+conf/drive-client-key.json
+*.log

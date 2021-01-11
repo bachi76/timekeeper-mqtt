@@ -105,7 +105,11 @@ if __name__ == '__main__':
 		time.sleep(1)
 		scnclr()
 
+		# Load data, run, persist data
+		selected_trainer.load()
 		selected_trainer.run()
+		selected_trainer.persist()
+
 		result: Stat = selected_trainer.stats.last()
 		addtime = round(result.points / cfg.points_per_minute)
 		if result.points > 40:
@@ -128,4 +132,3 @@ if __name__ == '__main__':
 
 		print()
 		Prompt.ask("Drücke <Enter> für Weiter")
-

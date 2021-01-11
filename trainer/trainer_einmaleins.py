@@ -6,36 +6,42 @@ from rich import print
 
 from trainer.quiz_base import QuizBase
 from trainer.stats import Stats, Stat
-
+from trainer.balance import Balance
 
 class Trainer (QuizBase):
 	def __init__(self):
-		super(Trainer, self).__init__()
+		super(Trainer, self).__init__("Einmaleins")
 
 		self.name = "Einmaleins"
 		self.desc = "Schöne ganze Reihen"
 
 		self.series = [3, 4, 6, 7, 8, 9, 11, 12]
-		self.runs = 1
 		self.up_to = 12
 		self.random = False
 		self.error_penalty = 5
+
+		self.balancer = Balance(self.series)
+		self.persisted.append('balancer')
+
+		self.last = None
+
 
 	def run(self):
 
 		start = time.time()
 		errors = 0
 
-		for r in range(0, self.runs):
-			b = random.choice(self.series)
-			for a in range(1, self.up_to + 1):
-				r = 0
-				while r != a * b:
-					r = IntPrompt.ask("{} x {} = ".format(a, b))
+		#b = random.choice(self.series)
+		reihe = self.balancer.next(exclude=[self.last])
 
-					if r != a * b:
-						print("[bold red]Oopsie, leider falsch..[/bold red]")
-						errors += 1
+		for a in range(1, self.up_to + 1):
+			r = 0
+			while r != a * reihe:
+				r = IntPrompt.ask("{} x {} = ".format(a, reihe))
+
+				if r != a * reihe:
+					print("[bold red]Oopsie, leider falsch..[/bold red]")
+					errors += 1
 
 		used = round(time.time() - start)
 		penalty = errors * self.error_penalty
@@ -46,8 +52,11 @@ class Trainer (QuizBase):
 		print("Fehler: {} -> +{}s".format(errors, penalty))
 		print("Zeit total: {}s".format(total))
 
-		points = max(75 - total, 0)  # Fixme machwasschlaues..
+		points = max(80 - total, 0)  # Fixme machwasschlaues..
 		s = Stat(total, points)
 		self.stats.add(s)
+		self.balancer.update(reihe, points)
+		self.last = reihe
+
 
 
