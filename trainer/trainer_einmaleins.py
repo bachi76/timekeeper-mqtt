@@ -27,6 +27,8 @@ class Trainer (QuizBase):
 
 
 	def run(self):
+		print("Aktuelle Reihen-Bilanz:", self.balancer.data)
+		print()
 
 		start = time.time()
 		errors = 0

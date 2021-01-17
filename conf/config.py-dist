@@ -12,7 +12,7 @@ topic_left = "timekpr/left"
 max_retries = 5
 
 # Active trainer modules
-trainers = ['einmaleins', 'english']
+trainers = ['einmaleins', 'einmaleins_gemischt', 'english']
 
 # Points needed per additional minute game time
 points_per_minute = 10

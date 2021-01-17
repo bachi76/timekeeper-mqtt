@@ -96,13 +96,15 @@ if __name__ == '__main__':
 		logger.info("Starting {} trainer.".format(selected_trainer.name))
 		console = Console()
 		with console.status("Lade [blue bold]{}[/blue bold]...".format(selected_trainer.name)) as status:
-			time.sleep(1)
+			time.sleep(1.5)
 			print("Fertig!")
-		with console.status("Erstelle schwierige Fragen...".format(selected_trainer.name)) as status:
-			time.sleep(1)
-			print("Parat!")
 
-		time.sleep(1)
+		# Fixme: Produces sometimes hangs on trudi
+		# with console.status("Erstelle schwierige Fragen...".format(selected_trainer.name)) as status:
+		# 	time.sleep(1)
+		# 	print("Parat!")
+
+		#time.sleep(1)
 		scnclr()
 
 		# Load data, run, persist data
