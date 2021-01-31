@@ -28,7 +28,7 @@ class QuizBase:
 		persisted = {}
 		try:
 			persisted = pickle.load(open(self.data_file, "rb"))
-			self.logger.info("Loaded persisted attributes from " + self.data_file)
+			self.logger.debug("Loaded persisted attributes from " + self.data_file)
 
 		except Exception:
 			self.logger.debug("No persisted attributes found for " + self.__class__.__name__)

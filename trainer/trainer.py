@@ -1,5 +1,6 @@
 import logging
 import importlib
+import pickle
 import time
 
 import paho.mqtt.client as client
@@ -12,8 +13,12 @@ from rich.panel import Panel
 from rich.prompt import IntPrompt, Prompt
 
 import conf.config as cfg
+from trainer.balance import Balance
 from trainer.quiz_base import QuizBase
 from trainer.stats import Stat
+
+balancer_path = "trainer/data/trainer_balancer.pickle"
+admin_mode = False
 
 class Timekpr(object):
 	def __init__(self):
@@ -53,12 +58,28 @@ if __name__ == '__main__':
 	logger = logging.getLogger("Trainer")
 	logger.info("Starting training session.")
 
+	#print("Heute morgen reicht die Zeit ja auch so :)")
+	#time.sleep(3)
+	#exit()
+
+	# Load quiz balancer
+	try:
+		balancer = pickle.load(open(balancer_path, "rb"))
+	except Exception:
+		logger.warning("No quiz balancer data found, generating a new one.")
+		balancer = Balance()
 
 	# Import training modules
 	trainers = []
 	for t in cfg.trainers:
 		m = importlib.import_module("trainer.trainer_" + t)
 		trainers.append(m.Trainer())
+
+	# Add the trainer keys to the balancer
+	balancer.add([t.key for t in trainers], balance=True, balance_below_min=3)
+	# print("Quiz data:")
+	# print(balancer.data)
+	# time.sleep(3)
 
 	# MQTT setup
 	timekpr = Timekpr()
@@ -79,19 +100,46 @@ if __name__ == '__main__':
 		txt_main += "\n\nFolgendes steht zur Auswahl:\n\n"
 
 		i = 0
+		available = balancer.available(cfg.max_quiz_distance)
+		available_keys = [99]  # 99 being a easter egg..
+
 		for t in trainers:
 			t: QuizBase
 			i += 1
-			txt_main +="[red bold]{}.[/red bold] [blue bold]{}[/blue bold] [grey italic]({})[/grey italic]\n".format(i, t.name, t.desc)
+			if t.key in available:
+				available_keys.append(i)
+				txt_main +="[red bold]{}.[/red bold] [blue bold]{}[/blue bold] [grey italic]({})[/grey italic]\n".format(i, t.name, t.desc)
+			else:
+				txt_main += "[grey bold]{}.[/grey bold] [grey bold]{}[/grey bold] [grey italic]({})[/grey italic]\n".format(i, t.name, t.desc)
 
 		scnclr()
-		print(Panel(txt_main, title="Quiz Master 1.0 by Papa"))
+
+		if admin_mode:
+			print("Quiz data:")
+			print(balancer.data, "\n")
+
+		print(Panel(txt_main, title="Quiz Master 1.5 by Papa"))
 
 		sel = 0
-		while not 0 < sel <= i:
-			sel = IntPrompt.ask("Was darfs sein? ")
+		while sel not in available_keys and not (admin_mode and sel != 0):
+			sel = IntPrompt.ask("Was darfs sein{}? ".format("" if not admin_mode else ", Admin"))
+
+		if sel == 99:
+			admin_mode = not admin_mode
+			print("Admin mode: ", admin_mode)
+			time.sleep(1)
+			continue
+
 		selected_trainer: QuizBase
 		selected_trainer = trainers[sel - 1]
+
+		# Print trainer stats if in admin mode
+		if admin_mode:
+			selected_trainer.load()
+			print(selected_trainer.balancer.data)
+			print()
+			Prompt.ask("Drücke <Enter> für Weiter")
+			continue
 
 		logger.info("Starting {} trainer.".format(selected_trainer.name))
 		console = Console()
@@ -111,6 +159,13 @@ if __name__ == '__main__':
 		selected_trainer.load()
 		selected_trainer.run()
 		selected_trainer.persist()
+
+		# Count the completed quiz
+		balancer.update(selected_trainer.key, 1)
+		try:
+			pickle.dump(balancer, open(balancer_path, "wb+"))
+		except Exception as e:
+			logger.error("Could not persist to " + balancer_path, e, stack_info=True)
 
 		result: Stat = selected_trainer.stats.last()
 		addtime = round(result.points / cfg.points_per_minute)

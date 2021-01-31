@@ -12,10 +12,13 @@ topic_left = "timekpr/left"
 max_retries = 5
 
 # Active trainer modules
-trainers = ['einmaleins', 'einmaleins_gemischt', 'english']
+trainers = ['einmaleins', 'einmaleins_gemischt', 'english', 'deutsch', 'geografie']
 
 # Points needed per additional minute game time
 points_per_minute = 10
+
+# Max. distance allowed from most often to least often run quiz (to balance quizzes)
+max_quiz_distance = 3
 
 # Import config to have the root logger configured
 dir_path = os.path.dirname(os.path.realpath(__file__))

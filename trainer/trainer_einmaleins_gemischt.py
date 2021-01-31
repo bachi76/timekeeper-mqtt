@@ -23,10 +23,10 @@ class Trainer (QuizBase):
 		self.up_to = 12
 
 		# Points = max_time - actual_time
-		self.points_max_time = 10
+		self.points_max_time = 12
 
 		# Penalty seconds for wrong answers
-		self.error_penalty = 3
+		self.error_penalty = 4
 
 		self.balancer = Balance()
 		self.persisted.append('balancer')
@@ -50,6 +50,9 @@ class Trainer (QuizBase):
 		total_time = 0
 		total_errors = 0
 
+		self.balancer.start_session()
+		print(self.balancer.data)
+		exit(0)
 		for i in range(self.num_calcs):
 			calc = self.balancer.next(exclude=[self.last])
 			(a, b) = calc.split(" x ")
@@ -85,3 +88,4 @@ class Trainer (QuizBase):
 
 		s = Stat(total_time, total_points)
 		self.stats.add(s)
+		self.balancer.end_session()
