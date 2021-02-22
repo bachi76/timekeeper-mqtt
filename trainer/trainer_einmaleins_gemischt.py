@@ -51,8 +51,7 @@ class Trainer (QuizBase):
 		total_errors = 0
 
 		self.balancer.start_session()
-		print(self.balancer.data)
-		exit(0)
+
 		for i in range(self.num_calcs):
 			calc = self.balancer.next(exclude=[self.last])
 			(a, b) = calc.split(" x ")

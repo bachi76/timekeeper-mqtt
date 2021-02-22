@@ -1,7 +1,7 @@
 import os
 import subprocess
-import time
 import logging
+import time
 import traceback
 import sys
 
@@ -11,14 +11,26 @@ import paho.mqtt.client as client
 
 import conf.config as cfg
 
+
+class Timekpr(object):
+	def __init__(self):
+		self.log = None
+		self.time = 0
+		self.spent = 0
+
+timekpr = Timekpr()
+
 logger = logging.getLogger("Manager")
 
 def publish_stats():
 	mqttc.publish(cfg.topic_log, "Online", retain=True)
 
 	info = userinfo(cfg.user)
-	mqttc.publish(cfg.topic_left, int(int(info['TIME_LEFT_DAY']) / 60), retain=True)
-	mqttc.publish(cfg.topic_spent, int(int(info['TIME_SPENT_DAY']) / 60), retain=True)
+	timekpr.time = int(int(info['TIME_LEFT_DAY']) / 60)
+	timekpr.spent = int(int(info['TIME_SPENT_DAY']) / 60)
+
+	mqttc.publish(cfg.topic_left, timekpr.time, retain=True)
+	mqttc.publish(cfg.topic_spent, timekpr.spent, retain=True)
 
 
 def userinfo(user):
@@ -40,12 +52,28 @@ def userinfo(user):
 
 	return userinfo
 
-def set_time_left(mode, time):
-	time = str(int(time))
+
+def set_time_left(mode, time_requested):
+
+	# Calc the max allowed time to set or add (in s)
+	time_max = (cfg.max_mins_day - timekpr.spent) * 60
+	if mode == "+":
+		time_max -= timekpr.time * 60
+
+	#logger.debug("Requested: {}, Max left: {}".format(time_requested, time_max))
+
+	# Cut request to max bounds
+	time = str(min(int(time_requested), time_max))
+
 	result: subprocess.CompletedProcess = subprocess.run(["timekpra", "--settimeleft", cfg.user, mode, time])
 	if result.returncode == 0:  # timekpra doesn't return non-0 when an error happens :-/
 		logger.info("Set time left: {}{}".format(mode, time))
-		mqttc.publish(cfg.topic_log, "Success!")
+
+		if time_requested == time:
+			mqttc.publish(cfg.topic_log, "Success!")
+		else:
+			mqttc.publish(cfg.topic_log, "OVER!")
+
 		publish_stats()
 		return True
 

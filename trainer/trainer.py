@@ -20,11 +20,13 @@ from trainer.stats import Stat
 balancer_path = "trainer/data/trainer_balancer.pickle"
 admin_mode = False
 
+
 class Timekpr(object):
 	def __init__(self):
 		self.log = None
 		self.time = 0
 		self.spent = 0
+
 
 def on_connect(mqttc, timekpr, flags, rc):
 	logger.info("Connected to MQTT broker.")
@@ -36,10 +38,9 @@ def on_connect(mqttc, timekpr, flags, rc):
 def on_message(mqttc, timekpr, msg):
 	payload = msg.payload.decode('ascii')
 
-	try:
-		setattr(timekpr, msg.topic, payload)
-	except Exception:
-		logger.warning("Can't store msg {} with payload {}".format(msg.topic, payload))
+	if msg.topic == cfg.topic_left: timekpr.time = int(payload)
+	if msg.topic == cfg.topic_spent: timekpr.spent = int(payload)
+	if msg.topic == cfg.topic_log: timekpr.log = payload
 
 
 def on_publish(mqttc, obj, mid):
@@ -77,6 +78,7 @@ if __name__ == '__main__':
 
 	# Add the trainer keys to the balancer
 	balancer.add([t.key for t in trainers], balance=True, balance_below_min=3)
+	# FIXME: Create a balancer.set() which sets a give set from cfg, keeping amounts and balancing
 	# print("Quiz data:")
 	# print(balancer.data)
 	# time.sleep(3)
@@ -118,7 +120,7 @@ if __name__ == '__main__':
 			print("Quiz data:")
 			print(balancer.data, "\n")
 
-		print(Panel(txt_main, title="Quiz Master 1.5 by Papa"))
+		print(Panel(txt_main, title="Quiz Master 1.6 by Papa"))
 
 		sel = 0
 		while sel not in available_keys and not (admin_mode and sel != 0):
@@ -129,6 +131,12 @@ if __name__ == '__main__':
 			print("Admin mode: ", admin_mode)
 			time.sleep(1)
 			continue
+
+		# Stop if time used + left is nearing (10m earlier) the daily max.
+		if timekpr.spent + timekpr.time + 10 >= cfg.max_mins_day:
+			print("\n[green bold] Für heute ist es genug, Zeit für etwas anderes :-)[/green bold]\n")
+			time.sleep(3)
+			exit()
 
 		selected_trainer: QuizBase
 		selected_trainer = trainers[sel - 1]

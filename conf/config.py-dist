@@ -11,6 +11,9 @@ topic_left = "timekpr/left"
 
 max_retries = 5
 
+# Max. time/day, after that do not allow any more time increases
+max_mins_day = 120
+
 # Active trainer modules
 trainers = ['einmaleins', 'einmaleins_gemischt', 'english', 'deutsch', 'geografie']
 
