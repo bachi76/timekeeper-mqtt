@@ -22,9 +22,9 @@ class Trainer (QuizBase):
 		# Google sheet: https://docs.google.com/spreadsheets/d/1yBvLqBpEKY-BeLPukEQVJjYsb9cDKuvCiI41zuKbd7s/edit#gid=0
 		self.questions_url = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQPxx1BTgxXKdHqqrTRPXrkYbmmO3CAtpHa_TFBJf0ipJVuWadsx2oTZkRYFrP8klwZzny6wfEGktAr/pub?gid=0&single=true&output=tsv"
 
-		self.questions_per_set = 6
-		self.points_per_full_answer = 15
-		self.points_per_half_answer = 8
+		self.questions_per_set = 3
+		self.points_per_full_answer = 10
+		self.points_per_half_answer = 5
 
 		self.df_questions: pd.DataFrame = pd.DataFrame()
 
