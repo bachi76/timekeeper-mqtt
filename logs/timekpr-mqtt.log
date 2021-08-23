@@ -456,3 +456,1594 @@ INFO:Trainer:Connected to MQTT broker.
 INFO:Trainer:Starting English trainer.
 DEBUG:English:No persisted attributes found for Trainer
 INFO:Trainer:Completed English with 10 points in 60s
+INFO:Trainer:Starting training session.
+DEBUG:matplotlib:$HOME=/home/bachi
+DEBUG:matplotlib:CONFIGDIR=/home/bachi/.config/matplotlib
+DEBUG:matplotlib:matplotlib data path: /home/bachi/.local/lib/python3.6/site-packages/matplotlib/mpl-data
+DEBUG:matplotlib:loaded rc file /home/bachi/.local/lib/python3.6/site-packages/matplotlib/mpl-data/matplotlibrc
+DEBUG:matplotlib:matplotlib version 3.1.2
+DEBUG:matplotlib:interactive is False
+DEBUG:matplotlib:platform is linux
+DEBUG:matplotlib:loaded modules: ['builtins', 'sys', '_frozen_importlib', '_imp', '_warnings', '_thread', '_weakref', '_frozen_importlib_external', '_io', 'marshal', 'posix', 'zipimport', 'encodings', 'codecs', '_codecs', 'encodings.aliases', 'encodings.utf_8', '_signal', '__main__', 'encodings.latin_1', 'io', 'abc', '_weakrefset', 'site', 'os', 'errno', 'stat', '_stat', 'posixpath', 'genericpath', 'os.path', '_collections_abc', '_sitebuiltins', 'sysconfig', '_sysconfigdata_m_linux_x86_64-linux-gnu', '_bootlocale', '_locale', 'types', 'functools', '_functools', 'collections', 'operator', '_operator', 'keyword', 'heapq', '_heapq', 'itertools', 'reprlib', '_collections', 'weakref', 'collections.abc', 'importlib', 'importlib._bootstrap', 'importlib._bootstrap_external', 'warnings', 'importlib.util', 'importlib.abc', 'importlib.machinery', 'contextlib', 'google', 'google.logging', 'mpl_toolkits', 'ruamel', 'zope', 'sitecustomize', 'apport_python_hook', 'runpy', 'pkgutil', 'trainer', 'logging', 'time', 'traceback', 'linecache', 'tokenize', 're', 'enum', 'sre_compile', '_sre', 'sre_parse', 'sre_constants', 'copyreg', 'token', 'string', '_string', 'threading', 'atexit', 'paho', 'paho.mqtt', 'paho.mqtt.client', 'paho.mqtt.subscribeoptions', 'paho.mqtt.reasoncodes', 'paho.mqtt.packettypes', 'paho.mqtt.properties', 'struct', '_struct', 'paho.mqtt.matcher', 'hashlib', '_hashlib', '_blake2', '_sha3', 'base64', 'binascii', 'uuid', 'ctypes', '_ctypes', 'ctypes._endian', 'ctypes.util', 'shutil', 'fnmatch', 'zlib', 'bz2', '_compression', '_bz2', 'lzma', '_lzma', 'pwd', 'grp', 'subprocess', 'signal', '_posixsubprocess', 'select', 'selectors', 'math', 'tempfile', 'random', 'bisect', '_bisect', '_random', 'platform', 'socket', '_socket', 'ssl', 'ipaddress', 'textwrap', '_ssl', 'urllib', 'urllib.request', 'email', 'http', 'http.client', 'email.parser', 'email.feedparser', 'email.errors', 'email._policybase', 'email.header', 'email.quoprimime', 'email.base64mime', 'email.charset', 'email.encoders', 'quopri', 'email.utils', 'datetime', '_datetime', 'urllib.parse', 'email._parseaddr', 'calendar', 'locale', 'email.message', 'uu', 'email._encoded_words', 'email.iterators', 'urllib.error', 'urllib.response', 'rich', 'typing', 'typing.io', 'typing.re', 'rich.console', 'inspect', 'ast', '_ast', 'dis', 'opcode', '_opcode', 'dataclasses', 'copy', 'getpass', 'termios', 'typing_extensions', 'rich.errors', 'rich.themes', 'rich.default_styles', 'rich.style', 'rich.color', 'colorsys', 'rich._palettes', 'rich.palette', 'rich.color_triplet', 'rich.terminal_theme', 'rich.theme', 'configparser', 'rich._emoji_replace', 'rich._emoji_codes', 'rich._log_render', 'rich.text', 'rich._loop', 'rich._pick', 'rich._wrap', 'rich.cells', 'rich._cell_widths', 'rich._lru_cache', 'rich.align', 'rich.constrain', 'rich.jupyter', 'rich.segment', 'rich.measure', 'rich.protocol', 'rich.abc', 'rich.containers', 'rich.control', 'rich.highlighter', 'rich.markup', 'rich.pager', 'pydoc', 'rich.pretty', 'array', 'rich.scope', 'rich.panel', 'rich.box', 'rich.padding', 'rich.table', 'rich._ratio', 'rich.styled', 'rich.prompt', 'conf', 'conf.config', 'trainer.quiz_base', 'pickle', '_compat_pickle', '_pickle', 'trainer.stats', 'trainer.trainer_einmaleins', 'trainer.balance', 'trainer.trainer_english', 'textdistance', 'textdistance.algorithms', 'textdistance.algorithms.compression_based', 'fractions', 'decimal', 'numbers', '_decimal', 'textdistance.algorithms.base', 'textdistance.libraries', 'json', 'json.decoder', 'json.scanner', '_json', 'json.encoder', 'textdistance.utils', 'textdistance.algorithms.edit_based', 'numpy', '__future__', 'numpy._globals', 'numpy.__config__', 'numpy.version', 'numpy._distributor_init', 'numpy.core', 'numpy.core.multiarray', 'numpy.core.overrides', 'numpy.core._multiarray_umath', 'numpy.compat', 'numpy.compat._inspect', 'numpy.compat.py3k', 'pathlib', 'ntpath', 'numpy.core.umath', 'numpy.core.numerictypes', 'numpy.core._string_helpers', 'numpy.core._type_aliases', 'numpy.core._dtype', 'numpy.core.numeric', 'numpy.core.shape_base', 'numpy.core._asarray', 'numpy.core.fromnumeric', 'numpy.core._methods', 'numpy.core._exceptions', 'numpy.core._ufunc_config', 'numpy.core.arrayprint', 'numpy.core.defchararray', 'numpy.core.records', 'numpy.core.memmap', 'numpy.core.function_base', 'numpy.core.machar', 'numpy.core.getlimits', 'numpy.core.einsumfunc', 'numpy.core._add_newdocs', 'numpy.core._multiarray_tests', 'numpy.core._dtype_ctypes', 'numpy.core._internal', 'numpy._pytesttester', 'numpy.lib', 'numpy.lib.mixins', 'numpy.lib.scimath', 'numpy.lib.type_check', 'numpy.lib.ufunclike', 'numpy.lib.index_tricks', 'numpy.matrixlib', 'numpy.matrixlib.defmatrix', 'numpy.linalg', 'numpy.linalg.linalg', 'numpy.lib.twodim_base', 'numpy.linalg.lapack_lite', 'numpy.linalg._umath_linalg', 'numpy.lib.function_base', 'numpy.lib.histograms', 'numpy.lib.stride_tricks', 'numpy.lib.nanfunctions', 'numpy.lib.shape_base', 'numpy.lib.polynomial', 'numpy.lib.utils', 'numpy.lib.arraysetops', 'numpy.lib.npyio', 'numpy.lib.format', 'numpy.lib._datasource', 'numpy.lib._iotools', 'numpy.lib.financial', 'numpy.lib.arrayterator', 'numpy.lib.arraypad', 'numpy.lib._version', 'numpy.fft', 'numpy.fft._pocketfft', 'numpy.fft._pocketfft_internal', 'numpy.fft.helper', 'numpy.polynomial', 'numpy.polynomial.polynomial', 'numpy.polynomial.polyutils', 'numpy.polynomial._polybase', 'numpy.polynomial.chebyshev', 'numpy.polynomial.legendre', 'numpy.polynomial.hermite', 'numpy.polynomial.hermite_e', 'numpy.polynomial.laguerre', 'numpy.random', 'numpy.random._pickle', 'numpy.random.mtrand', 'cython_runtime', 'numpy.random._bit_generator', '_cython_0_29_14', 'numpy.random._common', 'secrets', 'hmac', 'numpy.random._bounded_integers', 'numpy.random._mt19937', 'numpy.random._philox', 'numpy.random._pcg64', 'numpy.random._sfc64', 'numpy.random._generator', 'numpy.ctypeslib', 'numpy.ma', 'numpy.ma.core', 'numpy.ma.extras', 'numpy.testing', 'unittest', 'unittest.result', 'unittest.util', 'unittest.case', 'difflib', 'pprint', 'unittest.suite', 'unittest.loader', 'unittest.main', 'argparse', 'gettext', 'unittest.runner', 'unittest.signals', 'numpy.testing._private', 'numpy.testing._private.utils', 'gc', 'numpy.testing._private.decorators', 'numpy.testing._private.nosetester', 'textdistance.algorithms.phonetic', 'textdistance.algorithms.sequence_based', 'textdistance.algorithms.simple', 'textdistance.algorithms.token_based', 'pandas', 'pytz', 'pytz.exceptions', 'pytz.lazy', 'pytz.tzinfo', 'pytz.tzfile', 'dateutil', 'dateutil._version', 'pandas.compat', 'pandas.compat.numpy', 'distutils', 'distutils.version', 'pandas._libs', 'pandas._libs.tslibs', 'pandas._libs.tslibs.conversion', 'pandas._libs.tslibs.c_timestamp', 'pandas._libs.tslibs.nattype', '_cython_0_29_13', 'pandas._libs.tslibs.np_datetime', 'pandas._libs.tslibs.timezones', 'dateutil.tz', 'dateutil.tz.tz', 'six', 'dateutil.tz._common', 'six.moves', 'pandas._libs.tslibs.tzconversion', 'pandas._libs.tslibs.timedeltas', 'pandas._libs.tslibs.offsets', 'pandas._libs.tslibs.ccalendar', 'pandas._config', 'pandas._config.config', 'pandas._config.dates', 'pandas._config.display', 'pandas._config.localization', 'pandas._libs.tslibs.strptime', 'dateutil.relativedelta', 'dateutil._common', 'pandas._libs.tslibs.fields', 'pandas._libs.tslibs.parsing', 'dateutil.parser', 'pandas._libs.tslibs.period', 'pandas._libs.tslibs.frequencies', 'pandas._libs.tslibs.timestamps', 'pandas._libs.tslibs.resolution', 'pandas._libs.hashtable', 'pandas._libs.missing', 'pandas._libs.lib', 'pandas._libs.tslib', 'pandas.core', 'pandas.core.config_init', 'pandas.core.api', 'pandas.core.arrays', 'pandas.core.arrays.array_', 'pandas.core.dtypes', 'pandas.core.dtypes.common', 'pandas._libs.algos', 'pandas.core.dtypes.dtypes', 'pandas._libs.interval', 'pandas.core.dtypes.generic', 'pandas.core.dtypes.base', 'pandas.errors', 'pandas.core.dtypes.inference', 'pandas._typing', 'pandas.core.arrays.base', 'pandas.compat.numpy.function', 'pandas.util', 'pandas.util._decorators', 'pandas._libs.properties', 'pandas.core.util', 'pandas.core.util.hashing', 'pandas._libs.hashing', 'pandas.core.dtypes.cast', 'pandas.core.dtypes.missing', 'pandas.util._validators', 'pandas.core.ops', 'pandas._libs.ops', 'pandas.core.common', 'pandas.core.ops.missing', 'pandas.core.ops.roperator', 'pandas.core.ops.docstrings', 'pandas.core.sorting', 'pandas.core.algorithms', 'pandas.core.indexers', 'pandas.core.arrays.categorical', 'pandas.core.accessor', 'pandas.core.base', 'pandas.core.nanops', 'pandas.compat._optional', 'pandas.core.missing', 'pandas.io', 'pandas.io.formats', 'pandas.io.formats.console', 'pandas.core.arrays.datetimes', 'pandas.core.arrays.datetimelike', 'pandas.tseries', 'pandas.tseries.frequencies', 'pandas.tseries.offsets', 'dateutil.easter', 'pandas.core.tools', 'pandas.core.tools.datetimes', 'pandas.core.arrays._ranges', 'pandas.core.arrays.integer', 'pandas.core.tools.numeric', 'pandas.core.arrays.interval', 'pandas.core.indexes', 'pandas.core.indexes.base', 'pandas._libs.index', 'pandas._libs.join', 'pandas.core.dtypes.concat', 'pandas.core.indexes.frozen', 'pandas.io.formats.printing', 'pandas.core.strings', 'pandas.core.arrays.numpy_', 'pandas.core.arrays.period', 'pandas.core.arrays.sparse', 'pandas._libs.sparse', 'pandas.core.arrays.timedeltas', 'pandas.core.groupby', 'pandas.core.groupby.generic', 'pandas.core.frame', 'pandas.core.generic', 'pandas.core.index', 'pandas.core.indexes.api', 'pandas.core.indexes.category', 'pandas.core.indexes.datetimes', 'pandas.core.indexes.datetimelike', 'pandas.core.tools.timedeltas', 'pandas.core.indexes.numeric', 'pandas.core.indexes.interval', 'pandas.util._exceptions', 'pandas.core.indexes.multi', 'pandas.core.indexes.timedeltas', 'pandas.core.indexes.period', 'pandas.core.indexes.range', 'pandas.core.indexing', 'pandas._libs.indexing', 'pandas.core.internals', 'pandas.core.internals.blocks', 'pandas._libs.internals', 'pandas.core.internals.arrays', 'pandas.core.internals.managers', 'pandas.core.internals.concat', 'pandas.io.formats.format', 'unicodedata', 'pandas.io.common', 'csv', '_csv', 'gzip', 'mmap', 'zipfile', 'pandas.core.internals.construction', 'pandas.core.series', 'pandas._libs.reshape', 'pandas.core.indexes.accessors', 'pandas.plotting', 'pandas.plotting._core', 'pandas.plotting._matplotlib', 'pandas.plotting._matplotlib.boxplot', 'matplotlib', 'matplotlib.cbook', 'glob', 'matplotlib.cbook.deprecation', 'matplotlib.rcsetup', 'matplotlib.fontconfig_pattern', 'pyparsing', 'matplotlib.colors', 'matplotlib._color_data', 'cycler', 'matplotlib._version', 'matplotlib.ft2font', 'kiwisolver']
+DEBUG:matplotlib:CACHEDIR=/home/bachi/.cache/matplotlib
+DEBUG:matplotlib.font_manager:Using fontManager instance from /home/bachi/.cache/matplotlib/fontlist-v310.json
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Starting Einmaleins trainer.
+DEBUG:Einmaleins:No persisted attributes found for Trainer
+INFO:Trainer:Starting training session.
+DEBUG:matplotlib:$HOME=/home/bachi
+DEBUG:matplotlib:CONFIGDIR=/home/bachi/.config/matplotlib
+DEBUG:matplotlib:matplotlib data path: /home/bachi/.local/lib/python3.6/site-packages/matplotlib/mpl-data
+DEBUG:matplotlib:loaded rc file /home/bachi/.local/lib/python3.6/site-packages/matplotlib/mpl-data/matplotlibrc
+DEBUG:matplotlib:matplotlib version 3.1.2
+DEBUG:matplotlib:interactive is False
+DEBUG:matplotlib:platform is linux
+DEBUG:matplotlib:loaded modules: ['builtins', 'sys', '_frozen_importlib', '_imp', '_warnings', '_thread', '_weakref', '_frozen_importlib_external', '_io', 'marshal', 'posix', 'zipimport', 'encodings', 'codecs', '_codecs', 'encodings.aliases', 'encodings.utf_8', '_signal', '__main__', 'encodings.latin_1', 'io', 'abc', '_weakrefset', 'site', 'os', 'errno', 'stat', '_stat', 'posixpath', 'genericpath', 'os.path', '_collections_abc', '_sitebuiltins', 'sysconfig', '_sysconfigdata_m_linux_x86_64-linux-gnu', '_bootlocale', '_locale', 'types', 'functools', '_functools', 'collections', 'operator', '_operator', 'keyword', 'heapq', '_heapq', 'itertools', 'reprlib', '_collections', 'weakref', 'collections.abc', 'importlib', 'importlib._bootstrap', 'importlib._bootstrap_external', 'warnings', 'importlib.util', 'importlib.abc', 'importlib.machinery', 'contextlib', 'google', 'google.logging', 'mpl_toolkits', 'ruamel', 'zope', 'sitecustomize', 'apport_python_hook', 'runpy', 'pkgutil', 'trainer', 'logging', 'time', 'traceback', 'linecache', 'tokenize', 're', 'enum', 'sre_compile', '_sre', 'sre_parse', 'sre_constants', 'copyreg', 'token', 'string', '_string', 'threading', 'atexit', 'paho', 'paho.mqtt', 'paho.mqtt.client', 'paho.mqtt.subscribeoptions', 'paho.mqtt.reasoncodes', 'paho.mqtt.packettypes', 'paho.mqtt.properties', 'struct', '_struct', 'paho.mqtt.matcher', 'hashlib', '_hashlib', '_blake2', '_sha3', 'base64', 'binascii', 'uuid', 'ctypes', '_ctypes', 'ctypes._endian', 'ctypes.util', 'shutil', 'fnmatch', 'zlib', 'bz2', '_compression', '_bz2', 'lzma', '_lzma', 'pwd', 'grp', 'subprocess', 'signal', '_posixsubprocess', 'select', 'selectors', 'math', 'tempfile', 'random', 'bisect', '_bisect', '_random', 'platform', 'socket', '_socket', 'ssl', 'ipaddress', 'textwrap', '_ssl', 'urllib', 'urllib.request', 'email', 'http', 'http.client', 'email.parser', 'email.feedparser', 'email.errors', 'email._policybase', 'email.header', 'email.quoprimime', 'email.base64mime', 'email.charset', 'email.encoders', 'quopri', 'email.utils', 'datetime', '_datetime', 'urllib.parse', 'email._parseaddr', 'calendar', 'locale', 'email.message', 'uu', 'email._encoded_words', 'email.iterators', 'urllib.error', 'urllib.response', 'rich', 'typing', 'typing.io', 'typing.re', 'rich.console', 'inspect', 'ast', '_ast', 'dis', 'opcode', '_opcode', 'dataclasses', 'copy', 'getpass', 'termios', 'typing_extensions', 'rich.errors', 'rich.themes', 'rich.default_styles', 'rich.style', 'rich.color', 'colorsys', 'rich._palettes', 'rich.palette', 'rich.color_triplet', 'rich.terminal_theme', 'rich.theme', 'configparser', 'rich._emoji_replace', 'rich._emoji_codes', 'rich._log_render', 'rich.text', 'rich._loop', 'rich._pick', 'rich._wrap', 'rich.cells', 'rich._cell_widths', 'rich._lru_cache', 'rich.align', 'rich.constrain', 'rich.jupyter', 'rich.segment', 'rich.measure', 'rich.protocol', 'rich.abc', 'rich.containers', 'rich.control', 'rich.highlighter', 'rich.markup', 'rich.pager', 'pydoc', 'rich.pretty', 'array', 'rich.scope', 'rich.panel', 'rich.box', 'rich.padding', 'rich.table', 'rich._ratio', 'rich.styled', 'rich.prompt', 'conf', 'conf.config', 'trainer.quiz_base', 'pickle', '_compat_pickle', '_pickle', 'trainer.stats', 'trainer.trainer_einmaleins', 'trainer.balance', 'trainer.trainer_english', 'textdistance', 'textdistance.algorithms', 'textdistance.algorithms.compression_based', 'fractions', 'decimal', 'numbers', '_decimal', 'textdistance.algorithms.base', 'textdistance.libraries', 'json', 'json.decoder', 'json.scanner', '_json', 'json.encoder', 'textdistance.utils', 'textdistance.algorithms.edit_based', 'numpy', '__future__', 'numpy._globals', 'numpy.__config__', 'numpy.version', 'numpy._distributor_init', 'numpy.core', 'numpy.core.multiarray', 'numpy.core.overrides', 'numpy.core._multiarray_umath', 'numpy.compat', 'numpy.compat._inspect', 'numpy.compat.py3k', 'pathlib', 'ntpath', 'numpy.core.umath', 'numpy.core.numerictypes', 'numpy.core._string_helpers', 'numpy.core._type_aliases', 'numpy.core._dtype', 'numpy.core.numeric', 'numpy.core.shape_base', 'numpy.core._asarray', 'numpy.core.fromnumeric', 'numpy.core._methods', 'numpy.core._exceptions', 'numpy.core._ufunc_config', 'numpy.core.arrayprint', 'numpy.core.defchararray', 'numpy.core.records', 'numpy.core.memmap', 'numpy.core.function_base', 'numpy.core.machar', 'numpy.core.getlimits', 'numpy.core.einsumfunc', 'numpy.core._add_newdocs', 'numpy.core._multiarray_tests', 'numpy.core._dtype_ctypes', 'numpy.core._internal', 'numpy._pytesttester', 'numpy.lib', 'numpy.lib.mixins', 'numpy.lib.scimath', 'numpy.lib.type_check', 'numpy.lib.ufunclike', 'numpy.lib.index_tricks', 'numpy.matrixlib', 'numpy.matrixlib.defmatrix', 'numpy.linalg', 'numpy.linalg.linalg', 'numpy.lib.twodim_base', 'numpy.linalg.lapack_lite', 'numpy.linalg._umath_linalg', 'numpy.lib.function_base', 'numpy.lib.histograms', 'numpy.lib.stride_tricks', 'numpy.lib.nanfunctions', 'numpy.lib.shape_base', 'numpy.lib.polynomial', 'numpy.lib.utils', 'numpy.lib.arraysetops', 'numpy.lib.npyio', 'numpy.lib.format', 'numpy.lib._datasource', 'numpy.lib._iotools', 'numpy.lib.financial', 'numpy.lib.arrayterator', 'numpy.lib.arraypad', 'numpy.lib._version', 'numpy.fft', 'numpy.fft._pocketfft', 'numpy.fft._pocketfft_internal', 'numpy.fft.helper', 'numpy.polynomial', 'numpy.polynomial.polynomial', 'numpy.polynomial.polyutils', 'numpy.polynomial._polybase', 'numpy.polynomial.chebyshev', 'numpy.polynomial.legendre', 'numpy.polynomial.hermite', 'numpy.polynomial.hermite_e', 'numpy.polynomial.laguerre', 'numpy.random', 'numpy.random._pickle', 'numpy.random.mtrand', 'cython_runtime', 'numpy.random._bit_generator', '_cython_0_29_14', 'numpy.random._common', 'secrets', 'hmac', 'numpy.random._bounded_integers', 'numpy.random._mt19937', 'numpy.random._philox', 'numpy.random._pcg64', 'numpy.random._sfc64', 'numpy.random._generator', 'numpy.ctypeslib', 'numpy.ma', 'numpy.ma.core', 'numpy.ma.extras', 'numpy.testing', 'unittest', 'unittest.result', 'unittest.util', 'unittest.case', 'difflib', 'pprint', 'unittest.suite', 'unittest.loader', 'unittest.main', 'argparse', 'gettext', 'unittest.runner', 'unittest.signals', 'numpy.testing._private', 'numpy.testing._private.utils', 'gc', 'numpy.testing._private.decorators', 'numpy.testing._private.nosetester', 'textdistance.algorithms.phonetic', 'textdistance.algorithms.sequence_based', 'textdistance.algorithms.simple', 'textdistance.algorithms.token_based', 'pandas', 'pytz', 'pytz.exceptions', 'pytz.lazy', 'pytz.tzinfo', 'pytz.tzfile', 'dateutil', 'dateutil._version', 'pandas.compat', 'pandas.compat.numpy', 'distutils', 'distutils.version', 'pandas._libs', 'pandas._libs.tslibs', 'pandas._libs.tslibs.conversion', 'pandas._libs.tslibs.c_timestamp', 'pandas._libs.tslibs.nattype', '_cython_0_29_13', 'pandas._libs.tslibs.np_datetime', 'pandas._libs.tslibs.timezones', 'dateutil.tz', 'dateutil.tz.tz', 'six', 'dateutil.tz._common', 'six.moves', 'pandas._libs.tslibs.tzconversion', 'pandas._libs.tslibs.timedeltas', 'pandas._libs.tslibs.offsets', 'pandas._libs.tslibs.ccalendar', 'pandas._config', 'pandas._config.config', 'pandas._config.dates', 'pandas._config.display', 'pandas._config.localization', 'pandas._libs.tslibs.strptime', 'dateutil.relativedelta', 'dateutil._common', 'pandas._libs.tslibs.fields', 'pandas._libs.tslibs.parsing', 'dateutil.parser', 'pandas._libs.tslibs.period', 'pandas._libs.tslibs.frequencies', 'pandas._libs.tslibs.timestamps', 'pandas._libs.tslibs.resolution', 'pandas._libs.hashtable', 'pandas._libs.missing', 'pandas._libs.lib', 'pandas._libs.tslib', 'pandas.core', 'pandas.core.config_init', 'pandas.core.api', 'pandas.core.arrays', 'pandas.core.arrays.array_', 'pandas.core.dtypes', 'pandas.core.dtypes.common', 'pandas._libs.algos', 'pandas.core.dtypes.dtypes', 'pandas._libs.interval', 'pandas.core.dtypes.generic', 'pandas.core.dtypes.base', 'pandas.errors', 'pandas.core.dtypes.inference', 'pandas._typing', 'pandas.core.arrays.base', 'pandas.compat.numpy.function', 'pandas.util', 'pandas.util._decorators', 'pandas._libs.properties', 'pandas.core.util', 'pandas.core.util.hashing', 'pandas._libs.hashing', 'pandas.core.dtypes.cast', 'pandas.core.dtypes.missing', 'pandas.util._validators', 'pandas.core.ops', 'pandas._libs.ops', 'pandas.core.common', 'pandas.core.ops.missing', 'pandas.core.ops.roperator', 'pandas.core.ops.docstrings', 'pandas.core.sorting', 'pandas.core.algorithms', 'pandas.core.indexers', 'pandas.core.arrays.categorical', 'pandas.core.accessor', 'pandas.core.base', 'pandas.core.nanops', 'pandas.compat._optional', 'pandas.core.missing', 'pandas.io', 'pandas.io.formats', 'pandas.io.formats.console', 'pandas.core.arrays.datetimes', 'pandas.core.arrays.datetimelike', 'pandas.tseries', 'pandas.tseries.frequencies', 'pandas.tseries.offsets', 'dateutil.easter', 'pandas.core.tools', 'pandas.core.tools.datetimes', 'pandas.core.arrays._ranges', 'pandas.core.arrays.integer', 'pandas.core.tools.numeric', 'pandas.core.arrays.interval', 'pandas.core.indexes', 'pandas.core.indexes.base', 'pandas._libs.index', 'pandas._libs.join', 'pandas.core.dtypes.concat', 'pandas.core.indexes.frozen', 'pandas.io.formats.printing', 'pandas.core.strings', 'pandas.core.arrays.numpy_', 'pandas.core.arrays.period', 'pandas.core.arrays.sparse', 'pandas._libs.sparse', 'pandas.core.arrays.timedeltas', 'pandas.core.groupby', 'pandas.core.groupby.generic', 'pandas.core.frame', 'pandas.core.generic', 'pandas.core.index', 'pandas.core.indexes.api', 'pandas.core.indexes.category', 'pandas.core.indexes.datetimes', 'pandas.core.indexes.datetimelike', 'pandas.core.tools.timedeltas', 'pandas.core.indexes.numeric', 'pandas.core.indexes.interval', 'pandas.util._exceptions', 'pandas.core.indexes.multi', 'pandas.core.indexes.timedeltas', 'pandas.core.indexes.period', 'pandas.core.indexes.range', 'pandas.core.indexing', 'pandas._libs.indexing', 'pandas.core.internals', 'pandas.core.internals.blocks', 'pandas._libs.internals', 'pandas.core.internals.arrays', 'pandas.core.internals.managers', 'pandas.core.internals.concat', 'pandas.io.formats.format', 'unicodedata', 'pandas.io.common', 'csv', '_csv', 'gzip', 'mmap', 'zipfile', 'pandas.core.internals.construction', 'pandas.core.series', 'pandas._libs.reshape', 'pandas.core.indexes.accessors', 'pandas.plotting', 'pandas.plotting._core', 'pandas.plotting._matplotlib', 'pandas.plotting._matplotlib.boxplot', 'matplotlib', 'matplotlib.cbook', 'glob', 'matplotlib.cbook.deprecation', 'matplotlib.rcsetup', 'matplotlib.fontconfig_pattern', 'pyparsing', 'matplotlib.colors', 'matplotlib._color_data', 'cycler', 'matplotlib._version', 'matplotlib.ft2font', 'kiwisolver']
+DEBUG:matplotlib:CACHEDIR=/home/bachi/.cache/matplotlib
+DEBUG:matplotlib.font_manager:Using fontManager instance from /home/bachi/.cache/matplotlib/fontlist-v310.json
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Starting Einmaleins trainer.
+DEBUG:Einmaleins:No persisted attributes found for Trainer
+INFO:Trainer:Starting training session.
+DEBUG:matplotlib:$HOME=/home/bachi
+DEBUG:matplotlib:CONFIGDIR=/home/bachi/.config/matplotlib
+DEBUG:matplotlib:matplotlib data path: /home/bachi/.local/lib/python3.6/site-packages/matplotlib/mpl-data
+DEBUG:matplotlib:loaded rc file /home/bachi/.local/lib/python3.6/site-packages/matplotlib/mpl-data/matplotlibrc
+DEBUG:matplotlib:matplotlib version 3.1.2
+DEBUG:matplotlib:interactive is False
+DEBUG:matplotlib:platform is linux
+DEBUG:matplotlib:loaded modules: ['builtins', 'sys', '_frozen_importlib', '_imp', '_warnings', '_thread', '_weakref', '_frozen_importlib_external', '_io', 'marshal', 'posix', 'zipimport', 'encodings', 'codecs', '_codecs', 'encodings.aliases', 'encodings.utf_8', '_signal', '__main__', 'encodings.latin_1', 'io', 'abc', '_weakrefset', 'site', 'os', 'errno', 'stat', '_stat', 'posixpath', 'genericpath', 'os.path', '_collections_abc', '_sitebuiltins', 'sysconfig', '_sysconfigdata_m_linux_x86_64-linux-gnu', '_bootlocale', '_locale', 'types', 'functools', '_functools', 'collections', 'operator', '_operator', 'keyword', 'heapq', '_heapq', 'itertools', 'reprlib', '_collections', 'weakref', 'collections.abc', 'importlib', 'importlib._bootstrap', 'importlib._bootstrap_external', 'warnings', 'importlib.util', 'importlib.abc', 'importlib.machinery', 'contextlib', 'google', 'google.logging', 'mpl_toolkits', 'ruamel', 'zope', 'sitecustomize', 'apport_python_hook', 'runpy', 'pkgutil', 'trainer', 'logging', 'time', 'traceback', 'linecache', 'tokenize', 're', 'enum', 'sre_compile', '_sre', 'sre_parse', 'sre_constants', 'copyreg', 'token', 'string', '_string', 'threading', 'atexit', 'paho', 'paho.mqtt', 'paho.mqtt.client', 'paho.mqtt.subscribeoptions', 'paho.mqtt.reasoncodes', 'paho.mqtt.packettypes', 'paho.mqtt.properties', 'struct', '_struct', 'paho.mqtt.matcher', 'hashlib', '_hashlib', '_blake2', '_sha3', 'base64', 'binascii', 'uuid', 'ctypes', '_ctypes', 'ctypes._endian', 'ctypes.util', 'shutil', 'fnmatch', 'zlib', 'bz2', '_compression', '_bz2', 'lzma', '_lzma', 'pwd', 'grp', 'subprocess', 'signal', '_posixsubprocess', 'select', 'selectors', 'math', 'tempfile', 'random', 'bisect', '_bisect', '_random', 'platform', 'socket', '_socket', 'ssl', 'ipaddress', 'textwrap', '_ssl', 'urllib', 'urllib.request', 'email', 'http', 'http.client', 'email.parser', 'email.feedparser', 'email.errors', 'email._policybase', 'email.header', 'email.quoprimime', 'email.base64mime', 'email.charset', 'email.encoders', 'quopri', 'email.utils', 'datetime', '_datetime', 'urllib.parse', 'email._parseaddr', 'calendar', 'locale', 'email.message', 'uu', 'email._encoded_words', 'email.iterators', 'urllib.error', 'urllib.response', 'rich', 'typing', 'typing.io', 'typing.re', 'rich.console', 'inspect', 'ast', '_ast', 'dis', 'opcode', '_opcode', 'dataclasses', 'copy', 'getpass', 'termios', 'typing_extensions', 'rich.errors', 'rich.themes', 'rich.default_styles', 'rich.style', 'rich.color', 'colorsys', 'rich._palettes', 'rich.palette', 'rich.color_triplet', 'rich.terminal_theme', 'rich.theme', 'configparser', 'rich._emoji_replace', 'rich._emoji_codes', 'rich._log_render', 'rich.text', 'rich._loop', 'rich._pick', 'rich._wrap', 'rich.cells', 'rich._cell_widths', 'rich._lru_cache', 'rich.align', 'rich.constrain', 'rich.jupyter', 'rich.segment', 'rich.measure', 'rich.protocol', 'rich.abc', 'rich.containers', 'rich.control', 'rich.highlighter', 'rich.markup', 'rich.pager', 'pydoc', 'rich.pretty', 'array', 'rich.scope', 'rich.panel', 'rich.box', 'rich.padding', 'rich.table', 'rich._ratio', 'rich.styled', 'rich.prompt', 'conf', 'conf.config', 'trainer.quiz_base', 'pickle', '_compat_pickle', '_pickle', 'trainer.stats', 'trainer.trainer_deutsch', 'textdistance', 'textdistance.algorithms', 'textdistance.algorithms.compression_based', 'fractions', 'decimal', 'numbers', '_decimal', 'textdistance.algorithms.base', 'textdistance.libraries', 'json', 'json.decoder', 'json.scanner', '_json', 'json.encoder', 'textdistance.utils', 'textdistance.algorithms.edit_based', 'numpy', '__future__', 'numpy._globals', 'numpy.__config__', 'numpy.version', 'numpy._distributor_init', 'numpy.core', 'numpy.core.multiarray', 'numpy.core.overrides', 'numpy.core._multiarray_umath', 'numpy.compat', 'numpy.compat._inspect', 'numpy.compat.py3k', 'pathlib', 'ntpath', 'numpy.core.umath', 'numpy.core.numerictypes', 'numpy.core._string_helpers', 'numpy.core._type_aliases', 'numpy.core._dtype', 'numpy.core.numeric', 'numpy.core.shape_base', 'numpy.core._asarray', 'numpy.core.fromnumeric', 'numpy.core._methods', 'numpy.core._exceptions', 'numpy.core._ufunc_config', 'numpy.core.arrayprint', 'numpy.core.defchararray', 'numpy.core.records', 'numpy.core.memmap', 'numpy.core.function_base', 'numpy.core.machar', 'numpy.core.getlimits', 'numpy.core.einsumfunc', 'numpy.core._add_newdocs', 'numpy.core._multiarray_tests', 'numpy.core._dtype_ctypes', 'numpy.core._internal', 'numpy._pytesttester', 'numpy.lib', 'numpy.lib.mixins', 'numpy.lib.scimath', 'numpy.lib.type_check', 'numpy.lib.ufunclike', 'numpy.lib.index_tricks', 'numpy.matrixlib', 'numpy.matrixlib.defmatrix', 'numpy.linalg', 'numpy.linalg.linalg', 'numpy.lib.twodim_base', 'numpy.linalg.lapack_lite', 'numpy.linalg._umath_linalg', 'numpy.lib.function_base', 'numpy.lib.histograms', 'numpy.lib.stride_tricks', 'numpy.lib.nanfunctions', 'numpy.lib.shape_base', 'numpy.lib.polynomial', 'numpy.lib.utils', 'numpy.lib.arraysetops', 'numpy.lib.npyio', 'numpy.lib.format', 'numpy.lib._datasource', 'numpy.lib._iotools', 'numpy.lib.financial', 'numpy.lib.arrayterator', 'numpy.lib.arraypad', 'numpy.lib._version', 'numpy.fft', 'numpy.fft._pocketfft', 'numpy.fft._pocketfft_internal', 'numpy.fft.helper', 'numpy.polynomial', 'numpy.polynomial.polynomial', 'numpy.polynomial.polyutils', 'numpy.polynomial._polybase', 'numpy.polynomial.chebyshev', 'numpy.polynomial.legendre', 'numpy.polynomial.hermite', 'numpy.polynomial.hermite_e', 'numpy.polynomial.laguerre', 'numpy.random', 'numpy.random._pickle', 'numpy.random.mtrand', 'cython_runtime', 'numpy.random._bit_generator', '_cython_0_29_14', 'numpy.random._common', 'secrets', 'hmac', 'numpy.random._bounded_integers', 'numpy.random._mt19937', 'numpy.random._philox', 'numpy.random._pcg64', 'numpy.random._sfc64', 'numpy.random._generator', 'numpy.ctypeslib', 'numpy.ma', 'numpy.ma.core', 'numpy.ma.extras', 'numpy.testing', 'unittest', 'unittest.result', 'unittest.util', 'unittest.case', 'difflib', 'pprint', 'unittest.suite', 'unittest.loader', 'unittest.main', 'argparse', 'gettext', 'unittest.runner', 'unittest.signals', 'numpy.testing._private', 'numpy.testing._private.utils', 'gc', 'numpy.testing._private.decorators', 'numpy.testing._private.nosetester', 'textdistance.algorithms.phonetic', 'textdistance.algorithms.sequence_based', 'textdistance.algorithms.simple', 'textdistance.algorithms.token_based', 'trainer.balance', 'pandas', 'pytz', 'pytz.exceptions', 'pytz.lazy', 'pytz.tzinfo', 'pytz.tzfile', 'dateutil', 'dateutil._version', 'pandas.compat', 'pandas.compat.numpy', 'distutils', 'distutils.version', 'pandas._libs', 'pandas._libs.tslibs', 'pandas._libs.tslibs.conversion', 'pandas._libs.tslibs.c_timestamp', 'pandas._libs.tslibs.nattype', '_cython_0_29_13', 'pandas._libs.tslibs.np_datetime', 'pandas._libs.tslibs.timezones', 'dateutil.tz', 'dateutil.tz.tz', 'six', 'dateutil.tz._common', 'six.moves', 'pandas._libs.tslibs.tzconversion', 'pandas._libs.tslibs.timedeltas', 'pandas._libs.tslibs.offsets', 'pandas._libs.tslibs.ccalendar', 'pandas._config', 'pandas._config.config', 'pandas._config.dates', 'pandas._config.display', 'pandas._config.localization', 'pandas._libs.tslibs.strptime', 'dateutil.relativedelta', 'dateutil._common', 'pandas._libs.tslibs.fields', 'pandas._libs.tslibs.parsing', 'dateutil.parser', 'pandas._libs.tslibs.period', 'pandas._libs.tslibs.frequencies', 'pandas._libs.tslibs.timestamps', 'pandas._libs.tslibs.resolution', 'pandas._libs.hashtable', 'pandas._libs.missing', 'pandas._libs.lib', 'pandas._libs.tslib', 'pandas.core', 'pandas.core.config_init', 'pandas.core.api', 'pandas.core.arrays', 'pandas.core.arrays.array_', 'pandas.core.dtypes', 'pandas.core.dtypes.common', 'pandas._libs.algos', 'pandas.core.dtypes.dtypes', 'pandas._libs.interval', 'pandas.core.dtypes.generic', 'pandas.core.dtypes.base', 'pandas.errors', 'pandas.core.dtypes.inference', 'pandas._typing', 'pandas.core.arrays.base', 'pandas.compat.numpy.function', 'pandas.util', 'pandas.util._decorators', 'pandas._libs.properties', 'pandas.core.util', 'pandas.core.util.hashing', 'pandas._libs.hashing', 'pandas.core.dtypes.cast', 'pandas.core.dtypes.missing', 'pandas.util._validators', 'pandas.core.ops', 'pandas._libs.ops', 'pandas.core.common', 'pandas.core.ops.missing', 'pandas.core.ops.roperator', 'pandas.core.ops.docstrings', 'pandas.core.sorting', 'pandas.core.algorithms', 'pandas.core.indexers', 'pandas.core.arrays.categorical', 'pandas.core.accessor', 'pandas.core.base', 'pandas.core.nanops', 'pandas.compat._optional', 'pandas.core.missing', 'pandas.io', 'pandas.io.formats', 'pandas.io.formats.console', 'pandas.core.arrays.datetimes', 'pandas.core.arrays.datetimelike', 'pandas.tseries', 'pandas.tseries.frequencies', 'pandas.tseries.offsets', 'dateutil.easter', 'pandas.core.tools', 'pandas.core.tools.datetimes', 'pandas.core.arrays._ranges', 'pandas.core.arrays.integer', 'pandas.core.tools.numeric', 'pandas.core.arrays.interval', 'pandas.core.indexes', 'pandas.core.indexes.base', 'pandas._libs.index', 'pandas._libs.join', 'pandas.core.dtypes.concat', 'pandas.core.indexes.frozen', 'pandas.io.formats.printing', 'pandas.core.strings', 'pandas.core.arrays.numpy_', 'pandas.core.arrays.period', 'pandas.core.arrays.sparse', 'pandas._libs.sparse', 'pandas.core.arrays.timedeltas', 'pandas.core.groupby', 'pandas.core.groupby.generic', 'pandas.core.frame', 'pandas.core.generic', 'pandas.core.index', 'pandas.core.indexes.api', 'pandas.core.indexes.category', 'pandas.core.indexes.datetimes', 'pandas.core.indexes.datetimelike', 'pandas.core.tools.timedeltas', 'pandas.core.indexes.numeric', 'pandas.core.indexes.interval', 'pandas.util._exceptions', 'pandas.core.indexes.multi', 'pandas.core.indexes.timedeltas', 'pandas.core.indexes.period', 'pandas.core.indexes.range', 'pandas.core.indexing', 'pandas._libs.indexing', 'pandas.core.internals', 'pandas.core.internals.blocks', 'pandas._libs.internals', 'pandas.core.internals.arrays', 'pandas.core.internals.managers', 'pandas.core.internals.concat', 'pandas.io.formats.format', 'unicodedata', 'pandas.io.common', 'csv', '_csv', 'gzip', 'mmap', 'zipfile', 'pandas.core.internals.construction', 'pandas.core.series', 'pandas._libs.reshape', 'pandas.core.indexes.accessors', 'pandas.plotting', 'pandas.plotting._core', 'pandas.plotting._matplotlib', 'pandas.plotting._matplotlib.boxplot', 'matplotlib', 'matplotlib.cbook', 'glob', 'matplotlib.cbook.deprecation', 'matplotlib.rcsetup', 'matplotlib.fontconfig_pattern', 'pyparsing', 'matplotlib.colors', 'matplotlib._color_data', 'cycler', 'matplotlib._version', 'matplotlib.ft2font', 'kiwisolver']
+DEBUG:matplotlib:CACHEDIR=/home/bachi/.cache/matplotlib
+DEBUG:matplotlib.font_manager:Using fontManager instance from /home/bachi/.cache/matplotlib/fontlist-v310.json
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Starting Deutsch trainer.
+DEBUG:Deutsch:No persisted attributes found for Trainer
+INFO:Trainer:Starting training session.
+DEBUG:matplotlib:$HOME=/home/bachi
+DEBUG:matplotlib:CONFIGDIR=/home/bachi/.config/matplotlib
+DEBUG:matplotlib:matplotlib data path: /home/bachi/.local/lib/python3.6/site-packages/matplotlib/mpl-data
+DEBUG:matplotlib:loaded rc file /home/bachi/.local/lib/python3.6/site-packages/matplotlib/mpl-data/matplotlibrc
+DEBUG:matplotlib:matplotlib version 3.1.2
+DEBUG:matplotlib:interactive is False
+DEBUG:matplotlib:platform is linux
+DEBUG:matplotlib:loaded modules: ['builtins', 'sys', '_frozen_importlib', '_imp', '_warnings', '_thread', '_weakref', '_frozen_importlib_external', '_io', 'marshal', 'posix', 'zipimport', 'encodings', 'codecs', '_codecs', 'encodings.aliases', 'encodings.utf_8', '_signal', '__main__', 'encodings.latin_1', 'io', 'abc', '_weakrefset', 'site', 'os', 'errno', 'stat', '_stat', 'posixpath', 'genericpath', 'os.path', '_collections_abc', '_sitebuiltins', 'sysconfig', '_sysconfigdata_m_linux_x86_64-linux-gnu', '_bootlocale', '_locale', 'types', 'functools', '_functools', 'collections', 'operator', '_operator', 'keyword', 'heapq', '_heapq', 'itertools', 'reprlib', '_collections', 'weakref', 'collections.abc', 'importlib', 'importlib._bootstrap', 'importlib._bootstrap_external', 'warnings', 'importlib.util', 'importlib.abc', 'importlib.machinery', 'contextlib', 'google', 'google.logging', 'mpl_toolkits', 'ruamel', 'zope', 'sitecustomize', 'apport_python_hook', 'runpy', 'pkgutil', 'trainer', 'logging', 'time', 'traceback', 'linecache', 'tokenize', 're', 'enum', 'sre_compile', '_sre', 'sre_parse', 'sre_constants', 'copyreg', 'token', 'string', '_string', 'threading', 'atexit', 'paho', 'paho.mqtt', 'paho.mqtt.client', 'paho.mqtt.subscribeoptions', 'paho.mqtt.reasoncodes', 'paho.mqtt.packettypes', 'paho.mqtt.properties', 'struct', '_struct', 'paho.mqtt.matcher', 'hashlib', '_hashlib', '_blake2', '_sha3', 'base64', 'binascii', 'uuid', 'ctypes', '_ctypes', 'ctypes._endian', 'ctypes.util', 'shutil', 'fnmatch', 'zlib', 'bz2', '_compression', '_bz2', 'lzma', '_lzma', 'pwd', 'grp', 'subprocess', 'signal', '_posixsubprocess', 'select', 'selectors', 'math', 'tempfile', 'random', 'bisect', '_bisect', '_random', 'platform', 'socket', '_socket', 'ssl', 'ipaddress', 'textwrap', '_ssl', 'urllib', 'urllib.request', 'email', 'http', 'http.client', 'email.parser', 'email.feedparser', 'email.errors', 'email._policybase', 'email.header', 'email.quoprimime', 'email.base64mime', 'email.charset', 'email.encoders', 'quopri', 'email.utils', 'datetime', '_datetime', 'urllib.parse', 'email._parseaddr', 'calendar', 'locale', 'email.message', 'uu', 'email._encoded_words', 'email.iterators', 'urllib.error', 'urllib.response', 'rich', 'typing', 'typing.io', 'typing.re', 'rich.console', 'inspect', 'ast', '_ast', 'dis', 'opcode', '_opcode', 'dataclasses', 'copy', 'getpass', 'termios', 'typing_extensions', 'rich.errors', 'rich.themes', 'rich.default_styles', 'rich.style', 'rich.color', 'colorsys', 'rich._palettes', 'rich.palette', 'rich.color_triplet', 'rich.terminal_theme', 'rich.theme', 'configparser', 'rich._emoji_replace', 'rich._emoji_codes', 'rich._log_render', 'rich.text', 'rich._loop', 'rich._pick', 'rich._wrap', 'rich.cells', 'rich._cell_widths', 'rich._lru_cache', 'rich.align', 'rich.constrain', 'rich.jupyter', 'rich.segment', 'rich.measure', 'rich.protocol', 'rich.abc', 'rich.containers', 'rich.control', 'rich.highlighter', 'rich.markup', 'rich.pager', 'pydoc', 'rich.pretty', 'array', 'rich.scope', 'rich.panel', 'rich.box', 'rich.padding', 'rich.table', 'rich._ratio', 'rich.styled', 'rich.prompt', 'conf', 'conf.config', 'trainer.quiz_base', 'pickle', '_compat_pickle', '_pickle', 'trainer.stats', 'trainer.trainer_deutsch', 'textdistance', 'textdistance.algorithms', 'textdistance.algorithms.compression_based', 'fractions', 'decimal', 'numbers', '_decimal', 'textdistance.algorithms.base', 'textdistance.libraries', 'json', 'json.decoder', 'json.scanner', '_json', 'json.encoder', 'textdistance.utils', 'textdistance.algorithms.edit_based', 'numpy', '__future__', 'numpy._globals', 'numpy.__config__', 'numpy.version', 'numpy._distributor_init', 'numpy.core', 'numpy.core.multiarray', 'numpy.core.overrides', 'numpy.core._multiarray_umath', 'numpy.compat', 'numpy.compat._inspect', 'numpy.compat.py3k', 'pathlib', 'ntpath', 'numpy.core.umath', 'numpy.core.numerictypes', 'numpy.core._string_helpers', 'numpy.core._type_aliases', 'numpy.core._dtype', 'numpy.core.numeric', 'numpy.core.shape_base', 'numpy.core._asarray', 'numpy.core.fromnumeric', 'numpy.core._methods', 'numpy.core._exceptions', 'numpy.core._ufunc_config', 'numpy.core.arrayprint', 'numpy.core.defchararray', 'numpy.core.records', 'numpy.core.memmap', 'numpy.core.function_base', 'numpy.core.machar', 'numpy.core.getlimits', 'numpy.core.einsumfunc', 'numpy.core._add_newdocs', 'numpy.core._multiarray_tests', 'numpy.core._dtype_ctypes', 'numpy.core._internal', 'numpy._pytesttester', 'numpy.lib', 'numpy.lib.mixins', 'numpy.lib.scimath', 'numpy.lib.type_check', 'numpy.lib.ufunclike', 'numpy.lib.index_tricks', 'numpy.matrixlib', 'numpy.matrixlib.defmatrix', 'numpy.linalg', 'numpy.linalg.linalg', 'numpy.lib.twodim_base', 'numpy.linalg.lapack_lite', 'numpy.linalg._umath_linalg', 'numpy.lib.function_base', 'numpy.lib.histograms', 'numpy.lib.stride_tricks', 'numpy.lib.nanfunctions', 'numpy.lib.shape_base', 'numpy.lib.polynomial', 'numpy.lib.utils', 'numpy.lib.arraysetops', 'numpy.lib.npyio', 'numpy.lib.format', 'numpy.lib._datasource', 'numpy.lib._iotools', 'numpy.lib.financial', 'numpy.lib.arrayterator', 'numpy.lib.arraypad', 'numpy.lib._version', 'numpy.fft', 'numpy.fft._pocketfft', 'numpy.fft._pocketfft_internal', 'numpy.fft.helper', 'numpy.polynomial', 'numpy.polynomial.polynomial', 'numpy.polynomial.polyutils', 'numpy.polynomial._polybase', 'numpy.polynomial.chebyshev', 'numpy.polynomial.legendre', 'numpy.polynomial.hermite', 'numpy.polynomial.hermite_e', 'numpy.polynomial.laguerre', 'numpy.random', 'numpy.random._pickle', 'numpy.random.mtrand', 'cython_runtime', 'numpy.random._bit_generator', '_cython_0_29_14', 'numpy.random._common', 'secrets', 'hmac', 'numpy.random._bounded_integers', 'numpy.random._mt19937', 'numpy.random._philox', 'numpy.random._pcg64', 'numpy.random._sfc64', 'numpy.random._generator', 'numpy.ctypeslib', 'numpy.ma', 'numpy.ma.core', 'numpy.ma.extras', 'numpy.testing', 'unittest', 'unittest.result', 'unittest.util', 'unittest.case', 'difflib', 'pprint', 'unittest.suite', 'unittest.loader', 'unittest.main', 'argparse', 'gettext', 'unittest.runner', 'unittest.signals', 'numpy.testing._private', 'numpy.testing._private.utils', 'gc', 'numpy.testing._private.decorators', 'numpy.testing._private.nosetester', 'textdistance.algorithms.phonetic', 'textdistance.algorithms.sequence_based', 'textdistance.algorithms.simple', 'textdistance.algorithms.token_based', 'trainer.balance', 'pandas', 'pytz', 'pytz.exceptions', 'pytz.lazy', 'pytz.tzinfo', 'pytz.tzfile', 'dateutil', 'dateutil._version', 'pandas.compat', 'pandas.compat.numpy', 'distutils', 'distutils.version', 'pandas._libs', 'pandas._libs.tslibs', 'pandas._libs.tslibs.conversion', 'pandas._libs.tslibs.c_timestamp', 'pandas._libs.tslibs.nattype', '_cython_0_29_13', 'pandas._libs.tslibs.np_datetime', 'pandas._libs.tslibs.timezones', 'dateutil.tz', 'dateutil.tz.tz', 'six', 'dateutil.tz._common', 'six.moves', 'pandas._libs.tslibs.tzconversion', 'pandas._libs.tslibs.timedeltas', 'pandas._libs.tslibs.offsets', 'pandas._libs.tslibs.ccalendar', 'pandas._config', 'pandas._config.config', 'pandas._config.dates', 'pandas._config.display', 'pandas._config.localization', 'pandas._libs.tslibs.strptime', 'dateutil.relativedelta', 'dateutil._common', 'pandas._libs.tslibs.fields', 'pandas._libs.tslibs.parsing', 'dateutil.parser', 'pandas._libs.tslibs.period', 'pandas._libs.tslibs.frequencies', 'pandas._libs.tslibs.timestamps', 'pandas._libs.tslibs.resolution', 'pandas._libs.hashtable', 'pandas._libs.missing', 'pandas._libs.lib', 'pandas._libs.tslib', 'pandas.core', 'pandas.core.config_init', 'pandas.core.api', 'pandas.core.arrays', 'pandas.core.arrays.array_', 'pandas.core.dtypes', 'pandas.core.dtypes.common', 'pandas._libs.algos', 'pandas.core.dtypes.dtypes', 'pandas._libs.interval', 'pandas.core.dtypes.generic', 'pandas.core.dtypes.base', 'pandas.errors', 'pandas.core.dtypes.inference', 'pandas._typing', 'pandas.core.arrays.base', 'pandas.compat.numpy.function', 'pandas.util', 'pandas.util._decorators', 'pandas._libs.properties', 'pandas.core.util', 'pandas.core.util.hashing', 'pandas._libs.hashing', 'pandas.core.dtypes.cast', 'pandas.core.dtypes.missing', 'pandas.util._validators', 'pandas.core.ops', 'pandas._libs.ops', 'pandas.core.common', 'pandas.core.ops.missing', 'pandas.core.ops.roperator', 'pandas.core.ops.docstrings', 'pandas.core.sorting', 'pandas.core.algorithms', 'pandas.core.indexers', 'pandas.core.arrays.categorical', 'pandas.core.accessor', 'pandas.core.base', 'pandas.core.nanops', 'pandas.compat._optional', 'pandas.core.missing', 'pandas.io', 'pandas.io.formats', 'pandas.io.formats.console', 'pandas.core.arrays.datetimes', 'pandas.core.arrays.datetimelike', 'pandas.tseries', 'pandas.tseries.frequencies', 'pandas.tseries.offsets', 'dateutil.easter', 'pandas.core.tools', 'pandas.core.tools.datetimes', 'pandas.core.arrays._ranges', 'pandas.core.arrays.integer', 'pandas.core.tools.numeric', 'pandas.core.arrays.interval', 'pandas.core.indexes', 'pandas.core.indexes.base', 'pandas._libs.index', 'pandas._libs.join', 'pandas.core.dtypes.concat', 'pandas.core.indexes.frozen', 'pandas.io.formats.printing', 'pandas.core.strings', 'pandas.core.arrays.numpy_', 'pandas.core.arrays.period', 'pandas.core.arrays.sparse', 'pandas._libs.sparse', 'pandas.core.arrays.timedeltas', 'pandas.core.groupby', 'pandas.core.groupby.generic', 'pandas.core.frame', 'pandas.core.generic', 'pandas.core.index', 'pandas.core.indexes.api', 'pandas.core.indexes.category', 'pandas.core.indexes.datetimes', 'pandas.core.indexes.datetimelike', 'pandas.core.tools.timedeltas', 'pandas.core.indexes.numeric', 'pandas.core.indexes.interval', 'pandas.util._exceptions', 'pandas.core.indexes.multi', 'pandas.core.indexes.timedeltas', 'pandas.core.indexes.period', 'pandas.core.indexes.range', 'pandas.core.indexing', 'pandas._libs.indexing', 'pandas.core.internals', 'pandas.core.internals.blocks', 'pandas._libs.internals', 'pandas.core.internals.arrays', 'pandas.core.internals.managers', 'pandas.core.internals.concat', 'pandas.io.formats.format', 'unicodedata', 'pandas.io.common', 'csv', '_csv', 'gzip', 'mmap', 'zipfile', 'pandas.core.internals.construction', 'pandas.core.series', 'pandas._libs.reshape', 'pandas.core.indexes.accessors', 'pandas.plotting', 'pandas.plotting._core', 'pandas.plotting._matplotlib', 'pandas.plotting._matplotlib.boxplot', 'matplotlib', 'matplotlib.cbook', 'glob', 'matplotlib.cbook.deprecation', 'matplotlib.rcsetup', 'matplotlib.fontconfig_pattern', 'pyparsing', 'matplotlib.colors', 'matplotlib._color_data', 'cycler', 'matplotlib._version', 'matplotlib.ft2font', 'kiwisolver']
+DEBUG:matplotlib:CACHEDIR=/home/bachi/.cache/matplotlib
+DEBUG:matplotlib.font_manager:Using fontManager instance from /home/bachi/.cache/matplotlib/fontlist-v310.json
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Starting Deutsch trainer.
+DEBUG:Deutsch:No persisted attributes found for Trainer
+INFO:Trainer:Completed Deutsch with 83 points in 34s
+INFO:Trainer:Starting Deutsch trainer.
+INFO:Deutsch:Loaded persisted attributes from trainer/data/Deutsch.pickle
+INFO:Trainer:Completed Deutsch with 90 points in 37s
+INFO:Trainer:Starting Deutsch trainer.
+INFO:Deutsch:Loaded persisted attributes from trainer/data/Deutsch.pickle
+INFO:Trainer:Starting training session.
+DEBUG:matplotlib:$HOME=/home/bachi
+DEBUG:matplotlib:CONFIGDIR=/home/bachi/.config/matplotlib
+DEBUG:matplotlib:matplotlib data path: /home/bachi/.local/lib/python3.6/site-packages/matplotlib/mpl-data
+DEBUG:matplotlib:loaded rc file /home/bachi/.local/lib/python3.6/site-packages/matplotlib/mpl-data/matplotlibrc
+DEBUG:matplotlib:matplotlib version 3.1.2
+DEBUG:matplotlib:interactive is False
+DEBUG:matplotlib:platform is linux
+DEBUG:matplotlib:loaded modules: ['builtins', 'sys', '_frozen_importlib', '_imp', '_warnings', '_thread', '_weakref', '_frozen_importlib_external', '_io', 'marshal', 'posix', 'zipimport', 'encodings', 'codecs', '_codecs', 'encodings.aliases', 'encodings.utf_8', '_signal', '__main__', 'encodings.latin_1', 'io', 'abc', '_weakrefset', 'site', 'os', 'errno', 'stat', '_stat', 'posixpath', 'genericpath', 'os.path', '_collections_abc', '_sitebuiltins', 'sysconfig', '_sysconfigdata_m_linux_x86_64-linux-gnu', '_bootlocale', '_locale', 'types', 'functools', '_functools', 'collections', 'operator', '_operator', 'keyword', 'heapq', '_heapq', 'itertools', 'reprlib', '_collections', 'weakref', 'collections.abc', 'importlib', 'importlib._bootstrap', 'importlib._bootstrap_external', 'warnings', 'importlib.util', 'importlib.abc', 'importlib.machinery', 'contextlib', 'google', 'google.logging', 'mpl_toolkits', 'ruamel', 'zope', 'sitecustomize', 'apport_python_hook', 'runpy', 'pkgutil', 'trainer', 'logging', 'time', 'traceback', 'linecache', 'tokenize', 're', 'enum', 'sre_compile', '_sre', 'sre_parse', 'sre_constants', 'copyreg', 'token', 'string', '_string', 'threading', 'atexit', 'paho', 'paho.mqtt', 'paho.mqtt.client', 'paho.mqtt.subscribeoptions', 'paho.mqtt.reasoncodes', 'paho.mqtt.packettypes', 'paho.mqtt.properties', 'struct', '_struct', 'paho.mqtt.matcher', 'hashlib', '_hashlib', '_blake2', '_sha3', 'base64', 'binascii', 'uuid', 'ctypes', '_ctypes', 'ctypes._endian', 'ctypes.util', 'shutil', 'fnmatch', 'zlib', 'bz2', '_compression', '_bz2', 'lzma', '_lzma', 'pwd', 'grp', 'subprocess', 'signal', '_posixsubprocess', 'select', 'selectors', 'math', 'tempfile', 'random', 'bisect', '_bisect', '_random', 'platform', 'socket', '_socket', 'ssl', 'ipaddress', 'textwrap', '_ssl', 'urllib', 'urllib.request', 'email', 'http', 'http.client', 'email.parser', 'email.feedparser', 'email.errors', 'email._policybase', 'email.header', 'email.quoprimime', 'email.base64mime', 'email.charset', 'email.encoders', 'quopri', 'email.utils', 'datetime', '_datetime', 'urllib.parse', 'email._parseaddr', 'calendar', 'locale', 'email.message', 'uu', 'email._encoded_words', 'email.iterators', 'urllib.error', 'urllib.response', 'rich', 'typing', 'typing.io', 'typing.re', 'rich.console', 'inspect', 'ast', '_ast', 'dis', 'opcode', '_opcode', 'dataclasses', 'copy', 'getpass', 'termios', 'typing_extensions', 'rich.errors', 'rich.themes', 'rich.default_styles', 'rich.style', 'rich.color', 'colorsys', 'rich._palettes', 'rich.palette', 'rich.color_triplet', 'rich.terminal_theme', 'rich.theme', 'configparser', 'rich._emoji_replace', 'rich._emoji_codes', 'rich._log_render', 'rich.text', 'rich._loop', 'rich._pick', 'rich._wrap', 'rich.cells', 'rich._cell_widths', 'rich._lru_cache', 'rich.align', 'rich.constrain', 'rich.jupyter', 'rich.segment', 'rich.measure', 'rich.protocol', 'rich.abc', 'rich.containers', 'rich.control', 'rich.highlighter', 'rich.markup', 'rich.pager', 'pydoc', 'rich.pretty', 'array', 'rich.scope', 'rich.panel', 'rich.box', 'rich.padding', 'rich.table', 'rich._ratio', 'rich.styled', 'rich.prompt', 'conf', 'conf.config', 'trainer.quiz_base', 'pickle', '_compat_pickle', '_pickle', 'trainer.stats', 'trainer.trainer_deutsch', 'textdistance', 'textdistance.algorithms', 'textdistance.algorithms.compression_based', 'fractions', 'decimal', 'numbers', '_decimal', 'textdistance.algorithms.base', 'textdistance.libraries', 'json', 'json.decoder', 'json.scanner', '_json', 'json.encoder', 'textdistance.utils', 'textdistance.algorithms.edit_based', 'numpy', '__future__', 'numpy._globals', 'numpy.__config__', 'numpy.version', 'numpy._distributor_init', 'numpy.core', 'numpy.core.multiarray', 'numpy.core.overrides', 'numpy.core._multiarray_umath', 'numpy.compat', 'numpy.compat._inspect', 'numpy.compat.py3k', 'pathlib', 'ntpath', 'numpy.core.umath', 'numpy.core.numerictypes', 'numpy.core._string_helpers', 'numpy.core._type_aliases', 'numpy.core._dtype', 'numpy.core.numeric', 'numpy.core.shape_base', 'numpy.core._asarray', 'numpy.core.fromnumeric', 'numpy.core._methods', 'numpy.core._exceptions', 'numpy.core._ufunc_config', 'numpy.core.arrayprint', 'numpy.core.defchararray', 'numpy.core.records', 'numpy.core.memmap', 'numpy.core.function_base', 'numpy.core.machar', 'numpy.core.getlimits', 'numpy.core.einsumfunc', 'numpy.core._add_newdocs', 'numpy.core._multiarray_tests', 'numpy.core._dtype_ctypes', 'numpy.core._internal', 'numpy._pytesttester', 'numpy.lib', 'numpy.lib.mixins', 'numpy.lib.scimath', 'numpy.lib.type_check', 'numpy.lib.ufunclike', 'numpy.lib.index_tricks', 'numpy.matrixlib', 'numpy.matrixlib.defmatrix', 'numpy.linalg', 'numpy.linalg.linalg', 'numpy.lib.twodim_base', 'numpy.linalg.lapack_lite', 'numpy.linalg._umath_linalg', 'numpy.lib.function_base', 'numpy.lib.histograms', 'numpy.lib.stride_tricks', 'numpy.lib.nanfunctions', 'numpy.lib.shape_base', 'numpy.lib.polynomial', 'numpy.lib.utils', 'numpy.lib.arraysetops', 'numpy.lib.npyio', 'numpy.lib.format', 'numpy.lib._datasource', 'numpy.lib._iotools', 'numpy.lib.financial', 'numpy.lib.arrayterator', 'numpy.lib.arraypad', 'numpy.lib._version', 'numpy.fft', 'numpy.fft._pocketfft', 'numpy.fft._pocketfft_internal', 'numpy.fft.helper', 'numpy.polynomial', 'numpy.polynomial.polynomial', 'numpy.polynomial.polyutils', 'numpy.polynomial._polybase', 'numpy.polynomial.chebyshev', 'numpy.polynomial.legendre', 'numpy.polynomial.hermite', 'numpy.polynomial.hermite_e', 'numpy.polynomial.laguerre', 'numpy.random', 'numpy.random._pickle', 'numpy.random.mtrand', 'cython_runtime', 'numpy.random._bit_generator', '_cython_0_29_14', 'numpy.random._common', 'secrets', 'hmac', 'numpy.random._bounded_integers', 'numpy.random._mt19937', 'numpy.random._philox', 'numpy.random._pcg64', 'numpy.random._sfc64', 'numpy.random._generator', 'numpy.ctypeslib', 'numpy.ma', 'numpy.ma.core', 'numpy.ma.extras', 'numpy.testing', 'unittest', 'unittest.result', 'unittest.util', 'unittest.case', 'difflib', 'pprint', 'unittest.suite', 'unittest.loader', 'unittest.main', 'argparse', 'gettext', 'unittest.runner', 'unittest.signals', 'numpy.testing._private', 'numpy.testing._private.utils', 'gc', 'numpy.testing._private.decorators', 'numpy.testing._private.nosetester', 'textdistance.algorithms.phonetic', 'textdistance.algorithms.sequence_based', 'textdistance.algorithms.simple', 'textdistance.algorithms.token_based', 'trainer.balance', 'pandas', 'pytz', 'pytz.exceptions', 'pytz.lazy', 'pytz.tzinfo', 'pytz.tzfile', 'dateutil', 'dateutil._version', 'pandas.compat', 'pandas.compat.numpy', 'distutils', 'distutils.version', 'pandas._libs', 'pandas._libs.tslibs', 'pandas._libs.tslibs.conversion', 'pandas._libs.tslibs.c_timestamp', 'pandas._libs.tslibs.nattype', '_cython_0_29_13', 'pandas._libs.tslibs.np_datetime', 'pandas._libs.tslibs.timezones', 'dateutil.tz', 'dateutil.tz.tz', 'six', 'dateutil.tz._common', 'six.moves', 'pandas._libs.tslibs.tzconversion', 'pandas._libs.tslibs.timedeltas', 'pandas._libs.tslibs.offsets', 'pandas._libs.tslibs.ccalendar', 'pandas._config', 'pandas._config.config', 'pandas._config.dates', 'pandas._config.display', 'pandas._config.localization', 'pandas._libs.tslibs.strptime', 'dateutil.relativedelta', 'dateutil._common', 'pandas._libs.tslibs.fields', 'pandas._libs.tslibs.parsing', 'dateutil.parser', 'pandas._libs.tslibs.period', 'pandas._libs.tslibs.frequencies', 'pandas._libs.tslibs.timestamps', 'pandas._libs.tslibs.resolution', 'pandas._libs.hashtable', 'pandas._libs.missing', 'pandas._libs.lib', 'pandas._libs.tslib', 'pandas.core', 'pandas.core.config_init', 'pandas.core.api', 'pandas.core.arrays', 'pandas.core.arrays.array_', 'pandas.core.dtypes', 'pandas.core.dtypes.common', 'pandas._libs.algos', 'pandas.core.dtypes.dtypes', 'pandas._libs.interval', 'pandas.core.dtypes.generic', 'pandas.core.dtypes.base', 'pandas.errors', 'pandas.core.dtypes.inference', 'pandas._typing', 'pandas.core.arrays.base', 'pandas.compat.numpy.function', 'pandas.util', 'pandas.util._decorators', 'pandas._libs.properties', 'pandas.core.util', 'pandas.core.util.hashing', 'pandas._libs.hashing', 'pandas.core.dtypes.cast', 'pandas.core.dtypes.missing', 'pandas.util._validators', 'pandas.core.ops', 'pandas._libs.ops', 'pandas.core.common', 'pandas.core.ops.missing', 'pandas.core.ops.roperator', 'pandas.core.ops.docstrings', 'pandas.core.sorting', 'pandas.core.algorithms', 'pandas.core.indexers', 'pandas.core.arrays.categorical', 'pandas.core.accessor', 'pandas.core.base', 'pandas.core.nanops', 'pandas.compat._optional', 'pandas.core.missing', 'pandas.io', 'pandas.io.formats', 'pandas.io.formats.console', 'pandas.core.arrays.datetimes', 'pandas.core.arrays.datetimelike', 'pandas.tseries', 'pandas.tseries.frequencies', 'pandas.tseries.offsets', 'dateutil.easter', 'pandas.core.tools', 'pandas.core.tools.datetimes', 'pandas.core.arrays._ranges', 'pandas.core.arrays.integer', 'pandas.core.tools.numeric', 'pandas.core.arrays.interval', 'pandas.core.indexes', 'pandas.core.indexes.base', 'pandas._libs.index', 'pandas._libs.join', 'pandas.core.dtypes.concat', 'pandas.core.indexes.frozen', 'pandas.io.formats.printing', 'pandas.core.strings', 'pandas.core.arrays.numpy_', 'pandas.core.arrays.period', 'pandas.core.arrays.sparse', 'pandas._libs.sparse', 'pandas.core.arrays.timedeltas', 'pandas.core.groupby', 'pandas.core.groupby.generic', 'pandas.core.frame', 'pandas.core.generic', 'pandas.core.index', 'pandas.core.indexes.api', 'pandas.core.indexes.category', 'pandas.core.indexes.datetimes', 'pandas.core.indexes.datetimelike', 'pandas.core.tools.timedeltas', 'pandas.core.indexes.numeric', 'pandas.core.indexes.interval', 'pandas.util._exceptions', 'pandas.core.indexes.multi', 'pandas.core.indexes.timedeltas', 'pandas.core.indexes.period', 'pandas.core.indexes.range', 'pandas.core.indexing', 'pandas._libs.indexing', 'pandas.core.internals', 'pandas.core.internals.blocks', 'pandas._libs.internals', 'pandas.core.internals.arrays', 'pandas.core.internals.managers', 'pandas.core.internals.concat', 'pandas.io.formats.format', 'unicodedata', 'pandas.io.common', 'csv', '_csv', 'gzip', 'mmap', 'zipfile', 'pandas.core.internals.construction', 'pandas.core.series', 'pandas._libs.reshape', 'pandas.core.indexes.accessors', 'pandas.plotting', 'pandas.plotting._core', 'pandas.plotting._matplotlib', 'pandas.plotting._matplotlib.boxplot', 'matplotlib', 'matplotlib.cbook', 'glob', 'matplotlib.cbook.deprecation', 'matplotlib.rcsetup', 'matplotlib.fontconfig_pattern', 'pyparsing', 'matplotlib.colors', 'matplotlib._color_data', 'cycler', 'matplotlib._version', 'matplotlib.ft2font', 'kiwisolver']
+DEBUG:matplotlib:CACHEDIR=/home/bachi/.cache/matplotlib
+DEBUG:matplotlib.font_manager:Using fontManager instance from /home/bachi/.cache/matplotlib/fontlist-v310.json
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Starting Deutsch trainer.
+INFO:Deutsch:Loaded persisted attributes from trainer/data/Deutsch.pickle
+INFO:Trainer:Starting training session.
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Starting Deutsch trainer.
+INFO:Deutsch:Loaded persisted attributes from trainer/data/Deutsch.pickle
+INFO:Trainer:Starting training session.
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Starting Deutsch trainer.
+INFO:Deutsch:Loaded persisted attributes from trainer/data/Deutsch.pickle
+INFO:Trainer:Starting training session.
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Starting Deutsch trainer.
+INFO:Deutsch:Loaded persisted attributes from trainer/data/Deutsch.pickle
+INFO:Trainer:Completed Deutsch with 68 points in 46s
+INFO:Trainer:Starting Deutsch trainer.
+INFO:Deutsch:Loaded persisted attributes from trainer/data/Deutsch.pickle
+INFO:Trainer:Completed Deutsch with 90 points in 26s
+INFO:Trainer:Starting training session.
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Starting Deutsch trainer.
+INFO:Deutsch:Loaded persisted attributes from trainer/data/Deutsch.pickle
+INFO:Trainer:Completed Deutsch with 83 points in 49s
+INFO:Trainer:Starting training session.
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Starting training session.
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Starting English trainer.
+INFO:English:Loaded persisted attributes from trainer/data/English.pickle
+INFO:Trainer:Starting training session.
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Starting English trainer.
+INFO:English:Loaded persisted attributes from trainer/data/English.pickle
+INFO:Trainer:Completed English with 35 points in 21s
+INFO:Trainer:Starting English trainer.
+INFO:English:Loaded persisted attributes from trainer/data/English.pickle
+INFO:Trainer:Starting training session.
+INFO:Trainer:Starting training session.
+INFO:Trainer:Starting training session.
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Starting English trainer.
+INFO:English:Loaded persisted attributes from trainer/data/English.pickle
+INFO:Trainer:Starting training session.
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Starting Geografie trainer.
+DEBUG:Geografie:No persisted attributes found for Trainer
+INFO:Trainer:Completed Geografie with 80 points in 22s
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Starting training session.
+WARNING:Trainer:No quiz balancer data found, generating a new one.
+INFO:Trainer:Starting training session.
+WARNING:Trainer:No quiz balancer data found, generating a new one.
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Starting training session.
+WARNING:Trainer:No quiz balancer data found, generating a new one.
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Starting training session.
+WARNING:Trainer:No quiz balancer data found, generating a new one.
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Starting English trainer.
+DEBUG:English:Loaded persisted attributes from trainer/data/English.pickle
+INFO:Trainer:Starting training session.
+WARNING:Trainer:No quiz balancer data found, generating a new one.
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Starting English trainer.
+DEBUG:English:Loaded persisted attributes from trainer/data/English.pickle
+INFO:Trainer:Completed English with 10 points in 3s
+INFO:Trainer:Starting training session.
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Starting English trainer.
+DEBUG:English:Loaded persisted attributes from trainer/data/English.pickle
+INFO:Trainer:Completed English with 10 points in 3s
+INFO:Trainer:Starting English trainer.
+DEBUG:English:Loaded persisted attributes from trainer/data/English.pickle
+INFO:Trainer:Completed English with 10 points in 3s
+INFO:Trainer:Starting training session.
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Starting English trainer.
+DEBUG:English:Loaded persisted attributes from trainer/data/English.pickle
+INFO:Trainer:Completed English with 5 points in 7s
+INFO:Trainer:Starting Einmaleins gemischt trainer.
+DEBUG:Einmaleins gemischt:Loaded persisted attributes from trainer/data/Einmaleins gemischt.pickle
+INFO:Trainer:Starting training session.
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Starting Einmaleins gemischt trainer.
+DEBUG:Einmaleins gemischt:Loaded persisted attributes from trainer/data/Einmaleins gemischt.pickle
+INFO:Trainer:Starting training session.
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Starting training session.
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Starting training session.
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Starting training session.
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Starting training session.
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Starting training session.
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Starting training session.
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Starting training session.
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Starting Einmaleins gemischt trainer.
+DEBUG:Einmaleins gemischt:Loaded persisted attributes from trainer/data/Einmaleins gemischt.pickle
+INFO:Trainer:Starting training session.
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Starting training session.
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Starting training session.
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Starting training session.
+INFO:Trainer:Starting training session.
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Starting Division trainer.
+DEBUG:Division:No persisted attributes found for Trainer
+INFO:Trainer:Starting training session.
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Starting Einmaleins gemischt trainer.
+DEBUG:Einmaleins gemischt:Loaded persisted attributes from trainer/data/Einmaleins gemischt.pickle
+INFO:Trainer:Starting training session.
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Starting Einmaleins gemischt trainer.
+DEBUG:Einmaleins gemischt:No persisted attributes found for Trainer
+INFO:Trainer:Starting training session.
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Starting Division trainer.
+DEBUG:Division:No persisted attributes found for Trainer
+INFO:Trainer:Completed Division with 79 points in 36s
+INFO:Trainer:Starting training session.
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Starting Deutsch trainer.
+DEBUG:Deutsch:Loaded persisted attributes from trainer/data/Deutsch.pickle
+INFO:Trainer:Completed Deutsch with 10 points in 63s
+INFO:Trainer:Starting training session.
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Starting Current English trainer.
+DEBUG:English neue:No persisted attributes found for Trainer
+INFO:Trainer:Completed Current English with 50 points in 35s
+INFO:Trainer:Starting Current English trainer.
+DEBUG:English neue:Loaded persisted attributes from trainer/data/English neue.pickle
+INFO:Trainer:Starting training session.
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Starting Current English trainer.
+DEBUG:English neue:Loaded persisted attributes from trainer/data/English neue.pickle
+INFO:Trainer:Starting training session.
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Starting Current English trainer.
+DEBUG:English neue:Loaded persisted attributes from trainer/data/English neue.pickle
+INFO:Trainer:Starting training session.
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Starting Division trainer.
+DEBUG:Division:Loaded persisted attributes from trainer/data/Division.pickle
+INFO:Trainer:Starting training session.
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Starting Current English trainer.
+DEBUG:English neue:Loaded persisted attributes from trainer/data/English neue.pickle
+INFO:Trainer:Starting training session.
+INFO:root:Timekeeper ist aktiv :)
+DEBUG:root:Time left: 1, Status: True
+INFO:root:Noch 90 Minuten.
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 1 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 2 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 3 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 4 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 5 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - logging out in 30sec...
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 1 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 2 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 3 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 4 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 5 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - logging out in 30sec...
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 1 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 2 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 3 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 4 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 5 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - logging out in 30sec...
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 1 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 2 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 3 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 4 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 5 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - logging out in 30sec...
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 1 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 2 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 3 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 4 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 5 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - logging out in 30sec...
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 1 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 2 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 3 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 4 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 5 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - logging out in 30sec...
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 1 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 2 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 3 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 4 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 5 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - logging out in 30sec...
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 1 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 2 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 3 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 4 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 5 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - logging out in 30sec...
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 1 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 2 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 3 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 4 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 5 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - logging out in 30sec...
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 1 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 2 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 3 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 4 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 5 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - logging out in 30sec...
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 1 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 2 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 3 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 4 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 5 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - logging out in 30sec...
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 1 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 2 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 3 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 4 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 5 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - logging out in 30sec...
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 1 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 2 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 3 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 4 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - retry 5 / 5
+
+DEBUG:root:Time left: 90, Status: False
+INFO:root:Master timekeeper is not online - logging out in 30sec...
+
+INFO:root:Timekeeper ist aktiv :)
+DEBUG:root:Time left: 1, Status: True
+INFO:root:Noch 90 Minuten.
+DEBUG:root:Time left: 90, Status: True
+DEBUG:root:Time left: 90, Status: True
+DEBUG:root:Time left: 90, Status: True
+DEBUG:root:Time left: 90, Status: True
+DEBUG:root:Time left: 90, Status: True
+DEBUG:root:Time left: 90, Status: True
+DEBUG:root:Time left: 90, Status: True
+DEBUG:root:Time left: 90, Status: True
+DEBUG:root:Time left: 90, Status: True
+DEBUG:root:Time left: 90, Status: True
+DEBUG:root:Time left: 90, Status: True
+INFO:Manager:Starting timekpr-mqtt...
+INFO:Manager:Connected to MQTT broker.
+INFO:root:Timekeeper ist aktiv :)
+DEBUG:root:Time left: 1, Status: 2021-08-22 16:24:30.950876
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch 0 Minuten.
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (1m used)
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 603, Max left: 14400
+INFO:Manager:Set time left: +603
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 603, Max left: 14400
+INFO:Manager:Set time left: +603
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 603, Max left: 14400
+INFO:Manager:Set time left: +603
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 603, Max left: 14400
+INFO:Manager:Set time left: +603
+INFO:Manager:Starting timekpr-mqtt...
+INFO:Manager:Connected to MQTT broker.
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 603, Max left: 14400
+INFO:Manager:Set time left: +603
+INFO:Manager:Starting timekpr-mqtt...
+INFO:Manager:Connected to MQTT broker.
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 603, Max left: 14400
+INFO:Manager:Set time left: +<module 'time' (built-in)>
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:603
+DEBUG:Manager:Requested: 603, Max left: 14400
+INFO:Manager:Set time left: =<module 'time' (built-in)>
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:603
+DEBUG:Manager:Requested: 603, Max left: 14400
+INFO:Manager:Set time left: =<module 'time' (built-in)>
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:3603
+DEBUG:Manager:Requested: 3603, Max left: 14400
+INFO:Manager:Set time left: =<module 'time' (built-in)>
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:603
+DEBUG:Manager:Requested: 603, Max left: 14400
+INFO:Manager:Set time left: =<module 'time' (built-in)>
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:183
+DEBUG:Manager:Requested: 183, Max left: 14400
+INFO:Manager:Set time left: =<module 'time' (built-in)>
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:3603
+DEBUG:Manager:Requested: 3603, Max left: 14400
+INFO:Manager:Set time left: =<module 'time' (built-in)>
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 603, Max left: 10797.0
+INFO:Manager:Set time left: +<module 'time' (built-in)>
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:603
+DEBUG:Manager:Requested: 603, Max left: 14400
+INFO:Manager:Set time left: =<module 'time' (built-in)>
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:603
+DEBUG:Manager:Requested: 603, Max left: 14400
+INFO:Manager:Set time left: =<module 'time' (built-in)>
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 603, Max left: 13797.0
+INFO:Manager:Set time left: +<module 'time' (built-in)>
+INFO:Manager:Starting timekpr-mqtt...
+INFO:Manager:Connected to MQTT broker.
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 603, Max left: 14400
+INFO:Manager:Set time left: +<module 'time' (built-in)>
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:183
+DEBUG:Manager:Requested: 183, Max left: 14400
+INFO:Manager:Set time left: =<module 'time' (built-in)>
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:3603
+DEBUG:Manager:Requested: 3603, Max left: 14400
+INFO:Manager:Set time left: =<module 'time' (built-in)>
+INFO:Manager:Starting timekpr-mqtt...
+INFO:Manager:Connected to MQTT broker.
+INFO:Manager:Starting timekpr-mqtt...
+INFO:Manager:Connected to MQTT broker.
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 603, Max left: 9000.0
+INFO:Manager:Set time left: +<module 'time' (built-in)>
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:183
+DEBUG:Manager:Requested: 183, Max left: 14400
+INFO:Manager:Set time left: =<module 'time' (built-in)>
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:603
+DEBUG:Manager:Requested: 603, Max left: 14400
+INFO:Manager:Set time left: =<module 'time' (built-in)>
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 603, Max left: 13800
+INFO:Manager:Set time left: +<module 'time' (built-in)>
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 603, Max left: 13800
+INFO:Manager:Set time left: +<module 'time' (built-in)>
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 603, Max left: 13800
+INFO:Manager:Set time left: +<module 'time' (built-in)>
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 603, Max left: 13800
+INFO:Manager:Set time left: +<module 'time' (built-in)>
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 603, Max left: 13800
+INFO:Manager:Set time left: +<module 'time' (built-in)>
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 603, Max left: 13800
+INFO:Manager:Set time left: +<module 'time' (built-in)>
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:603
+DEBUG:Manager:Requested: 603, Max left: 14400
+INFO:Manager:Set time left: =<module 'time' (built-in)>
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:3603
+DEBUG:Manager:Requested: 3603, Max left: 14400
+INFO:Manager:Set time left: =<module 'time' (built-in)>
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 603, Max left: 10800
+INFO:Manager:Set time left: +<module 'time' (built-in)>
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 603, Max left: 13800
+INFO:Manager:Set time left: +<module 'time' (built-in)>
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 603, Max left: 13800
+INFO:Manager:Set time left: +<module 'time' (built-in)>
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 603, Max left: 13800
+INFO:Manager:Set time left: +<module 'time' (built-in)>
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 603, Max left: 13800
+INFO:Manager:Set time left: +<module 'time' (built-in)>
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 603, Max left: 13800
+INFO:Manager:Set time left: +<module 'time' (built-in)>
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 603, Max left: 13800
+INFO:Manager:Set time left: +<module 'time' (built-in)>
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 603, Max left: 13800
+INFO:Manager:Set time left: +<module 'time' (built-in)>
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 603, Max left: 13800
+INFO:Manager:Set time left: +<module 'time' (built-in)>
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 603, Max left: 13800
+INFO:Manager:Set time left: +<module 'time' (built-in)>
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 603, Max left: 13800
+INFO:Manager:Set time left: +<module 'time' (built-in)>
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 603, Max left: 13800
+INFO:Manager:Set time left: +<module 'time' (built-in)>
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:183
+DEBUG:Manager:Requested: 183, Max left: 14400
+INFO:Manager:Set time left: =<module 'time' (built-in)>
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 603, Max left: 14220
+INFO:Manager:Set time left: +<module 'time' (built-in)>
+INFO:root:Timekeeper ist aktiv :)
+DEBUG:root:Time left: 1, last signal: 2021-08-22 16:36:53.193033
+INFO:root:Noch 10 Minuten.
+INFO:Manager:Starting timekpr-mqtt...
+INFO:Manager:Connected to MQTT broker.
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 603, Max left: 9000.0
+INFO:Manager:Set time left: +<module 'time' (built-in)>
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 603, Max left: 13800
+INFO:Manager:Starting timekpr-mqtt...
+INFO:Manager:Connected to MQTT broker.
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+ERROR:Manager:unsupported operand type(s) for /: 'str' and 'int'
+Traceback (most recent call last):
+  File "/home/bachi/workspaces/python/timekpr-mqtt/manager/timekeeper-server.py", line 109, in on_message
+    set_time_left(mode, time)
+  File "/home/bachi/workspaces/python/timekpr-mqtt/manager/timekeeper-server.py", line 69, in set_time_left
+    time_requested = int(time_requested / 60)
+TypeError: unsupported operand type(s) for /: 'str' and 'int'
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:183
+ERROR:Manager:unsupported operand type(s) for /: 'str' and 'int'
+Traceback (most recent call last):
+  File "/home/bachi/workspaces/python/timekpr-mqtt/manager/timekeeper-server.py", line 109, in on_message
+    set_time_left(mode, time)
+  File "/home/bachi/workspaces/python/timekpr-mqtt/manager/timekeeper-server.py", line 69, in set_time_left
+    time_requested = int(time_requested / 60)
+TypeError: unsupported operand type(s) for /: 'str' and 'int'
+INFO:Manager:Starting timekpr-mqtt...
+INFO:Manager:Connected to MQTT broker.
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 150.0
+INFO:Manager:Set time left: +<module 'time' (built-in)>
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 230
+INFO:Manager:Set time left: +<module 'time' (built-in)>
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 230
+INFO:Manager:Set time left: +<module 'time' (built-in)>
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:183
+DEBUG:Manager:Requested: 3, Max left: 240
+INFO:Manager:Set time left: =<module 'time' (built-in)>
+INFO:Manager:Starting timekpr-mqtt...
+INFO:Manager:Connected to MQTT broker.
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 150.0
+INFO:Manager:Set time left: +10
+INFO:Manager:Starting timekpr-mqtt...
+INFO:Manager:Connected to MQTT broker.
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 150.0
+INFO:Manager:Set time left: +10
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 140.0
+INFO:Manager:Set time left: +10
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 130.0
+INFO:Manager:Set time left: +10
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 120.0
+INFO:Manager:Set time left: +10
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 110.0
+INFO:Manager:Set time left: +10
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 100.0
+INFO:Manager:Set time left: +10
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 90.0
+INFO:Manager:Set time left: +10
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 80.0
+INFO:Manager:Set time left: +10
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 70.0
+INFO:Manager:Set time left: +10
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 60.0
+INFO:Manager:Set time left: +10
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 50.0
+INFO:Manager:Set time left: +10
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 40.0
+INFO:Manager:Set time left: +10
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 30.0
+INFO:Manager:Set time left: +10
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 20.0
+INFO:Manager:Set time left: +10
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 10.0
+INFO:Manager:Set time left: +10
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 0.0
+INFO:Manager:Set time left: +0.0
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 0.0
+INFO:Manager:Set time left: +0.0
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 0.0
+INFO:Manager:Set time left: +0.0
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 0.0
+INFO:Manager:Set time left: +0.0
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 0.0
+INFO:Manager:Set time left: +0.0
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 0.0
+INFO:Manager:Set time left: +0.0
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 0.0
+INFO:Manager:Set time left: +0.0
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 0.0
+INFO:Manager:Set time left: +0.0
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 0.0
+INFO:Manager:Set time left: +0.0
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:183
+DEBUG:Manager:Requested: 3, Max left: 240
+INFO:Manager:Set time left: =3
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 237
+INFO:Manager:Set time left: +10
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 227
+INFO:Manager:Set time left: +10
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 217
+INFO:Manager:Set time left: +10
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:3603
+DEBUG:Manager:Requested: 60, Max left: 240
+INFO:Manager:Set time left: =60
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 180
+INFO:Manager:Set time left: +10
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 170
+INFO:Manager:Set time left: +10
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 160
+INFO:Manager:Set time left: +10
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 150
+INFO:Manager:Set time left: +10
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 140
+INFO:Manager:Set time left: +10
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:183
+DEBUG:Manager:Requested: 3, Max left: 240
+INFO:Manager:Set time left: =3
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:3603
+DEBUG:Manager:Requested: 60, Max left: 240
+INFO:Manager:Set time left: =60
+INFO:root:Timekeeper ist aktiv :)
+DEBUG:root:Time left: 1, last signal: 2021-08-22 17:11:03.214536
+INFO:root:Noch 60 Minuten.
+DEBUG:root:Time left: 60, last signal: 2021-08-22 17:11:03.481344
+DEBUG:root:Time left: 60, last signal: 2021-08-22 17:11:03.481344
+INFO:root:No signal from timetracker server since 2 minutes. Logging out after 3!
+DEBUG:root:Time left: 60, last signal: 2021-08-22 17:11:03.481344
+INFO:root:No signal from timetracker server since 3 minutes. Logging out after 3!
+WARNING:root:Timekeeper server not reachable, logging out in 30s!
+INFO:root:Timekeeper ist aktiv :)
+INFO:root:Noch 0 Minuten.
+DEBUG:root:Time left: 1, last signal: 2021-08-22 21:11:52.233400
+INFO:root:Master says time is over - logging out in 60 sec...
+
+DEBUG:root:Time left: 0, last signal: 2021-08-22 21:12:46.420778
+INFO:root:Master says time is over - logging out in 60 sec...
+
+INFO:Manager:Starting timekpr-mqtt...
+INFO:Manager:Connected to MQTT broker.
+INFO:root:Timekeeper ist aktiv :)
+DEBUG:root:Time left: 1, last signal: 2021-08-22 21:13:27.201931
+DEBUG:root:Time left: 1, last signal: 2021-08-22 21:13:27.201931
+DEBUG:root:Time left: 1, last signal: 2021-08-22 21:13:27.201931
+INFO:root:No signal from timetracker server since 2 minutes. Logging out after 3!
+DEBUG:root:Time left: 1, last signal: 2021-08-22 21:13:27.201931
+INFO:root:No signal from timetracker server since 3 minutes. Logging out after 3!
+WARNING:root:Timekeeper server not reachable, logging out in 30s!
+INFO:root:Timekeeper ist aktiv :)
+DEBUG:root:Time left: 1, last signal: 2021-08-22 21:16:50.717633
+INFO:root:Noch 0 Minuten.
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 150.0
+INFO:Manager:Set time left: +10
+INFO:root:Noch 100.0 Minuten.
+INFO:root:Noch 0 Minuten.
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 140.0
+INFO:Manager:Set time left: +10
+INFO:root:Noch 110.0 Minuten.
+INFO:root:Noch 0 Minuten.
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 130.0
+INFO:Manager:Set time left: +10
+INFO:root:Noch 120.0 Minuten.
+INFO:root:Noch 0 Minuten.
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 120.0
+INFO:Manager:Set time left: +10
+INFO:root:Noch 130.0 Minuten.
+INFO:root:Noch 0 Minuten.
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:183
+DEBUG:Manager:Requested: 3, Max left: 240
+INFO:Manager:Set time left: =3
+INFO:root:Noch 3 Minuten.
+INFO:root:Noch 0 Minuten.
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:183
+DEBUG:Manager:Requested: 3, Max left: 240
+INFO:Manager:Set time left: =3
+INFO:root:Noch 3 Minuten.
+INFO:root:Noch 0 Minuten.
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:183
+DEBUG:Manager:Requested: 3, Max left: 240
+INFO:Manager:Set time left: =3
+INFO:root:Noch 3 Minuten.
+INFO:root:Noch 0 Minuten.
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 237
+INFO:Manager:Set time left: +10
+INFO:root:Noch 13 Minuten.
+INFO:root:Noch 0 Minuten.
+DEBUG:Manager:Current minute counts as used.
+INFO:root:Noch 12 Minuten.
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 227
+INFO:Manager:Set time left: +10
+INFO:root:Noch 22 Minuten.
+INFO:root:Noch 0 Minuten.
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:603
+DEBUG:Manager:Requested: 10, Max left: 239
+INFO:Manager:Set time left: =10
+INFO:root:Noch 10 Minuten.
+INFO:root:Noch 0 Minuten.
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:603
+DEBUG:Manager:Requested: 10, Max left: 239
+INFO:Manager:Set time left: =10
+INFO:root:Noch 10 Minuten.
+INFO:root:Noch 0 Minuten.
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:603
+DEBUG:Manager:Requested: 10, Max left: 239
+INFO:Manager:Set time left: =10
+INFO:root:Noch 10 Minuten.
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:603
+DEBUG:Manager:Requested: 10, Max left: 239
+INFO:Manager:Set time left: =10
+INFO:root:Noch 0 Minuten.
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 229
+INFO:Manager:Set time left: +10
+INFO:root:Noch 20 Minuten.
+INFO:root:Noch 0 Minuten.
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:603
+DEBUG:Manager:Requested: 10, Max left: 239
+INFO:Manager:Set time left: =10
+INFO:root:Noch 10 Minuten.
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:183
+DEBUG:Manager:Requested: 3, Max left: 239
+INFO:Manager:Set time left: =3
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 236
+INFO:Manager:Set time left: +10
+INFO:root:Noch 3 Minuten.
+INFO:root:Noch 0 Minuten.
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:3603
+DEBUG:Manager:Requested: 60, Max left: 239
+INFO:Manager:Set time left: =60
+INFO:root:Noch 13 Minuten.
+INFO:root:Noch 60 Minuten.
+INFO:root:Noch 0 Minuten.
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:183
+DEBUG:Manager:Requested: 3, Max left: 239
+INFO:Manager:Set time left: =3
+INFO:root:Noch 3 Minuten.
+INFO:root:Noch 0 Minuten.
+DEBUG:root:Time left: 0, last signal: 2021-08-22 21:17:50.437095
+INFO:root:Master says time is over - logging out in 60 sec...
+
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:183
+DEBUG:Manager:Requested: 3, Max left: 239
+INFO:Manager:Set time left: =3
+INFO:root:Noch 3 Minuten.
+INFO:root:Noch 0 Minuten.
+DEBUG:Manager:Current minute counts as used.
+INFO:root:Noch 2 Minuten.
+DEBUG:root:Time left: 2, last signal: 2021-08-22 21:18:16.983987
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:root:Noch 1 Minuten.
+DEBUG:root:Time left: 1, last signal: 2021-08-22 21:19:16.687337
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (4m used)
+INFO:root:Noch 0 Minuten.
+DEBUG:root:Time left: 0, last signal: 2021-08-22 21:20:16.733449
+INFO:root:Master says time is over - logging out in 60 sec...
+
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:183
+DEBUG:Manager:Requested: 3, Max left: 236
+INFO:Manager:Set time left: =3
+INFO:root:Noch 3 Minuten.
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 233
+INFO:Manager:Set time left: +10
+INFO:root:Noch 13 Minuten.
+DEBUG:Manager:Current minute counts as used.
+INFO:root:Noch 12 Minuten.
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:3603
+DEBUG:Manager:Requested: 60, Max left: 235
+INFO:Manager:Set time left: =60
+INFO:root:Noch 60 Minuten.
+INFO:root:Timekeeper ist aktiv :)
+DEBUG:root:Time left: 1, last signal: 2021-08-22 21:22:50.124040
+INFO:root:Noch 60 Minuten.
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:183
+DEBUG:Manager:Requested: 3, Max left: 235
+INFO:Manager:Set time left: =3
+INFO:root:Noch 3 Minuten.
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:0
+DEBUG:Manager:Requested: 0, Max left: 235
+INFO:Manager:Set time left: =0
+INFO:root:Noch 0 Minuten.
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (6m used)
+INFO:root:Noch -1 Minuten.
+DEBUG:root:Time left: -1, last signal: 2021-08-22 21:23:16.920879
+INFO:root:Master says time is over - logging out in 60 sec...
+
+INFO:root:Timekeeper ist aktiv :)
+DEBUG:root:Time left: 1, last signal: 2021-08-22 21:51:27.795660
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch -1 Minuten.
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (7m used)
+INFO:root:Timekeeper ist aktiv :)
+DEBUG:root:Time left: 1, last signal: 2021-08-22 21:58:06.540204
+INFO:root:Noch -2 Minuten.
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (8m used)
+INFO:root:Noch -3 Minuten.
+DEBUG:root:Time left: -3, last signal: 2021-08-22 21:58:18.790694
+INFO:root:Master says time is over - logging out in 50 sec...
+
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (9m used)
+INFO:root:Timekeeper ist aktiv :)
+DEBUG:root:Time left: 1, last signal: 2021-08-22 22:17:32.161470
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch -4 Minuten.
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (10m used)
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 235
+INFO:Manager:Set time left: +10
+INFO:root:Timekeeper ist aktiv :)
+DEBUG:root:Time left: 1, last signal: 2021-08-22 22:32:23.186867
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch 5 Minuten.
+DEBUG:Manager:Current minute counts as used.
+INFO:root:Timekeeper ist aktiv :)
+DEBUG:root:Time left: 1, last signal: 2021-08-22 22:37:58.462791
+INFO:root:Noch 4 Minuten.
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Timekeeper ist aktiv :)
+DEBUG:root:Time left: 1, last signal: 2021-08-22 22:38:08.322410
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch 4 Minuten.
+DEBUG:Manager:Current minute counts as used.
+INFO:root:Timekeeper ist aktiv :)
+DEBUG:root:Time left: 1, last signal: 2021-08-22 22:39:20.540846
+INFO:root:Noch 3 Minuten.
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:root:Timekeeper ist aktiv :)
+DEBUG:root:Time left: 1, last signal: 2021-08-22 23:02:56.391236
+INFO:root:Noch 2 Minuten.
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:root:Timekeeper ist aktiv :)
+DEBUG:root:Time left: 1, last signal: 2021-08-22 23:59:55.669970
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (15m used)
+INFO:Manager:Today totals: spent: 15m, points: 0, left: 0m
+INFO:root:Timekeeper ist aktiv :)
+DEBUG:root:Time left: 1, last signal: 2021-08-23 00:31:54.407698
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch 90.0 Minuten.
+DEBUG:Manager:Current minute counts as used.
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:0
+DEBUG:Manager:Requested: 0, Max left: 239
+INFO:Manager:Set time left: =0
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (2m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:3603
+DEBUG:Manager:Requested: 60, Max left: 238
+INFO:Manager:Set time left: =60
+DEBUG:Manager:Current minute counts as used.
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:0
+DEBUG:Manager:Requested: 0, Max left: 235
+INFO:Manager:Set time left: =0
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (6m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (7m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (8m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (9m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (10m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (11m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (12m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (13m used)
+INFO:root:Timekeeper ist aktiv :)
+INFO:root:Noch 90 Minuten.
+INFO:root:Timekeeper ist aktiv :)
+DEBUG:root:Time left: 1, last signal: 2021-08-23 13:29:13.613962
+INFO:root:Noch 90 Minuten.
+INFO:Manager:Starting timekpr-mqtt...
+INFO:Manager:Connected to MQTT broker.
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:183
+DEBUG:Manager:Requested: 3, Max left: 240
+INFO:Manager:Set time left: =3
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:0
+DEBUG:Manager:Requested: 0, Max left: 240
+INFO:Manager:Set time left: =0
+INFO:root:Timekeeper ist aktiv :)
+DEBUG:root:Time left: 1, last signal: 2021-08-23 17:55:24.474338
+INFO:root:Noch 0 Minuten.
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (1m used)
+INFO:root:Noch -1 Minuten.
+DEBUG:root:Time left: -1, last signal: 2021-08-23 17:55:56.428420
+INFO:root:Master says time is over - logging out in 50 sec...
+
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (2m used)
+INFO:root:Timekeeper ist aktiv :)
+DEBUG:root:Time left: 1, last signal: 2021-08-23 18:01:05.239876
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch -2 Minuten.
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (3m used)
+INFO:root:Noch -3 Minuten.
+DEBUG:root:Time left: -3, last signal: 2021-08-23 18:01:56.678456
+INFO:root:Master says time is over - logging out in 50 sec...
+
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (4m used)
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:183
+DEBUG:Manager:Requested: 3, Max left: 236
+INFO:Manager:Set time left: =3
+INFO:root:Timekeeper ist aktiv :)
+DEBUG:root:Time left: 1, last signal: 2021-08-23 18:03:57.100595
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch 3 Minuten.
+DEBUG:Manager:Current minute counts as used.
+INFO:root:Noch 2 Minuten.
+DEBUG:root:Time left: 2, last signal: 2021-08-23 18:04:56.742533
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:root:Noch 1 Minuten.
+DEBUG:root:Time left: 1, last signal: 2021-08-23 18:05:56.788676
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (7m used)
+INFO:root:Noch 0 Minuten.
+DEBUG:root:Time left: 0, last signal: 2021-08-23 18:06:56.851510
+INFO:root:Master says time is over - logging out in 50 sec...
+
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (8m used)
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:0
+DEBUG:Manager:Requested: 0, Max left: 232
+INFO:Manager:Set time left: =0
+INFO:Manager:Connected to MQTT broker.
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (9m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (10m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (11m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (12m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (13m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (14m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (15m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (16m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (17m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (18m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (19m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (20m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (21m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (22m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (23m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (24m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (25m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (26m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (27m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (28m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (29m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (30m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (31m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (32m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (33m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (34m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (35m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (36m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (37m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (38m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (39m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (40m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (41m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (42m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (43m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (44m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (45m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (46m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (47m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (48m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (49m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (50m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (51m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (52m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (53m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (54m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (55m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (56m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (57m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (58m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (59m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (60m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (61m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (62m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (63m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (64m used)
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Current minute counts as used.
+INFO:Manager:Daily usage reached! (65m used)
+INFO:Manager:Starting timekpr-mqtt...
+INFO:Manager:Connected to MQTT broker.
+INFO:root:Timekeeper ist aktiv :)
+DEBUG:root:Time left: 1, last signal: 2021-08-23 21:53:11.406547
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch 90.0 Minuten.
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch 89.0 Minuten.
+DEBUG:root:Time left: 89, last signal: 2021-08-23 21:54:05.187957
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch 88.0 Minuten.
+DEBUG:root:Time left: 88, last signal: 2021-08-23 21:55:05.330672
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch 87.0 Minuten.
+DEBUG:root:Time left: 87, last signal: 2021-08-23 21:56:04.985268
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch 86.0 Minuten.
+DEBUG:root:Time left: 86, last signal: 2021-08-23 21:57:05.157290
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch 85.0 Minuten.
+DEBUG:root:Time left: 85, last signal: 2021-08-23 21:58:05.346074
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch 84.0 Minuten.
+DEBUG:root:Time left: 84, last signal: 2021-08-23 21:59:05.376578
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch 83.0 Minuten.
+DEBUG:root:Time left: 83, last signal: 2021-08-23 22:00:05.141252
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch 82.0 Minuten.
+DEBUG:root:Time left: 82, last signal: 2021-08-23 22:01:05.484956
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch 81.0 Minuten.
+DEBUG:root:Time left: 81, last signal: 2021-08-23 22:02:05.266072
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch 80.0 Minuten.
+DEBUG:root:Time left: 80, last signal: 2021-08-23 22:03:05.313848
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch 79.0 Minuten.
+DEBUG:root:Time left: 79, last signal: 2021-08-23 22:04:05.375719
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch 78.0 Minuten.
+DEBUG:root:Time left: 78, last signal: 2021-08-23 22:05:05.389620
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch 77.0 Minuten.
+DEBUG:root:Time left: 77, last signal: 2021-08-23 22:06:05.436055
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch 76.0 Minuten.
+DEBUG:root:Time left: 76, last signal: 2021-08-23 22:07:05.436525
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch 75.0 Minuten.
+DEBUG:root:Time left: 75, last signal: 2021-08-23 22:08:05.760727
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch 74.0 Minuten.
+DEBUG:root:Time left: 74, last signal: 2021-08-23 22:09:05.590114
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch 73.0 Minuten.
+DEBUG:root:Time left: 73, last signal: 2021-08-23 22:10:05.589519
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch 72.0 Minuten.
+DEBUG:root:Time left: 72, last signal: 2021-08-23 22:11:05.608060
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch 71.0 Minuten.
+DEBUG:root:Time left: 71, last signal: 2021-08-23 22:12:05.675281
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch 70.0 Minuten.
+DEBUG:root:Time left: 70, last signal: 2021-08-23 22:13:05.722486
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch 69.0 Minuten.
+DEBUG:root:Time left: 69, last signal: 2021-08-23 22:14:05.785167
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch 68.0 Minuten.
+DEBUG:root:Time left: 68, last signal: 2021-08-23 22:15:06.019707
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch 67.0 Minuten.
+DEBUG:root:Time left: 67, last signal: 2021-08-23 22:16:06.082503
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch 66.0 Minuten.
+DEBUG:root:Time left: 66, last signal: 2021-08-23 22:17:05.925135
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch 65.0 Minuten.
+DEBUG:root:Time left: 65, last signal: 2021-08-23 22:18:05.987062
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch 64.0 Minuten.
+DEBUG:root:Time left: 64, last signal: 2021-08-23 22:19:06.007501
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch 63.0 Minuten.
+DEBUG:root:Time left: 63, last signal: 2021-08-23 22:20:06.050555
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch 62.0 Minuten.
+DEBUG:root:Time left: 62, last signal: 2021-08-23 22:21:06.112124
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch 61.0 Minuten.
+DEBUG:root:Time left: 61, last signal: 2021-08-23 22:22:06.128950
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch 60.0 Minuten.
+DEBUG:root:Time left: 60, last signal: 2021-08-23 22:23:06.174695
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch 59.0 Minuten.
+DEBUG:root:Time left: 59, last signal: 2021-08-23 22:24:06.193609
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch 58.0 Minuten.
+DEBUG:root:Time left: 58, last signal: 2021-08-23 22:25:06.488040
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch 57.0 Minuten.
+DEBUG:root:Time left: 57, last signal: 2021-08-23 22:26:06.252913
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch 56.0 Minuten.
+DEBUG:root:Time left: 56, last signal: 2021-08-23 22:27:06.349432
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch 55.0 Minuten.
+DEBUG:root:Time left: 55, last signal: 2021-08-23 22:28:06.644100
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Timekeeper ist aktiv :)
+DEBUG:root:Time left: 1, last signal: 2021-08-23 22:28:44.643313
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Notify: "Timekeeper" "Verbleibende Zeit: 55 Minuten."
+INFO:root:Noch 54.0 Minuten.
+DEBUG:root:Time left: 54, last signal: 2021-08-23 22:29:06.336530
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:root:Time left: 54, last signal: 2021-08-23 22:29:06.336530
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 150.0
+INFO:Manager:Set time left: +10
+INFO:root:Noch 64.0 Minuten.
+INFO:root:Notify: "Timekeeper" "Verbleibende Zeit: 64 Minuten."
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:183
+DEBUG:Manager:Requested: 3, Max left: 204
+INFO:Manager:Set time left: =3
+INFO:root:Noch 3 Minuten.
+INFO:root:Noch 2 Minuten.
+DEBUG:root:Time left: 2, last signal: 2021-08-23 22:30:06.615428
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:603
+DEBUG:Manager:Requested: 10, Max left: 203
+INFO:Manager:Set time left: =10
+INFO:root:Noch 10 Minuten.
+INFO:root:Noch 9 Minuten.
+DEBUG:root:Time left: 9, last signal: 2021-08-23 22:31:06.427866
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch 8 Minuten.
+DEBUG:root:Time left: 8, last signal: 2021-08-23 22:32:06.708991
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Notify: "Timekeeper" "Verbleibende Zeit: 3 Minuten."
+INFO:root:Notify: "Timekeeper" "Verbleibende Zeit: 10 Minuten."
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 193
+INFO:Manager:Set time left: +10
+INFO:root:Noch 18 Minuten.
+INFO:root:Notify: "Timekeeper" "Verbleibende Zeit: 18 Minuten."
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:183
+DEBUG:Manager:Requested: 3, Max left: 201
+INFO:Manager:Set time left: =3
+INFO:root:Noch 3 Minuten.
+INFO:root:Notify: "Timekeeper" "Verbleibende Zeit: 3 Minuten."
+INFO:root:Noch 2 Minuten.
+DEBUG:root:Time left: 2, last signal: 2021-08-23 22:33:06.773645
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:root:Time left: 2, last signal: 2021-08-23 22:33:06.773645
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Noch 1 Minuten.
+DEBUG:root:Time left: 1, last signal: 2021-08-23 22:34:06.542804
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:root:Time left: 1, last signal: 2021-08-23 22:34:06.542804
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:Manager:Time used up! (42m used)
+INFO:root:Noch 0 Minuten.
+DEBUG:root:Time left: 0, last signal: 2021-08-23 22:35:06.542230
+INFO:root:Master says time is over - logging out in 50 sec...
+
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Timekeeper ist aktiv :)
+DEBUG:root:Time left: 1, last signal: 2021-08-23 22:36:52.042719
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:root:Time left: 0, last signal: 2021-08-23 22:37:06.667385
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Notify: "Die Zeit ist abgelaufen!" "Du wirst in 50s ausgeloggt."
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:183
+DEBUG:Manager:Requested: 3, Max left: 198
+INFO:Manager:Set time left: =3
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:603
+DEBUG:Manager:Requested: 10, Max left: 198
+INFO:Manager:Set time left: =10
+INFO:root:Timekeeper ist aktiv :)
+DEBUG:root:Time left: 1, last signal: 2021-08-23 22:46:45.210946
+INFO:root:Notify: "Achtung!" "Die letzte Minute tickt..."
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Notify: "Timekeeper" "Verbleibende Zeit: 10 Minuten."
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:root:Time left: 9, last signal: 2021-08-23 22:47:07.178188
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:root:Time left: 8, last signal: 2021-08-23 22:48:07.216146
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:root:Time left: 7, last signal: 2021-08-23 22:49:07.475031
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: settimeleft:+:603
+DEBUG:Manager:Requested: 10, Max left: 188
+INFO:Manager:Set time left: +10
+INFO:root:Timekeeper ist aktiv :)
+DEBUG:root:Time left: 1, last signal: 2021-08-23 22:56:52.036764
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:root:Notify: "Achtung!" "Die letzte Minute tickt..."
+INFO:root:Notify: "Timekeeper" "Verbleibende Zeit: 16 Minuten."
+DEBUG:root:Time left: 15, last signal: 2021-08-23 22:57:07.715121
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:root:Time left: 14, last signal: 2021-08-23 22:58:07.771148
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:root:Time left: 13, last signal: 2021-08-23 22:59:07.817779
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:root:Time left: 12, last signal: 2021-08-23 23:00:07.832920
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:root:Time left: 11, last signal: 2021-08-23 23:01:07.897208
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:root:Time left: 10, last signal: 2021-08-23 23:02:07.958409
+INFO:Trainer:Starting training session.
+INFO:Trainer:Connected to MQTT broker.
+INFO:Trainer:Starting Division trainer.
+DEBUG:Division:Loaded persisted attributes from trainer/data/Division.pickle
+INFO:Trainer:Completed Division with 96 points in 21s
+DEBUG:Manager:Received: timekpr/command: points:96
+DEBUG:Manager:Requested: 9, Max left: 178
+INFO:Manager:Set time left: +9
+INFO:Manager:Added 576.0s for 96 points.
+INFO:root:Notify: "Timekeeper" "Verbleibende Zeit: 19 Minuten."
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:root:Time left: 18, last signal: 2021-08-23 23:09:08.173300

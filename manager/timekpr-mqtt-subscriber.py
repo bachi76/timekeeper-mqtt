@@ -1,3 +1,8 @@
+"""
+This is the old / deprecated script that connects to the timekpr app on a linux box.
+
+"""
+
 import os
 import subprocess
 import logging

@@ -55,7 +55,7 @@ Timekpr's daily time restrictions have priority over the time left: If the user 
 while Timekpr shows time left, it's likely due to access time restrictions in timekpr.
 
 ## More to do
-There's much to be improved. Multile child accounts for example (I have no need for that). Or commands than just settime.
+There's much to be improved. Multiple child accounts for example (I have no need for that). Or commands than just settime.
 Or build your own math training prog. that will let your child earn bonus time. 
 
 Pull requests are most welcome.

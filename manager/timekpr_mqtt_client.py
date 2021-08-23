@@ -1,0 +1,109 @@
+"""
+Use this on a client machine that listens to the timekeeper server (via mqtt topics).
+
+Note: For Windows, make this a .pyw file and run it with pythonw.exe to
+be able to run it in the background.
+
+"""
+import datetime
+import time
+import traceback
+import atexit
+
+import paho.mqtt.client as client
+import os
+import logging
+
+import conf.config as cfg
+from . import device
+
+dir_path = os.path.dirname(os.path.realpath(__file__))
+logging.basicConfig(filename=dir_path + '/timekpr-mqtt.log', filemode="a", level=logging.INFO)
+
+# Define initial values
+last_signal_from_server: datetime.datetime = datetime.datetime.now()
+status_time_left = -99
+
+
+def on_connect(mqttc, obj, flags, rc):
+    mqttc.subscribe(cfg.topic_left, 0)
+    mqttc.subscribe(cfg.topic_log, 0)
+
+
+def on_message(mqttc, obj, msg):
+    global last_signal_from_server, status_time_left
+
+    payload = msg.payload.decode('ascii')
+
+    if msg.topic == cfg.topic_left:
+        left_new = int(float(payload))
+
+        # Notify on changes, unless it's the normal -1 minute broadcast
+        if left_new > status_time_left or left_new < status_time_left - 1:
+            device.notify('Timekeeper', f'Verbleibende Zeit: {left_new} Minuten.')
+
+        status_time_left = left_new
+        last_signal_from_server = datetime.datetime.now()
+
+
+def on_subscribe(mqttc, obj, mid, granted_qos):
+    pass
+
+
+def on_log(mqttc, obj, level, string):
+    logging.debug(string)
+
+
+# Logout if the user exits - only needed when running as the user itself
+# atexit.register(device.logout, 0)
+
+mqttc = client.Client()
+mqttc.on_message = on_message
+mqttc.on_connect = on_connect
+mqttc.on_subscribe = on_subscribe
+mqttc.connect(cfg.mqtt_server, cfg.mqtt_port, 60)
+
+mqttc.loop_start()
+
+logging.info("Timekeeper ist aktiv :)")
+
+
+try:
+    while True:
+        if status_time_left != -99:
+            logging.debug(f"Time left: {status_time_left}, last signal: {last_signal_from_server}")
+
+        # Send out ticks if the device is actively used.
+        mqttc.publish(cfg.topic_command, "tick")  # FIXME: only if user is logged in and active
+
+        if status_time_left == 10:
+            device.notify('Timekeeper', 'Es verbleiben noch 10 Minuten.', 30)
+
+        if status_time_left == 3:
+            device.notify('Timekeeper', 'Es verbleiben noch 3 Minuten...', 30)
+
+        if status_time_left == 1:
+            device.notify('Achtung!', 'Die letzte Minute tickt...', 50)
+
+        # Time is over - log out
+        if status_time_left < 1 and status_time_left != -99:
+            delay = 30
+            device.notify('Die Zeit ist abgelaufen!', f'Du wirst in {delay}s ausgeloggt.', delay-5)
+            device.logout(delay)
+
+        # Check if the server is online and log out if it is not
+        last_signal = int((datetime.datetime.now() - last_signal_from_server).seconds / 60)
+        if last_signal >= 2:
+            device.notify('Keine Verbindung zum Timekeeper', 'Logout erfolgt in 3 Minuten...')
+
+        if last_signal >= 3:
+            device.notify('Keine Verbindung zum Timekeeper', 'Logout in 30 Sekunden...', 30)
+            device.logout(30)
+
+        # Rinse and repeat every minute
+        time.sleep(60)
+
+except Exception as e:
+    logging.error(traceback.format_exc())
+    mqttc.loop_stop()
+    # logout(10)

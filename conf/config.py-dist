@@ -11,8 +11,11 @@ topic_left = "timekpr/left"
 
 max_retries = 5
 
-# Max. time/day, after that do not allow any more time increases
-max_mins_day = 120
+# The daily allowance
+free_mins_per_day = 1 * 60
+
+# Max. time/day that can be earned/added, after that do not allow any more time increases
+max_mins_day = 2 * 60
 
 # Active trainer modules
 trainers = ['einmaleins', 'einmaleins_gemischt', 'english', 'deutsch', 'geografie']
