@@ -38,8 +38,8 @@ def on_connect(mqttc, timekpr, flags, rc):
 def on_message(mqttc, timekpr, msg):
 	payload = msg.payload.decode('ascii')
 
-	if msg.topic == cfg.topic_left: timekpr.time = int(payload)
-	if msg.topic == cfg.topic_spent: timekpr.spent = int(payload)
+	if msg.topic == cfg.topic_left: timekpr.time = int(float(payload))
+	if msg.topic == cfg.topic_spent: timekpr.spent = int(float(payload))
 	if msg.topic == cfg.topic_log: timekpr.log = payload
 
 

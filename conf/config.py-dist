@@ -1,3 +1,6 @@
+import logging
+import os
+import sys
 
 user = "<the-kids-linux-username>"
 
