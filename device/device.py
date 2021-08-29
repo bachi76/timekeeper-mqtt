@@ -19,6 +19,7 @@ def notify(title: str = '', text: str = '', timeout: int = 10):
 
 
 if os.name == "nt":
+	from device import device_nt
 	logout = device_nt.logout
 
 elif os.name == "posix":
