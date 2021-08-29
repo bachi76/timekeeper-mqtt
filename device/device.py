@@ -22,7 +22,7 @@ if os.name == "nt":
 	logout = device_nt.logout
 
 elif os.name == "posix":
-	from manager.device import device_posix
+	from device import device_posix
 
 	logout = device_posix.logout
 

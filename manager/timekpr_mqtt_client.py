@@ -8,7 +8,6 @@ be able to run it in the background.
 import datetime
 import time
 import traceback
-import atexit
 
 import paho.mqtt.client as client
 import os
@@ -68,7 +67,6 @@ logging.info("Timekeeper ist aktiv :)")
 
 
 try:
-    a = 1 / 0
     while True:
         if status_time_left != -99:
             logging.debug(f"Time left: {status_time_left}, last signal: {last_signal_from_server}")
@@ -88,7 +86,7 @@ try:
         # Time is over - log out
         if status_time_left < 1 and status_time_left != -99:
             delay = 30
-            device.notify('Die Zeit ist abgelaufen!', f'Du wirst in {delay}s ausgeloggt.', delay-5)
+            device.notify('Die Zeit ist abgelaufen!', f'Du wirst in {delay}s ausgeloggt.', delay - 5)
             device.logout(delay)
 
         # Check if the server is online and log out if it is not
