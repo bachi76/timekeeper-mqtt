@@ -144,7 +144,7 @@ def on_log(mqttc, obj, level, string):
 
 
 timekpr = Timekpr()
-logger = logging.getLogger("Manager")
+logger = logging.getLogger("Server")
 
 logger.info("Starting timekpr-mqtt...")
 
@@ -156,7 +156,7 @@ mqttc.on_subscribe = on_subscribe
 # Uncomment to enable debug messages (including exceptions from handlers!)
 # mqttc.on_log = on_log
 mqttc.will_set(cfg.topic_log, 'Offline', 0, retain=True)
-mqttc.connect(cfg.mqtt_server, cfg.mqtt_port, 60)
+mqttc.connect(cfg.mqtt_server, cfg.mqtt_port, 75)
 # Subscribe in on_connect
 
 mqttc.loop_start()

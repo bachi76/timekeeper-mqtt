@@ -2,7 +2,6 @@
 
 import logging
 import os
-from plyer.utils import platform
 from plyer import notification
 
 
@@ -20,11 +19,11 @@ def notify(title: str = '', text: str = '', timeout: int = 10):
 
 
 if os.name == "nt":
-	from . import device_nt
 	logout = device_nt.logout
 
 elif os.name == "posix":
-	from . import device_posix
+	from manager.device import device_posix
+
 	logout = device_posix.logout
 
 else:

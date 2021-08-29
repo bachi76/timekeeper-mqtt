@@ -15,10 +15,9 @@ import os
 import logging
 
 import conf.config as cfg
-from . import device
+from device import device
 
 dir_path = os.path.dirname(os.path.realpath(__file__))
-logging.basicConfig(filename=dir_path + '/timekpr-mqtt.log', filemode="a", level=logging.INFO)
 
 # Define initial values
 last_signal_from_server: datetime.datetime = datetime.datetime.now()
@@ -69,6 +68,7 @@ logging.info("Timekeeper ist aktiv :)")
 
 
 try:
+    a = 1 / 0
     while True:
         if status_time_left != -99:
             logging.debug(f"Time left: {status_time_left}, last signal: {last_signal_from_server}")
