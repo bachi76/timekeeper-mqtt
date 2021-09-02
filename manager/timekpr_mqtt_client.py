@@ -55,13 +55,30 @@ def on_log(mqttc, obj, level, string):
 # Logout if the user exits - only needed when running as the user itself
 # atexit.register(device.logout, 0)
 
-mqttc = client.Client()
-mqttc.on_message = on_message
-mqttc.on_connect = on_connect
-mqttc.on_subscribe = on_subscribe
-mqttc.connect(cfg.mqtt_server, cfg.mqtt_port, 60)
+success = False
+tries = 3
+for t in range(tries):
+    try:
+        mqttc = client.Client()
+        mqttc.on_message = on_message
+        mqttc.on_connect = on_connect
+        mqttc.on_subscribe = on_subscribe
+        mqttc.connect(cfg.mqtt_server, cfg.mqtt_port, 60)
 
-mqttc.loop_start()
+        mqttc.loop_start()
+        success = True
+        break
+
+    except Exception as e:
+        logging.error(traceback.format_exc())
+        device.notify('Timekeeper Problem', f'Problem mit der Verbindung, Versuch {t+1} von {tries}', 10)
+        time.sleep(20)
+
+if not success:
+    logging.error("Could not connect to MQTT broker - giving up after 3 tries!")
+    device.notify('Timekeeper Problem', 'Kann nicht zum Timekeeper-Server verbinden - Ausloggen erfolgt in 20s.')
+    device.logout(20)
+    exit()
 
 logging.info("Timekeeper ist aktiv :)")
 
@@ -104,4 +121,4 @@ try:
 except Exception as e:
     logging.error(traceback.format_exc())
     mqttc.loop_stop()
-    # logout(10)
+# logout(10)

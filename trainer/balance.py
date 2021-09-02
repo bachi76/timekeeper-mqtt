@@ -9,7 +9,7 @@ class Balance:
 
 	def add(self, new_elements: list, balance=False, balance_below_min=1):
 		""" Add new elements/questions to be balanced. If balance is True, set new questions to
-		the value to that of the question with the lowest points, minus balance_below_min """
+		the value of the element/question with the lowest points, minus balance_below_min """
 		if balance:
 			val = max(0, self._min_value() - balance_below_min)
 		else:
@@ -18,6 +18,20 @@ class Balance:
 		for e in new_elements:
 			if e not in self.data:
 				self.data[e] = val
+
+	def set(self, set_elements: list, balance=False, balance_below_min=1):
+		""" Set elements. If they existed before, keep their counts. New elements are added,
+		elements not present in the list are removed. """
+
+		# Add new elements if needed, remove existing ones not present in new list
+		for e in set_elements:
+			if e not in self.data:
+				self.add([e], balance, balance_below_min)
+		existing = list(self.data.keys()).copy()
+		for e in existing:
+			if e not in set_elements:
+				self.data.pop(e)
+
 
 
 	def update(self, key, points):
