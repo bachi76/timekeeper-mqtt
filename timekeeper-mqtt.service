@@ -1,0 +1,14 @@
+[Unit]
+Description=timekeeper-mqtt service
+
+[Service]
+User=root
+WorkingDirectory=/home/bachi/timekeeper-mqtt
+ExecStart=/home/bachi/timekeeper-mqtt/timekeeper-client-starter.sh
+SuccessExitStatus=143
+TimeoutStopSec=10
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

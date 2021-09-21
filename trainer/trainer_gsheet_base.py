@@ -1,3 +1,4 @@
+import logging
 import time
 
 import textdistance as textdistance
@@ -31,10 +32,27 @@ class TrainerGsheetBase (QuizBase):
 		self.persisted.append('balancer')
 
 
+	def on_before_question(self, question, answer, params):
+		""" Use this event to modify the answer and question in subclasses. """
+		return question, answer
+
+
+	def get_question_params(self, question):
+		"""
+		Get the question's params (that is, columns C-G in the spreadsheet.
+		Usage: params.a (a-e)
+		"""
+		return self.df_questions.loc[question][1:]
+
 
 	def load_data(self):
 		# Note: Google updates only every 5 mins
-		self.df_questions = pd.read_csv(self.questions_url, sep="\t", header=None, index_col=0, names=["answer"])
+		# Question is the index, answer is required, take up to 5 additional params, a - e
+		self.df_questions = pd.read_csv(self.questions_url, sep="\t", header=None, index_col=0, names=["answer", "a", "b", "c", "d", "e"])
+
+		# Remove duplicate questions, keeping the last
+		self.df_questions = self.df_questions[~self.df_questions.index.duplicated(keep='last')]
+
 		self.balancer.add(self.df_questions.index.tolist())
 
 
@@ -64,8 +82,8 @@ class TrainerGsheetBase (QuizBase):
 		points = 0
 		correct = 0
 
-		print("Scores so far:")
-		print(self.balancer.data)
+		# print("Scores so far:")
+		# print(self.balancer.data)
 		print()
 
 		self.balancer.start_session()
@@ -73,13 +91,14 @@ class TrainerGsheetBase (QuizBase):
 		for i in range(self.questions_per_set):
 			question, answer = self.get_next_question()
 
-			print("\n")
 			try:
+				question, answer = self.on_before_question(question, answer)
+				print("\n")
 				response = Prompt.ask(question)
+
 			except Exception as e:
-				print("Autsch, ein techn. Problem mit der Frage:")
-				print(question)
-				print(e)
+				print("Autsch, ein techn. Problem mit einer Frage..")
+				logging.exception(e)
 				continue
 
 			if response == answer:
