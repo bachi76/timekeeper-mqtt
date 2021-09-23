@@ -48,7 +48,7 @@ class TrainerGsheetBase (QuizBase):
 	def load_data(self):
 		# Note: Google updates only every 5 mins
 		# Question is the index, answer is required, take up to 5 additional params, a - e
-		self.df_questions = pd.read_csv(self.questions_url, sep="\t", header=None, index_col=0, names=["answer", "a", "b", "c", "d", "e"])
+		self.df_questions = pd.read_csv(self.questions_url, sep="\t", header=None, index_col=0, names=["question", "answer", "a", "b", "c", "d", "e"])
 
 		# Remove duplicate questions, keeping the last
 		self.df_questions = self.df_questions[~self.df_questions.index.duplicated(keep='last')]
@@ -92,7 +92,7 @@ class TrainerGsheetBase (QuizBase):
 			question, answer = self.get_next_question()
 
 			try:
-				question, answer = self.on_before_question(question, answer)
+				question, answer = self.on_before_question(question, answer, self.get_question_params(question).copy())
 				print("\n")
 				response = Prompt.ask(question)
 

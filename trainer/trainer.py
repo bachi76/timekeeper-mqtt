@@ -79,7 +79,7 @@ if __name__ == '__main__':
 	# Add the trainer keys to the balancer
 	balancer.set([t.key for t in trainers], balance=True, balance_below_min=6) # was: 3
 	# FIXME: Create a balancer.set() which sets a give set from cfg, keeping amounts and balancing
-	print("Quiz data:")
+	# print("Quiz data:")
 	print(balancer.data)
 	# time.sleep(3)
 
