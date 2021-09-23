@@ -12,7 +12,7 @@ def logout(timer):
 
 def user_is_active(username: str) -> bool:
 	for user in psutil.users():
-		if user['name'] == username:
+		if user.name == username:
 			return True
 
 	return False

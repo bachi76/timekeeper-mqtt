@@ -18,14 +18,18 @@ def notify(title: str = '', text: str = '', timeout: int = 10):
 	logging.info(f'Notify: "{title}" "{text}"')
 
 
+# Map OS-specific functions to their implementation
+
 if os.name == "nt":
 	from device import device_nt
 	logout = device_nt.logout
+	user_is_active = device_nt.user_is_active
 
 elif os.name == "posix":
 	from device import device_posix
 
 	logout = device_posix.logout
+	user_is_active = device_posix.user_is_active
 
 else:
 	logging.error("Error: OS type '{}' not implemented".format(os.name))
