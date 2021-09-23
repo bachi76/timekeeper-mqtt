@@ -120,6 +120,10 @@ try:
             # Rinse and repeat every minute
             time.sleep(60)
 
+        else:
+            # Recheck if user is online now
+            time.sleep(10)
+
 except Exception as e:
     logging.error(traceback.format_exc())
     mqttc.loop_stop()
