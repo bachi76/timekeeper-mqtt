@@ -88,35 +88,37 @@ try:
         if status_time_left != -99:
             logging.debug(f"Time left: {status_time_left}, last signal: {last_signal_from_server}")
 
-        # Send out ticks if the device is actively used.
-        mqttc.publish(cfg.topic_command, "tick")  # FIXME: only if user is logged in and active
+        if device.user_is_active(cfg.user):
 
-        if status_time_left == 10:
-            device.notify('Timekeeper', 'Es verbleiben noch 10 Minuten.', 30)
+            # Send out ticks if the device is actively used.
+            mqttc.publish(cfg.topic_command, "tick")
 
-        if status_time_left == 3:
-            device.notify('Timekeeper', 'Es verbleiben noch 3 Minuten...', 30)
+            if status_time_left == 10:
+                device.notify('Timekeeper', 'Es verbleiben noch 10 Minuten.', 30)
 
-        if status_time_left == 1:
-            device.notify('Achtung!', 'Die letzte Minute tickt...', 50)
+            if status_time_left == 3:
+                device.notify('Timekeeper', 'Es verbleiben noch 3 Minuten...', 30)
 
-        # Time is over - log out
-        if status_time_left < 1 and status_time_left != -99:
-            delay = 30
-            device.notify('Die Zeit ist abgelaufen!', f'Du wirst in {delay}s ausgeloggt.', delay - 5)
-            device.logout(delay)
+            if status_time_left == 1:
+                device.notify('Achtung!', 'Die letzte Minute tickt...', 50)
 
-        # Check if the server is online and log out if it is not
-        last_signal = int((datetime.datetime.now() - last_signal_from_server).seconds / 60)
-        if last_signal >= 2:
-            device.notify('Keine Verbindung zum Timekeeper', 'Logout erfolgt in 3 Minuten...')
+            # Time is over - log out
+            if status_time_left < 1 and status_time_left != -99:
+                delay = 30
+                device.notify('Die Zeit ist abgelaufen!', f'Du wirst in {delay}s ausgeloggt.', delay - 5)
+                device.logout(delay)
 
-        if last_signal >= 3:
-            device.notify('Keine Verbindung zum Timekeeper', 'Logout in 30 Sekunden...', 30)
-            device.logout(30)
+            # Check if the server is online and log out if it is not
+            last_signal = int((datetime.datetime.now() - last_signal_from_server).seconds / 60)
+            if last_signal >= 2:
+                device.notify('Keine Verbindung zum Timekeeper', 'Logout erfolgt in 3 Minuten...')
 
-        # Rinse and repeat every minute
-        time.sleep(60)
+            if last_signal >= 3:
+                device.notify('Keine Verbindung zum Timekeeper', 'Logout in 30 Sekunden...', 30)
+                device.logout(30)
+
+            # Rinse and repeat every minute
+            time.sleep(60)
 
 except Exception as e:
     logging.error(traceback.format_exc())
