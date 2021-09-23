@@ -48,7 +48,7 @@ class Trainer(TrainerGsheetBase):
 
 			# Parse the result
 			# FIXME: Sanity check!
-			answer = eval(answer)
+			answer = str(int(eval(answer)))
 
 			return question, answer
 

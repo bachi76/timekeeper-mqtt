@@ -108,13 +108,17 @@ class TrainerGsheetBase (QuizBase):
 				print("[green]Korrekt.[/green]")
 
 			else:
-				similarity = textdistance.hamming.normalized_similarity(response, answer)
-				if similarity >= 0.75:
-					print("[bold red]Oopsie, leider nicht ganz korrekt..[/bold red]")
+				# TODO clean-up and have proper eval events and string/number handling
+				if isinstance(answer, str):
+					similarity = textdistance.hamming.normalized_similarity(response, answer)
+					if similarity >= 0.75:
+						print("[bold red]Oopsie, leider nicht ganz korrekt..[/bold red]")
+					else:
+						print("[bold red]Oopsie, leider falsch..[/bold red]")
+					response2 = Prompt.ask(question + " ([blue]{}{}[/blue])".format(answer[0], (len(answer) - 1) * "."))
 				else:
-					print("[bold red]Oopsie, leider falsch..[/bold red]")
+					response2 = Prompt.ask(question)
 
-				response2 = Prompt.ask(question + " ([blue]{}{}[/blue])".format(answer[0], (len(answer)-1) * "."))
 				if response2 == answer:
 					points += self.points_per_half_answer
 					self.balancer.update(question, self.points_per_half_answer)
