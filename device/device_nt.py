@@ -11,9 +11,10 @@ def logout(timer):
 	time.sleep(timer)
 	#os.system("C:\Windows\System32\shutdown.exe  -l -f")
 	import ctypes
-	#user32 = ctypes.WinDLL('user32')
-	#user32.ExitWindowsEx(0x00000008, 0x00000000)
-	ctypes.windll.user32.ExitWindowsEx(0, 0)
+
+	# See https://docs.microsoft.com/de-de/windows/win32/api/winuser/nf-winuser-exitwindowsex?redirectedfrom=MSDN
+	# Use EWX_LOGOFF and EWX_FORCE
+	ctypes.windll.user32.ExitWindowsEx(0 | 0x00000004, 0)
 	last_error = ctypes.GetLastError()
 	print("ctypes last error:", last_error)
 	logging.warning(f"ctype last error: {last_error}")
