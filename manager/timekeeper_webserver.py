@@ -11,7 +11,7 @@ Note that the config file should either contain only non-sensitive data and/or b
 @route('/config')
 def config():
     try:
-        with open('../conf/config.py') as f:
+        with open(path) as f:
             cfg = f.readlines()
             print(cfg)
             return cfg
