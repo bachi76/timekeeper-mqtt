@@ -21,14 +21,13 @@ def config():
 
 
 # Quick startup test
-
 print("Working dir: ", os.getcwd())
-path = '../conf/config.py'
+relpath = '../conf/config.py'
 
-Path("/path/to/file")
+path = os.path.join(os.path.dirname(__file__), relpath)
 if Path(path).is_file():
     print("Config file accessible")
 else:
     print("ERROR: Config file not accessible in {}!".format(path))
 
-run(host='localhost', port=9999)
+run(host='0.0.0.0', port=9999)
