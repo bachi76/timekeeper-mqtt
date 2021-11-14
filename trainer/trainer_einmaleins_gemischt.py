@@ -5,6 +5,7 @@ from rich.prompt import IntPrompt
 from rich import print
 
 from trainer.quiz_base import QuizBase
+from trainer.result import Result
 from trainer.stats import Stats, Stat
 from trainer.balance import Balance
 
@@ -42,7 +43,7 @@ class Trainer (QuizBase):
 		self.last = None
 
 
-	def run(self):
+	def run(self) -> Result:
 		#print("Aktuelle Reihen-Bilanz:", self.balancer.data)
 		#print()
 
@@ -88,3 +89,11 @@ class Trainer (QuizBase):
 		s = Stat(total_time, total_points)
 		self.stats.add(s)
 		self.balancer.end_session()
+
+		return Result(
+			name=self.name,
+			questions=self.up_to,
+			correct=self.up_to - total_errors,
+			time=total_time,
+			points=total_points
+		)

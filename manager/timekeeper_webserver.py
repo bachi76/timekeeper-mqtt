@@ -2,10 +2,28 @@ from bottle import route, run, template
 import os
 from pathlib import Path
 
+# See https://github.com/sbi-rviot/ph_table
+from pretty_html_table import build_table
+
+from trainer import history
+
 """
 A supporting webserver that will serve the config to other client, possibly more in the future.
 Note that the config file should either contain only non-sensitive data and/or be accessible in a protected network only
 """
+
+
+@route('/')
+def index():
+    df = history.get_dataframe()
+    report_history = build_table(df, 'blue_light')
+    report_quiz = build_table(df, 'red_light')
+    return template(
+        'index',
+        template_settings={'noescape': True},
+        report_quiz=report_quiz,
+        report_history=report_history
+    )
 
 
 @route('/config')

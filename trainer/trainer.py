@@ -13,9 +13,11 @@ from rich.panel import Panel
 from rich.prompt import IntPrompt, Prompt
 
 import conf.config as cfg
+from trainer import history
 from trainer.balance import Balance
 from trainer.quiz_base import QuizBase
 from trainer.stats import Stat
+from trainer.result import Result
 
 balancer_path = "trainer/data/trainer_balancer.pickle"
 admin_mode = False
@@ -120,7 +122,7 @@ if __name__ == '__main__':
 			print("Quiz data:")
 			print(balancer.data, "\n")
 
-		print(Panel(txt_main, title="Quiz Master 1.6 by Papa"))
+		print(Panel(txt_main, title="Quiz Master 1.8 by Papa"))
 
 		sel = 0
 		while sel not in available_keys and not (admin_mode and sel != 0):
@@ -155,17 +157,12 @@ if __name__ == '__main__':
 			time.sleep(1.5)
 			print("Fertig!")
 
-		# Fixme: Produces sometimes hangs on trudi
-		# with console.status("Erstelle schwierige Fragen...".format(selected_trainer.name)) as status:
-		# 	time.sleep(1)
-		# 	print("Parat!")
-
 		#time.sleep(1)
 		scnclr()
 
 		# Load data, run, persist data
 		selected_trainer.load()
-		selected_trainer.run()
+		result = selected_trainer.run()
 		selected_trainer.persist()
 
 		# Count the completed quiz
@@ -175,25 +172,30 @@ if __name__ == '__main__':
 		except Exception as e:
 			logger.error("Could not persist to " + balancer_path, e, stack_info=True)
 
-		result: Stat = selected_trainer.stats.last()
-		addtime = round(result.points / cfg.points_per_minute)
-		if result.points > 40:
+		# Stat could be replaced by the newer Result
+		stats: Stat = selected_trainer.stats.last()
+		addtime = round(stats.points / cfg.points_per_minute)
+		if stats.points > 40:
 			adj = "fette"
-		elif result.points > 20:
+		elif stats.points > 20:
 			adj = "satte"
-		elif result.points > 10:
+		elif stats.points > 10:
 			adj = "gemütliche"
 		else:
 			adj = "etwas magere"
 
-		print(Panel("Das waren {} {} Punkte, {}!".format(adj, result.points, cfg.user.title())))
-		logger.info("Completed {} with {} points in {}s".format(selected_trainer.name, result.points, result.time))
+		print(Panel("Das waren {} {} Punkte, {}!".format(adj, stats.points, cfg.user.title())))
+		logger.info("Completed {} with {} points in {}s".format(selected_trainer.name, stats.points, stats.time))
 
 		with console.status("Gamezeit anpassen: +{} Minuten...".format(addtime)) as status:
 			timekpr.log = ''
-			mqttc.publish(cfg.topic_command, "points:{}".format(round(result.points)), qos=2)
+			mqttc.publish(cfg.topic_command, "points:{}".format(round(stats.points)), qos=2)
 			time.sleep(1)
 			print("gemacht!")
+
+		# Publish the results. The server part will store them.
+		result.earned(addtime)
+		mqttc.publish(cfg.topic_results, result.to_json(), qos=2)
 
 		print()
 		Prompt.ask("Drücke <Enter> für Weiter")

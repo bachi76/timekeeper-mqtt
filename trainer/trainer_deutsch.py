@@ -4,8 +4,10 @@ import textdistance as textdistance
 from rich.prompt import Prompt
 from rich import print
 
+from trainer import result
 from trainer.balance import Balance
 from trainer.quiz_base import QuizBase
+from trainer.result import Result
 from trainer.stats import Stat
 import pandas as pd
 
@@ -57,7 +59,7 @@ class Trainer (QuizBase):
 		return question, answer
 
 
-	def run(self):
+	def run(self) -> Result:
 		self.load_data()
 
 		start = time.time()
@@ -116,3 +118,11 @@ class Trainer (QuizBase):
 		s = Stat(used, points)
 		self.stats.add(s)
 		self.balancer.end_session()
+
+		return Result(
+			name=self.name,
+			questions=self.questions_per_set,
+			correct=correct,
+			time=used,
+			points=points
+		)

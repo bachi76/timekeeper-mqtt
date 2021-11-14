@@ -2047,3 +2047,403 @@ INFO:Manager:Added 576.0s for 96 points.
 INFO:root:Notify: "Timekeeper" "Verbleibende Zeit: 19 Minuten."
 DEBUG:Manager:Received: timekpr/command: tick
 DEBUG:root:Time left: 18, last signal: 2021-08-23 23:09:08.173300
+INFO:Manager:Today totals: spent: 53m, points: 0, left: 18m
+INFO:root:Notify: "Timekeeper" "Verbleibende Zeit: 90 Minuten."
+DEBUG:Manager:Received: timekpr/command: points:47
+DEBUG:Manager:Requested: 4, Max left: 150.0
+INFO:Manager:Set time left: +4
+INFO:Manager:Added 282.0s for 47 points.
+DEBUG:Manager:Received: timekpr/command: points:36
+DEBUG:Manager:Requested: 3, Max left: 146.0
+INFO:Manager:Set time left: +3
+INFO:Manager:Added 216.0s for 36 points.
+DEBUG:Manager:Received: timekpr/command: points:59
+DEBUG:Manager:Requested: 5, Max left: 143.0
+INFO:Manager:Set time left: +5
+INFO:Manager:Added 354.0s for 59 points.
+DEBUG:Manager:Received: timekpr/command: tick
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:183
+DEBUG:Manager:Requested: 3, Max left: 239
+INFO:Manager:Set time left: =3
+DEBUG:Manager:Received: timekpr/command: settimeleft:=:0
+DEBUG:Manager:Requested: 0, Max left: 239
+INFO:Manager:Set time left: =0
+DEBUG:Manager:Received: timekpr/command: tick
+INFO:Manager:Starting timekpr-mqtt...
+INFO:Manager:Connected to MQTT broker.
+INFO:Manager:Starting timekpr-mqtt...
+INFO:Manager:Connected to MQTT broker.
+2021-08-29 10:38:50 INFO     Timekeeper ist aktiv :)
+2021-08-29 10:38:50 ERROR    Traceback (most recent call last):
+  File "/home/bachi/workspaces/python/timekpr-mqtt/manager/timekpr_mqtt_client.py", line 71, in <module>
+    a = 1 / 0
+ZeroDivisionError: division by zero
+
+2021-08-29 10:39:32 INFO     Timekeeper ist aktiv :)
+2021-08-29 10:39:32 ERROR    nnnTraceback (most recent call last):
+  File "/home/bachi/workspaces/python/timekpr-mqtt/manager/timekpr_mqtt_client.py", line 71, in <module>
+    a = 1 / 0
+ZeroDivisionError: division by zero
+
+2021-08-29 10:39:36 INFO     Timekeeper ist aktiv :)
+2021-08-29 10:39:36 ERROR    nnnTraceback (most recent call last):
+  File "/home/bachi/workspaces/python/timekpr-mqtt/manager/timekpr_mqtt_client.py", line 71, in <module>
+    a = 1 / 0
+ZeroDivisionError: division by zero
+
+2021-08-29 10:39:51 INFO     Timekeeper ist aktiv :)
+2021-08-29 10:39:51 INFO     Notify: "Timekeeper" "Verbleibende Zeit: 3 Minuten."
+2021-08-29 10:39:54 ERROR    nnnTraceback (most recent call last):
+  File "/home/bachi/workspaces/python/timekpr-mqtt/manager/timekpr_mqtt_client.py", line 71, in <module>
+    a = 1 / 0
+ZeroDivisionError: division by zero
+
+2021-08-29 10:40:09 INFO     Timekeeper ist aktiv :)
+2021-08-29 10:40:09 ERROR    Traceback (most recent call last):
+  File "/home/bachi/workspaces/python/timekpr-mqtt/manager/timekpr_mqtt_client.py", line 71, in <module>
+    a = 1 / 0
+ZeroDivisionError: division by zero
+
+2021-08-29 11:41:48 INFO     Timekeeper ist aktiv :)
+2021-08-29 11:41:48 ERROR    Traceback (most recent call last):
+  File "/home/bachi/workspaces/python/timekpr-mqtt/manager/timekpr_mqtt_client.py", line 70, in <module>
+    a = 1 / 0
+ZeroDivisionError: division by zero
+
+2021-08-29 11:41:48 INFO     Notify: "Timekeeper" "Verbleibende Zeit: 0 Minuten."
+2021-08-29 11:41:48 DEBUG    Starting new HTTPS connection (1): o14052.ingest.sentry.io:443
+2021-08-29 11:41:48 DEBUG    https://o14052.ingest.sentry.io:443 "POST /api/5935722/store/ HTTP/1.1" 200 41
+2021-08-29 11:42:14 INFO     Timekeeper ist aktiv :)
+2021-08-29 11:42:14 INFO     Notify: "Timekeeper" "Verbleibende Zeit: 0 Minuten."
+2021-08-29 11:42:43 DEBUG    Starting new HTTPS connection (1): o14052.ingest.sentry.io:443
+2021-08-29 11:42:43 DEBUG    https://o14052.ingest.sentry.io:443 "POST /api/5935722/store/ HTTP/1.1" 200 41
+2021-08-29 12:29:44 INFO     Timekeeper ist aktiv :)
+2021-08-29 12:29:44 INFO     Notify: "Timekeeper" "Verbleibende Zeit: 6 Minuten."
+2021-08-29 12:29:55 DEBUG    Starting new HTTPS connection (1): o14052.ingest.sentry.io:443
+2021-08-29 12:29:55 DEBUG    https://o14052.ingest.sentry.io:443 "POST /api/5935722/store/ HTTP/1.1" 200 41
+2021-09-02 11:22:26 ERROR    Traceback (most recent call last):
+  File "/home/bachi/workspaces/python/timekpr-mqtt/manager/timekpr_mqtt_client.py", line 66, in <module>
+    mqttc.connect(cfg.mqtt_server, cfg.mqtt_port, 60)
+  File "/home/bachi/workspaces/python/timekpr-mqtt/venv/lib/python3.9/site-packages/paho/mqtt/client.py", line 941, in connect
+    return self.reconnect()
+  File "/home/bachi/workspaces/python/timekpr-mqtt/venv/lib/python3.9/site-packages/paho/mqtt/client.py", line 1075, in reconnect
+    sock = self._create_socket_connection()
+  File "/home/bachi/workspaces/python/timekpr-mqtt/venv/lib/python3.9/site-packages/paho/mqtt/client.py", line 3546, in _create_socket_connection
+    return socket.create_connection(addr, source_address=source, timeout=self._keepalive)
+  File "/usr/lib/python3.9/socket.py", line 822, in create_connection
+    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+  File "/usr/lib/python3.9/socket.py", line 953, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+2021-09-02 11:22:26 INFO     Notify: "Problem mit der Verbindung, Versuch 1 von 3" ""
+2021-09-02 11:22:51 ERROR    Traceback (most recent call last):
+  File "/home/bachi/workspaces/python/timekpr-mqtt/manager/timekpr_mqtt_client.py", line 66, in <module>
+    mqttc.connect(cfg.mqtt_server, cfg.mqtt_port, 60)
+  File "/home/bachi/workspaces/python/timekpr-mqtt/venv/lib/python3.9/site-packages/paho/mqtt/client.py", line 941, in connect
+    return self.reconnect()
+  File "/home/bachi/workspaces/python/timekpr-mqtt/venv/lib/python3.9/site-packages/paho/mqtt/client.py", line 1075, in reconnect
+    sock = self._create_socket_connection()
+  File "/home/bachi/workspaces/python/timekpr-mqtt/venv/lib/python3.9/site-packages/paho/mqtt/client.py", line 3546, in _create_socket_connection
+    return socket.create_connection(addr, source_address=source, timeout=self._keepalive)
+  File "/usr/lib/python3.9/socket.py", line 822, in create_connection
+    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+  File "/usr/lib/python3.9/socket.py", line 953, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+2021-09-02 11:22:51 INFO     Notify: "Problem mit der Verbindung, Versuch 2 von 3" ""
+2021-09-02 11:23:16 ERROR    Traceback (most recent call last):
+  File "/home/bachi/workspaces/python/timekpr-mqtt/manager/timekpr_mqtt_client.py", line 66, in <module>
+    mqttc.connect(cfg.mqtt_server, cfg.mqtt_port, 60)
+  File "/home/bachi/workspaces/python/timekpr-mqtt/venv/lib/python3.9/site-packages/paho/mqtt/client.py", line 941, in connect
+    return self.reconnect()
+  File "/home/bachi/workspaces/python/timekpr-mqtt/venv/lib/python3.9/site-packages/paho/mqtt/client.py", line 1075, in reconnect
+    sock = self._create_socket_connection()
+  File "/home/bachi/workspaces/python/timekpr-mqtt/venv/lib/python3.9/site-packages/paho/mqtt/client.py", line 3546, in _create_socket_connection
+    return socket.create_connection(addr, source_address=source, timeout=self._keepalive)
+  File "/usr/lib/python3.9/socket.py", line 822, in create_connection
+    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+  File "/usr/lib/python3.9/socket.py", line 953, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+2021-09-02 11:23:16 INFO     Notify: "Problem mit der Verbindung, Versuch 3 von 3" ""
+2021-09-02 11:23:36 ERROR    Could not connect to MQTT broker - giving up after 3 tries!
+2021-09-02 11:23:36 INFO     Notify: "Kann nicht zum Timekeeper-Server verbinden - Ausloggen erfolgt in 20s." ""
+2021-09-02 11:25:17 ERROR    Traceback (most recent call last):
+  File "/home/bachi/workspaces/python/timekpr-mqtt/manager/timekpr_mqtt_client.py", line 66, in <module>
+    mqttc.connect(cfg.mqtt_server, cfg.mqtt_port, 60)
+  File "/home/bachi/workspaces/python/timekpr-mqtt/venv/lib/python3.9/site-packages/paho/mqtt/client.py", line 941, in connect
+    return self.reconnect()
+  File "/home/bachi/workspaces/python/timekpr-mqtt/venv/lib/python3.9/site-packages/paho/mqtt/client.py", line 1075, in reconnect
+    sock = self._create_socket_connection()
+  File "/home/bachi/workspaces/python/timekpr-mqtt/venv/lib/python3.9/site-packages/paho/mqtt/client.py", line 3546, in _create_socket_connection
+    return socket.create_connection(addr, source_address=source, timeout=self._keepalive)
+  File "/usr/lib/python3.9/socket.py", line 822, in create_connection
+    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+  File "/usr/lib/python3.9/socket.py", line 953, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+2021-09-02 11:25:17 INFO     Notify: "Timekeeper Problem" "Problem mit der Verbindung, Versuch 1 von 3"
+2021-09-02 11:25:42 ERROR    Traceback (most recent call last):
+  File "/home/bachi/workspaces/python/timekpr-mqtt/manager/timekpr_mqtt_client.py", line 66, in <module>
+    mqttc.connect(cfg.mqtt_server, cfg.mqtt_port, 60)
+  File "/home/bachi/workspaces/python/timekpr-mqtt/venv/lib/python3.9/site-packages/paho/mqtt/client.py", line 941, in connect
+    return self.reconnect()
+  File "/home/bachi/workspaces/python/timekpr-mqtt/venv/lib/python3.9/site-packages/paho/mqtt/client.py", line 1075, in reconnect
+    sock = self._create_socket_connection()
+  File "/home/bachi/workspaces/python/timekpr-mqtt/venv/lib/python3.9/site-packages/paho/mqtt/client.py", line 3546, in _create_socket_connection
+    return socket.create_connection(addr, source_address=source, timeout=self._keepalive)
+  File "/usr/lib/python3.9/socket.py", line 822, in create_connection
+    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+  File "/usr/lib/python3.9/socket.py", line 953, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -2] Name or service not known
+
+2021-09-02 11:25:42 INFO     Notify: "Timekeeper Problem" "Problem mit der Verbindung, Versuch 2 von 3"
+2021-09-02 11:26:05 INFO     Timekeeper ist aktiv :)
+2021-09-02 11:26:06 INFO     Notify: "Timekeeper" "Verbleibende Zeit: 24 Minuten."
+2021-09-02 11:35:36 INFO     Starting training session.
+2021-09-02 11:40:06 INFO     Notify: "Timekeeper" "Es verbleiben noch 10 Minuten."
+2021-09-02 11:47:06 INFO     Notify: "Timekeeper" "Es verbleiben noch 3 Minuten..."
+2021-09-02 11:49:07 INFO     Notify: "Achtung!" "Die letzte Minute tickt..."
+2021-09-02 11:49:32 INFO     Notify: "Timekeeper" "Verbleibende Zeit: 60 Minuten."
+2021-09-02 11:49:33 INFO     Notify: "Timekeeper" "Verbleibende Zeit: 70 Minuten."
+2021-09-02 11:49:34 INFO     Notify: "Timekeeper" "Verbleibende Zeit: 80 Minuten."
+2021-09-02 11:49:34 INFO     Notify: "Timekeeper" "Verbleibende Zeit: 90 Minuten."
+2021-09-02 12:01:39 INFO     Starting training session.
+2021-09-02 12:02:42 INFO     Starting training session.
+2021-09-02 12:04:28 INFO     Starting training session.
+2021-09-02 12:05:49 INFO     Starting training session.
+2021-09-02 12:06:39 INFO     Starting training session.
+2021-09-02 12:08:34 INFO     Starting training session.
+2021-09-02 12:10:56 INFO     Starting training session.
+2021-09-17 19:07:19 INFO     Starting training session.
+2021-09-23 13:17:04 INFO     Starting training session.
+2021-09-23 13:17:05 INFO     Connected to MQTT broker.
+2021-09-23 13:17:20 INFO     Starting Français trainer.
+2021-09-23 13:18:47 INFO     Starting training session.
+2021-09-23 13:18:47 INFO     Connected to MQTT broker.
+2021-09-23 13:18:58 INFO     Starting Français trainer.
+2021-09-23 13:19:25 INFO     Starting training session.
+2021-09-23 13:19:26 INFO     Connected to MQTT broker.
+2021-09-23 13:19:34 INFO     Starting Français trainer.
+2021-09-23 13:21:18 INFO     Starting training session.
+2021-09-23 13:21:18 INFO     Connected to MQTT broker.
+2021-09-23 13:21:23 INFO     Starting Français trainer.
+2021-09-23 13:28:43 INFO     Starting training session.
+2021-09-23 13:29:31 INFO     Starting training session.
+2021-09-23 13:29:33 INFO     Connected to MQTT broker.
+2021-09-23 13:29:42 INFO     Starting Français trainer.
+2021-09-23 13:31:05 INFO     Starting training session.
+2021-09-23 13:31:05 INFO     Connected to MQTT broker.
+2021-09-23 13:31:13 INFO     Starting Mathe+ trainer.
+2021-09-23 13:32:05 INFO     Starting training session.
+2021-09-23 13:32:06 INFO     Connected to MQTT broker.
+2021-09-23 13:32:13 INFO     Starting Mathe+ trainer.
+2021-09-23 13:33:04 INFO     Starting training session.
+2021-09-23 13:33:05 INFO     Connected to MQTT broker.
+2021-09-23 13:33:14 INFO     Starting Mathe+ trainer.
+2021-09-23 13:34:01 INFO     Starting training session.
+2021-09-23 13:34:02 INFO     Connected to MQTT broker.
+2021-09-23 13:34:14 INFO     Starting Mathe+ trainer.
+2021-09-23 13:34:43 INFO     Starting training session.
+2021-09-23 13:34:45 INFO     Connected to MQTT broker.
+2021-09-23 13:34:52 INFO     Starting Français trainer.
+2021-09-23 13:56:12 INFO     Starting training session.
+2021-09-23 13:56:13 INFO     Connected to MQTT broker.
+2021-09-23 13:57:22 INFO     Starting Français trainer.
+2021-09-23 13:57:25 ERROR    on_before_question() missing 1 required positional argument: 'params'
+Traceback (most recent call last):
+  File "/home/bachi/workspaces/python/timekpr-mqtt/trainer/trainer_gsheet_base.py", line 95, in run
+    question, answer = self.on_before_question(question, answer)
+TypeError: on_before_question() missing 1 required positional argument: 'params'
+2021-09-23 13:57:25 ERROR    on_before_question() missing 1 required positional argument: 'params'
+Traceback (most recent call last):
+  File "/home/bachi/workspaces/python/timekpr-mqtt/trainer/trainer_gsheet_base.py", line 95, in run
+    question, answer = self.on_before_question(question, answer)
+TypeError: on_before_question() missing 1 required positional argument: 'params'
+2021-09-23 13:57:25 ERROR    on_before_question() missing 1 required positional argument: 'params'
+Traceback (most recent call last):
+  File "/home/bachi/workspaces/python/timekpr-mqtt/trainer/trainer_gsheet_base.py", line 95, in run
+    question, answer = self.on_before_question(question, answer)
+TypeError: on_before_question() missing 1 required positional argument: 'params'
+2021-09-23 13:57:25 ERROR    on_before_question() missing 1 required positional argument: 'params'
+Traceback (most recent call last):
+  File "/home/bachi/workspaces/python/timekpr-mqtt/trainer/trainer_gsheet_base.py", line 95, in run
+    question, answer = self.on_before_question(question, answer)
+TypeError: on_before_question() missing 1 required positional argument: 'params'
+2021-09-23 13:57:25 ERROR    on_before_question() missing 1 required positional argument: 'params'
+Traceback (most recent call last):
+  File "/home/bachi/workspaces/python/timekpr-mqtt/trainer/trainer_gsheet_base.py", line 95, in run
+    question, answer = self.on_before_question(question, answer)
+TypeError: on_before_question() missing 1 required positional argument: 'params'
+2021-09-23 13:57:25 ERROR    on_before_question() missing 1 required positional argument: 'params'
+Traceback (most recent call last):
+  File "/home/bachi/workspaces/python/timekpr-mqtt/trainer/trainer_gsheet_base.py", line 95, in run
+    question, answer = self.on_before_question(question, answer)
+TypeError: on_before_question() missing 1 required positional argument: 'params'
+2021-09-23 13:57:25 INFO     Completed Français with 0 points in 0s
+2021-09-23 14:01:40 INFO     Starting Français trainer.
+2021-09-23 14:01:43 ERROR    on_before_question() missing 1 required positional argument: 'params'
+Traceback (most recent call last):
+  File "/home/bachi/workspaces/python/timekpr-mqtt/trainer/trainer_gsheet_base.py", line 95, in run
+    question, answer = self.on_before_question(question, answer, self.get_question_params(question).copy())
+TypeError: on_before_question() missing 1 required positional argument: 'params'
+2021-09-23 14:01:43 ERROR    on_before_question() missing 1 required positional argument: 'params'
+Traceback (most recent call last):
+  File "/home/bachi/workspaces/python/timekpr-mqtt/trainer/trainer_gsheet_base.py", line 95, in run
+    question, answer = self.on_before_question(question, answer, self.get_question_params(question).copy())
+TypeError: on_before_question() missing 1 required positional argument: 'params'
+2021-09-23 14:01:43 ERROR    on_before_question() missing 1 required positional argument: 'params'
+Traceback (most recent call last):
+  File "/home/bachi/workspaces/python/timekpr-mqtt/trainer/trainer_gsheet_base.py", line 95, in run
+    question, answer = self.on_before_question(question, answer, self.get_question_params(question).copy())
+TypeError: on_before_question() missing 1 required positional argument: 'params'
+2021-09-23 14:01:43 ERROR    on_before_question() missing 1 required positional argument: 'params'
+Traceback (most recent call last):
+  File "/home/bachi/workspaces/python/timekpr-mqtt/trainer/trainer_gsheet_base.py", line 95, in run
+    question, answer = self.on_before_question(question, answer, self.get_question_params(question).copy())
+TypeError: on_before_question() missing 1 required positional argument: 'params'
+2021-09-23 14:01:43 ERROR    on_before_question() missing 1 required positional argument: 'params'
+Traceback (most recent call last):
+  File "/home/bachi/workspaces/python/timekpr-mqtt/trainer/trainer_gsheet_base.py", line 95, in run
+    question, answer = self.on_before_question(question, answer, self.get_question_params(question).copy())
+TypeError: on_before_question() missing 1 required positional argument: 'params'
+2021-09-23 14:01:43 ERROR    on_before_question() missing 1 required positional argument: 'params'
+Traceback (most recent call last):
+  File "/home/bachi/workspaces/python/timekpr-mqtt/trainer/trainer_gsheet_base.py", line 95, in run
+    question, answer = self.on_before_question(question, answer, self.get_question_params(question).copy())
+TypeError: on_before_question() missing 1 required positional argument: 'params'
+2021-09-23 14:01:43 INFO     Completed Français with 0 points in 0s
+2021-09-23 14:08:25 INFO     Starting training session.
+2021-09-23 14:08:25 INFO     Connected to MQTT broker.
+2021-09-23 14:08:28 INFO     Starting Français trainer.
+2021-09-23 14:10:50 INFO     Completed Français with 60 points in 139s
+2021-09-23 14:11:27 INFO     Starting Geografie trainer.
+2021-09-23 14:11:58 INFO     Completed Geografie with 81 points in 28s
+2021-09-23 14:12:19 INFO     Starting Division trainer.
+2021-09-23 14:12:54 INFO     Completed Division with 86 points in 34s
+2021-09-23 14:13:29 INFO     Starting training session.
+2021-09-23 14:13:29 INFO     Connected to MQTT broker.
+2021-09-23 14:31:29 INFO     Timekeeper ist aktiv :)
+2021-09-23 14:31:29 ERROR    Traceback (most recent call last):
+  File "/home/bachi/workspaces/python/timekpr-mqtt/manager/timekpr_mqtt_client.py", line 91, in <module>
+    if device.user_is_active(cfg.user):
+  File "/home/bachi/workspaces/python/timekpr-mqtt/device/device.py", line 13, in user_is_active
+    raise "Not implemented"
+TypeError: exceptions must derive from BaseException
+
+2021-09-23 14:32:50 INFO     Timekeeper ist aktiv :)
+2021-09-23 14:32:50 ERROR    Traceback (most recent call last):
+  File "/home/bachi/workspaces/python/timekpr-mqtt/manager/timekpr_mqtt_client.py", line 91, in <module>
+    if device.user_is_active(cfg.user):
+  File "/home/bachi/workspaces/python/timekpr-mqtt/device/device_posix.py", line 15, in user_is_active
+    if user['name'] == username:
+TypeError: tuple indices must be integers or slices, not str
+
+2021-09-23 14:32:59 INFO     Timekeeper ist aktiv :)
+2021-09-23 14:32:59 INFO     Notify: "Timekeeper" "Verbleibende Zeit: 10 Minuten."
+2021-09-23 14:34:44 INFO     Timekeeper ist aktiv :)
+2021-09-23 14:34:44 INFO     Notify: "Timekeeper" "Verbleibende Zeit: 10 Minuten."
+2021-09-23 14:35:55 INFO     Timekeeper ist aktiv :)
+2021-09-23 14:35:56 INFO     Notify: "Timekeeper" "Verbleibende Zeit: 10 Minuten."
+2021-09-23 14:36:04 INFO     Timekeeper ist aktiv :)
+2021-09-23 14:36:05 INFO     Notify: "Timekeeper" "Verbleibende Zeit: 10 Minuten."
+2021-09-23 14:36:16 INFO     Timekeeper ist aktiv :)
+2021-09-23 14:36:16 INFO     Notify: "Timekeeper" "Verbleibende Zeit: 10 Minuten."
+2021-09-23 14:37:25 INFO     Timekeeper ist aktiv :)
+2021-09-23 14:37:25 INFO     Notify: "Timekeeper" "Verbleibende Zeit: 10 Minuten."
+2021-09-23 15:05:35 INFO     Notify: "Timekeeper" "Verbleibende Zeit: 12 Minuten."
+2021-09-23 15:14:55 INFO     Notify: "Timekeeper" "Verbleibende Zeit: 10 Minuten."
+2021-09-23 15:25:10 INFO     Notify: "Timekeeper" "Verbleibende Zeit: 10 Minuten."
+2021-09-23 15:25:11 INFO     Notify: "Timekeeper" "Verbleibende Zeit: 20 Minuten."
+2021-09-23 15:36:57 INFO     Notify: "Timekeeper" "Verbleibende Zeit: 15 Minuten."
+2021-09-23 15:38:27 INFO     Notify: "Timekeeper" "Verbleibende Zeit: 20 Minuten."
+2021-09-23 15:39:04 INFO     Notify: "Timekeeper" "Verbleibende Zeit: 26 Minuten."
+2021-09-23 15:41:17 INFO     Notify: "Timekeeper" "Verbleibende Zeit: 90 Minuten."
+2021-09-23 15:45:27 INFO     Notify: "Timekeeper" "Verbleibende Zeit: 60 Minuten."
+2021-09-23 15:53:11 INFO     Starting training session.
+2021-09-23 15:53:14 INFO     Connected to MQTT broker.
+2021-09-23 15:53:31 INFO     Starting Mathe+ trainer.
+2021-09-23 15:58:27 INFO     Starting training session.
+2021-09-23 15:58:27 INFO     Connected to MQTT broker.
+2021-09-23 15:58:34 INFO     Starting Mathe+ trainer.
+2021-09-23 16:03:45 INFO     Starting training session.
+2021-09-23 16:03:46 INFO     Connected to MQTT broker.
+2021-09-23 16:03:51 INFO     Starting Mathe+ trainer.
+2021-09-23 16:05:06 INFO     Completed Mathe+ with 90 points in 72s
+2021-09-23 16:05:06 INFO     Notify: "Timekeeper" "Verbleibende Zeit: 67 Minuten."
+2021-09-23 16:05:23 INFO     Notify: "Timekeeper" "Verbleibende Zeit: 10 Minuten."
+2021-09-23 16:05:24 INFO     Notify: "Timekeeper" "Verbleibende Zeit: 20 Minuten."
+2021-09-23 16:05:24 INFO     Notify: "Timekeeper" "Verbleibende Zeit: 30 Minuten."
+2021-11-06 14:22:30 INFO     Timekeeper ist aktiv :)
+2021-11-06 14:22:31 INFO     Notify: "Timekeeper" "Verbleibende Zeit: 0 Minuten."
+2021-11-06 14:34:28 INFO     Timekeeper ist aktiv :)
+2021-11-06 14:34:28 INFO     Notify: "Timekeeper" "Verbleibende Zeit: 0 Minuten."
+2021-11-06 15:44:22 INFO     Notify: "Timekeeper" "Verbleibende Zeit: 90 Minuten."
+2021-11-06 17:23:44 INFO     Notify: "Timekeeper" "Verbleibende Zeit: 3 Minuten."
+2021-11-06 17:25:03 INFO     Notify: "Timekeeper" "Verbleibende Zeit: 10 Minuten."
+2021-11-06 20:54:29 INFO     Notify: "Timekeeper" "Verbleibende Zeit: 30 Minuten."
+2021-11-14 12:28:20 INFO     Starting training session.
+2021-11-14 12:28:21 INFO     Connected to MQTT broker.
+2021-11-14 15:20:34 INFO     Starting training session.
+2021-11-14 15:20:34 INFO     Connected to MQTT broker.
+2021-11-14 15:20:55 INFO     Starting Deutsch trainer.
+2021-11-14 15:21:41 INFO     Completed Deutsch with 10 points in 44s
+2021-11-14 15:22:54 INFO     Starting training session.
+2021-11-14 15:22:54 INFO     Connected to MQTT broker.
+2021-11-14 15:23:12 INFO     Starting Einmaleins trainer.
+2021-11-14 15:23:52 INFO     Completed Einmaleins with 27 points in 53s
+2021-11-14 18:27:39 INFO     Starting training session.
+2021-11-14 18:27:39 WARNING  No quiz balancer data found, generating a new one.
+2021-11-14 18:27:39 INFO     Connected to MQTT broker.
+2021-11-14 18:28:02 INFO     Starting Einmaleins trainer.
+2021-11-14 18:28:42 INFO     Completed Einmaleins with 32 points in 48s
+2021-11-14 22:03:18 INFO     Connected to MQTT broker.
+2021-11-14 23:08:54 INFO     Starting training session.
+2021-11-14 23:08:54 INFO     Connected to MQTT broker.
+2021-11-14 23:09:02 INFO     Starting Deutsch trainer.
+2021-11-14 23:09:35 INFO     Completed Deutsch with 25 points in 30s
+2021-11-14 23:11:28 INFO     Starting timekpr-mqtt...
+2021-11-14 23:11:28 INFO     Connected to MQTT broker.
+2021-11-14 23:11:44 INFO     Starting Deutsch trainer.
+2021-11-14 23:12:20 INFO     Completed Deutsch with 15 points in 34s
+2021-11-14 23:12:21 INFO     Set time left: +1
+2021-11-14 23:12:21 INFO     Added 90.0s for 15 points.
+2021-11-14 23:12:22 ERROR    Cannot pickle history to trainer/data/trainer_history.pickle
+Traceback (most recent call last):
+  File "/home/bachi/workspaces/python/timekpr-mqtt/trainer/history.py", line 18, in add
+    with open(data_path, 'wb') as handle:
+FileNotFoundError: [Errno 2] No such file or directory: 'trainer/data/trainer_history.pickle'
+2021-11-14 23:13:17 INFO     Starting timekpr-mqtt...
+2021-11-14 23:13:17 INFO     Connected to MQTT broker.
+2021-11-14 23:13:30 INFO     Starting Deutsch trainer.
+2021-11-14 23:14:05 INFO     Completed Deutsch with 10 points in 32s
+2021-11-14 23:14:05 INFO     Set time left: +1
+2021-11-14 23:14:05 INFO     Added 60.0s for 10 points.
+2021-11-14 23:14:06 INFO     New quiz result added: {'points': 10, 'time': 32, 'correct': 1, 'questions': 3, 'name': 'Deutsch', 'earned': 1, 'percentage': 33, 'timestamp': '2021-11-14 23:14:05.412198'}. History contains 7 records now
+2021-11-14 23:29:11 INFO     Starting training session.
+2021-11-14 23:29:12 INFO     Connected to MQTT broker.
+2021-11-14 23:29:20 INFO     Starting Geografie trainer.
+2021-11-14 23:29:53 INFO     Completed Geografie with 63 points in 30s
+2021-11-14 23:29:53 INFO     Set time left: +6
+2021-11-14 23:29:53 INFO     Added 378.0s for 63 points.
+2021-11-14 23:30:53 INFO     Starting training session.
+2021-11-14 23:30:53 INFO     Connected to MQTT broker.
+2021-11-14 23:31:26 INFO     Starting Einmaleins trainer.
+2021-11-14 23:31:46 INFO     Completed Einmaleins with 52 points in 28s
+2021-11-14 23:31:46 INFO     Set time left: +5
+2021-11-14 23:31:46 INFO     Added 312.0s for 52 points.
+2021-11-14 23:31:47 INFO     New quiz result added: {'points': 52, 'time': 18, 'correct': 10, 'questions': 12, 'name': 'Einmaleins', 'earned_time': 300, 'earn_vs_effort': 16.67, 'percentage': 83, 'timestamp': '2021-11-14 23:31:46'}. History contains 1 records now
+2021-11-14 23:36:39 INFO     Starting training session.
+2021-11-14 23:36:40 INFO     Connected to MQTT broker.
+2021-11-14 23:36:44 INFO     Starting Current English trainer.
+2021-11-14 23:37:16 INFO     Completed Current English with 50 points in 28s
+2021-11-14 23:37:16 INFO     Set time left: +5
+2021-11-14 23:37:16 INFO     Added 300.0s for 50 points.
+2021-11-14 23:37:17 INFO     New quiz result added: {'points': 50, 'time': 0.5, 'correct': 5, 'questions': 6, 'name': 'Current English', 'earned_time': 5, 'earn_vs_effort': 10.0, 'percentage': 83, 'timestamp': '2021-11-14 23:37'}. History contains 2 records now
+2021-11-14 23:38:19 INFO     Starting training session.
+2021-11-14 23:38:19 INFO     Connected to MQTT broker.

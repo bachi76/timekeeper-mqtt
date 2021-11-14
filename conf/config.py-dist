@@ -11,6 +11,7 @@ topic_command = "timekpr/command"
 topic_log = "timekpr/log"
 topic_spent = "timekpr/spent"
 topic_left = "timekpr/left"
+topic_results = "timekpr/results"
 
 max_retries = 5
 

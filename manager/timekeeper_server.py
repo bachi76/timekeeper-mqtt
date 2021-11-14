@@ -3,18 +3,20 @@ This is the new server that will manage time and commands. It does no longer req
 the timekpr linux application.
 """
 import datetime
+import json
 import os
 import subprocess
 import logging
 import time
 import traceback
 import sys
-
+import pandas as pd
 import paho.mqtt.client as client
 
 # Run from project root folder with ' python3 -m manager.timekpr-mqtt-subscriber'
 
 import conf.config as cfg
+from trainer import history
 
 
 class Timekpr(object):
@@ -99,9 +101,29 @@ def set_time_left(mode, time_requested):
 def on_connect(mqttc, obj, flags, rc):
 	logger.info("Connected to MQTT broker.")
 	mqttc.subscribe(cfg.topic_command, 2)
+	mqttc.subscribe(cfg.topic_results, 2)
 
 
 def on_message(mqttc, obj, msg):
+	if msg.topic == cfg.topic_command:
+		on_command(msg)
+
+	if msg.topic == cfg.topic_results:
+		on_result(msg)
+
+
+def on_result(msg):
+	payload = msg.payload.decode('ascii')
+	logger.debug("Received: " + msg.topic + ": " + payload)
+
+	try:
+		data = json.loads(payload)
+		history.add(data)
+	except:
+		logger.error(f"Error decoding result json payload: {payload}")
+
+
+def on_command(msg):
 	try:
 		payload = msg.payload.decode('ascii')
 		logger.debug("Received: " + msg.topic + ": " + payload)
@@ -147,6 +169,7 @@ timekpr = Timekpr()
 logger = logging.getLogger("Server")
 
 logger.info("Starting timekpr-mqtt...")
+
 
 mqttc = client.Client()
 mqttc.on_message = on_message

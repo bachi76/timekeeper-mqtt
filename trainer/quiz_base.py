@@ -1,7 +1,7 @@
 import logging
 import logging as log
 import pickle
-
+from trainer.result import Result
 from trainer.stats import Stats
 
 
@@ -10,6 +10,7 @@ class QuizBase:
 		self.name = ''
 		self.key = key
 		self.desc = ''
+
 		self.stats = Stats()
 		self.logger = logging.getLogger(self.key)
 		self.data_file = "trainer/data/" + self.key + ".pickle"
@@ -18,9 +19,10 @@ class QuizBase:
 		self.persisted = ['stats']
 
 
-	def run(self):
+	def run(self) -> Result:
 		""" Entry point, overwrite in subclasses"""
 		log.debug('Superclass run')
+		return None
 
 
 	def load(self):
