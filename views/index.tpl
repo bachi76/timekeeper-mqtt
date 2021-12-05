@@ -12,8 +12,11 @@
   <h2>Quiz Stats</h2>
   {{report_quiz}}
 
-  <!--<h2>Quiz History</h2>
-  {{report_history}}-->
+  <h2>Quiz History</h2>
+  {{report_history}}
+
+  <h2>Daily stats</h2>
+  {{report_daily}}
 
 </body>
 </html>

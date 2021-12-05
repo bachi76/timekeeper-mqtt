@@ -1,6 +1,8 @@
+import dateutil
 from bottle import route, run, template
 import os
 from pathlib import Path
+import pandas as pd
 
 # See https://github.com/sbi-rviot/ph_table
 from pretty_html_table import build_table
@@ -16,13 +18,40 @@ Note that the config file should either contain only non-sensitive data and/or b
 @route('/')
 def index():
     df = history.get_dataframe()
-    report_history = build_table(df, 'blue_light')
-    report_quiz = build_table(df, 'red_light')
+    df['timestamp'] = df['timestamp'].apply(dateutil.parser.parse)
+    df['count'] = 1
+
+    df_history = df[['timestamp', 'name', 'percentage', 'questions', 'correct', 'time', 'earned_time', 'earn_vs_effort']].tail(20)[::-1]
+
+    df_summary = df.groupby('name', as_index=False).aggregate({
+        'name': 'first',
+        'count': 'sum',
+        'percentage': 'mean',
+        'time': 'mean',
+        'earned_time': 'mean',
+        'earn_vs_effort': 'mean'
+    })
+
+    df_daily = df.groupby(pd.Grouper(key='timestamp', freq='D')).aggregate({
+        'count': 'sum',
+        'percentage': 'mean',
+        'time': 'sum',
+        'earned_time': 'sum',
+        'earn_vs_effort': 'mean'
+    })
+    df_daily['date'] = df_daily.index
+    df_daily = df_daily[['date', 'count', 'time', 'earned_time', 'earn_vs_effort']][::-1]
+
+    report_history = build_table(df_history, 'blue_light')
+    report_quiz = build_table(df_summary, 'red_light')
+    report_daily = build_table(df_daily, 'green_light')
+
     return template(
         'index',
         template_settings={'noescape': True},
         report_quiz=report_quiz,
-        report_history=report_history
+        report_history=report_history,
+        report_daily=report_daily
     )
 
 
