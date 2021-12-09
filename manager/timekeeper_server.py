@@ -146,6 +146,7 @@ def on_command(msg):
 
 		# Example msg: "tick"
 		if str(cmd[0]) == 'tick':
+			logger.info("Tick received")
 			timekpr.tick = True
 
 
