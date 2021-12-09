@@ -12,6 +12,7 @@ import traceback
 import paho.mqtt.client as client
 import os
 import logging
+import socket
 
 import conf.config as cfg
 from device import device
@@ -22,10 +23,20 @@ dir_path = os.path.dirname(os.path.realpath(__file__))
 last_signal_from_server: datetime.datetime = datetime.datetime.now()
 status_time_left = -99
 
+client_id = socket.gethostname()
+client_topic = f'{cfg.topic_clients}/{client_id}'
+
+
+def client_msg(msg):
+    """ Send msg to the timekpr/clients/my-id/ topic"""
+    mqttc.publish(client_topic, msg)
+
 
 def on_connect(mqttc, obj, flags, rc):
     mqttc.subscribe(cfg.topic_left, 0)
     mqttc.subscribe(cfg.topic_log, 0)
+
+    client_msg("Connected")
 
 
 def on_message(mqttc, obj, msg):
@@ -59,7 +70,8 @@ success = False
 tries = 3
 for t in range(tries):
     try:
-        mqttc = client.Client()
+        mqttc = client.Client(client_id=client_id)
+        mqttc.will_set(client_topic, "Disconnected", qos=1, retain=True)
         mqttc.on_message = on_message
         mqttc.on_connect = on_connect
         mqttc.on_subscribe = on_subscribe
@@ -106,6 +118,7 @@ try:
             if status_time_left < 1 and status_time_left != -99:
                 delay = 30
                 device.notify('Die Zeit ist abgelaufen!', f'Du wirst in {delay}s ausgeloggt.', delay - 5)
+                client_msg("Logout (time over)")
                 device.logout(delay)
 
             # Check if the server is online and log out if it is not
@@ -115,6 +128,7 @@ try:
 
             if last_signal >= 3:
                 device.notify('Keine Verbindung zum Timekeeper', 'Logout in 30 Sekunden...', 30)
+                client_msg("Logout (conn. loss)")
                 device.logout(30)
 
             # Rinse and repeat every minute
@@ -126,5 +140,7 @@ try:
 
 except Exception as e:
     logging.error(traceback.format_exc())
+    client_msg("Error")
     mqttc.loop_stop()
+
 # logout(10)
