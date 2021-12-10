@@ -28,8 +28,8 @@ client_topic = f'{cfg.topic_clients}/{client_id}'
 
 
 def client_msg(msg):
-    """ Send msg to the timekpr/clients/my-id/ topic"""
-    mqttc.publish(client_topic, msg)
+    """ Send a (retained) msg to the timekpr/clients/my-id/ topic"""
+    mqttc.publish(client_topic, msg, retain=True, qos=1)
 
 
 def on_connect(mqttc, obj, flags, rc):
