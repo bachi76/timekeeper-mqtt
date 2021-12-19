@@ -26,8 +26,8 @@ class Trainer(TrainerGsheetBase):
 		self.questions_url = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQPxx1BTgxXKdHqqrTRPXrkYbmmO3CAtpHa_TFBJf0ipJVuWadsx2oTZkRYFrP8klwZzny6wfEGktAr/pub?gid=342004443&single=true&output=tsv"
 
 		self.questions_per_set = 3
-		self.points_per_full_answer = 60
-		self.points_per_half_answer = 30
+		self.points_per_full_answer = 80
+		self.points_per_half_answer = 40
 
 
 	def on_before_question(self, question, answer, params):
