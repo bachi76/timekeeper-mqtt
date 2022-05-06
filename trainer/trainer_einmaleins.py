@@ -17,7 +17,7 @@ class Trainer (QuizBase):
 		self.name = "Einmaleins"
 		self.desc = "Schöne ganze Reihen"
 
-		self.series = [3, 4, 6, 7, 8, 9, 11, 12]
+		self.series = [3, 4, 6, 7, 8, 9, 11, 12, 15, 25]
 		self.up_to = 12
 		self.random = False
 		self.error_penalty = 5

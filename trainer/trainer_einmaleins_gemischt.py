@@ -20,7 +20,7 @@ class Trainer (QuizBase):
 		self.num_calcs = 10
 
 		# a and b of a x b
-		self.series = [3, 4, 6, 7, 8, 9, 11, 12]
+		self.series = [3, 4, 6, 7, 8, 9, 11, 12, 15, 25, 50]
 		self.up_to = 12
 
 		# Points = max_time - actual_time

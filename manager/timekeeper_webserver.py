@@ -7,7 +7,11 @@ import pandas as pd
 # See https://github.com/sbi-rviot/ph_table
 from pretty_html_table import build_table
 
+# Needed for sentry remote error logging
+import conf.config as cfg
+
 from trainer import history
+
 
 """
 A supporting webserver that will serve the config to other client, possibly more in the future.
