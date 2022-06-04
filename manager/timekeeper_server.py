@@ -68,8 +68,9 @@ class Timekpr(object):
 		"""
 		Periodically persist state to protect against malicious reboots :)
 		"""
-		pickle.dump(self, open(Timekpr.pickle_path, "wb+"))
-		logger.info("Persisted timekpr")
+		with open(Timekpr.pickle_path, "wb+") as handle:
+			pickle.dump(self, handle)
+			logger.info("Persisted timekpr")
 
 
 	@staticmethod
