@@ -4,22 +4,23 @@ the timekpr linux application.
 """
 import datetime
 import json
-import os
-import subprocess
 import logging
+import pickle
 import time
 import traceback
-import sys
-import pandas as pd
-import paho.mqtt.client as client
 
-# Run from project root folder with ' python3 -m manager.timekpr-mqtt-subscriber'
+import paho.mqtt.client as client
 
 import conf.config as cfg
 from trainer import history
 
 
+# Run from project root folder with ' python3 -m manager.timekpr-mqtt-subscriber'
+
+
 class Timekpr(object):
+	pickle_path = "manager/data/timekpr.pickle"
+
 	def __init__(self):
 		self.log = None
 		self.time = cfg.free_mins_per_day
@@ -29,7 +30,7 @@ class Timekpr(object):
 
 		# Multiple devices in parallel are allowed and counted as one.
 		# If one client sets this to True during a given minute, the end-of-minute bookkeeping
-		# will substract that minute and set to False again.
+		# will subtract that minute and set to False again.
 		self.tick = False
 
 		self.update()
@@ -48,6 +49,8 @@ class Timekpr(object):
 			if self.time == 0: # send only once
 				logger.info(f'Time used up! ({self.spent}m used)')
 
+			self.persist()
+
 		# Reset stats at the beginning of a new day
 		if self.date.day != datetime.datetime.today().day:
 			logger.info(f'Today totals: spent: {self.spent}m, points: {self.points}, left: {self.time}m')
@@ -57,6 +60,36 @@ class Timekpr(object):
 			self.time = cfg.free_mins_per_day
 			self.spent = 0
 			self.points = 0
+
+			self.persist()
+
+
+	def persist(self):
+		"""
+		Periodically persist state to protect against malicious reboots :)
+		"""
+		pickle.dump(self, open(Timekpr.pickle_path, "wb+"))
+		logger.info("Persisted timekpr")
+
+
+	@staticmethod
+	def get_instance():
+		"""
+		If there is a persisted instance from today, reload that one, otherwise instantiate a new one.
+		Kids find out about rebooting servers..
+		"""
+		try:
+			timekpr = pickle.load(open(Timekpr.pickle_path, "rb"))
+
+			if timekpr.date.day == datetime.datetime.today().day:
+				logger.warning(f"Found an existing timekpr instance from today, using this one. {timekpr.spent} mins used / {timekpr.time} mins left today.")
+				return timekpr
+			else:
+				return Timekpr()
+
+		except Exception:
+			logger.warning("No valid previous Timekpr pickle data found.")
+			return Timekpr()
 
 
 def publish_stats():
@@ -95,6 +128,8 @@ def set_time_left(mode, time_requested):
 		mqttc.publish(cfg.topic_log, "OVER!")
 
 	publish_stats()
+	timekpr.persist()
+
 	return True
 
 
@@ -166,11 +201,11 @@ def on_log(mqttc, obj, level, string):
 	logger.debug(string)
 
 
-timekpr = Timekpr()
 logger = logging.getLogger("Server")
-
 logger.info("Starting timekpr-mqtt...")
 
+# Restore today's previous stats or get a new instance
+timekpr = Timekpr.get_instance()
 
 mqttc = client.Client()
 mqttc.on_message = on_message
