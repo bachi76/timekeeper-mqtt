@@ -22,6 +22,6 @@ class Trainer(TrainerGsheetBase):
 		# Google sheet: https://docs.google.com/spreadsheets/d/14C7Dj1O_VoCZTT_Znpylicgauvhi9EiHyRfn7HyETUQ/edit#gid=508473500
 		self.questions_url = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRy2bwDvhaGCzlmOkQUAmEQq4Wu4YMzI2v-trlEE8vbIio1AIV00y-ow3R6Ke9e1rvXumFGRjo6i4ex/pub?gid=508473500&single=true&output=tsv"
 
-		self.questions_per_set = 6
-		self.points_per_full_answer = 10
-		self.points_per_half_answer = 5
+		self.questions_per_set = self.get_config('questions_per_set', 6)
+		self.points_per_full_answer = self.get_config('points_per_full_answer', 10)
+		self.points_per_half_answer = self.get_config('points_per_half_answer', 5)

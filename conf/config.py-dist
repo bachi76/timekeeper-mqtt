@@ -22,6 +22,9 @@ free_mins_per_day = 1 * 60
 # Max. time/day that can be earned/added, after that do not allow any more time increases
 max_mins_day = 2 * 60
 
+# Online Config Overrides Gsheet URL
+config_gsheet_url = ''
+
 # Active trainer modules
 trainers = ['einmaleins', 'einmaleins_gemischt', 'english', 'deutsch', 'geografie']
 

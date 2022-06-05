@@ -1,11 +1,18 @@
 import logging
 import logging as log
 import pickle
+
+import numpy
+import pandas as pd
+
 from trainer.result import Result
 from trainer.stats import Stats
-
+import conf.config as cfg
 
 class QuizBase:
+
+	pd_gsheet_config = None
+
 	def __init__(self, key):
 		self.name = ''
 		self.key = key
@@ -53,6 +60,24 @@ class QuizBase:
 			self.logger.error("Could not persist to " + self.data_file, e, stack_info=True)
 
 
+	def get_config(self, key, default):
+		""" Get a config value from the config gsheet for this quiz, or return the default if not present """
+		df = QuizBase.pd_gsheet_config
+		if df is not None and self.name in df and key in df[self.name]:
+			val = df[self.name][key]
+
+			# Return float or int, not numpy.float64
+			if isinstance(val, numpy.float64):
+				val = float(val)
+				if val.is_integer():
+					val = int(val)
+
+			return val
+
+		else:
+			return default
+
+
 	def on_persist(self):
 		"""Called before persisting data"""
 		pass
@@ -61,3 +86,13 @@ class QuizBase:
 	def on_load(self):
 		"""Called after persisted data was loaded"""
 		pass
+
+
+# Load the trainer config gsheet. Only once per session.
+if cfg.config_gsheet_url:
+	try:
+		QuizBase.pd_gsheet_config = pd.read_csv(cfg.config_gsheet_url, sep="\t", index_col=0)
+		logging.getLogger().info("Loaded gsheet remote config")
+
+	except Exception as e:
+		logging.getLogger().error("Error loading remote gsheet config", exc_info=e)

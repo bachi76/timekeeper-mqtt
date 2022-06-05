@@ -25,9 +25,9 @@ class Trainer(TrainerGsheetBase):
 		# Question TEST sheet
 		self.questions_url = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQPxx1BTgxXKdHqqrTRPXrkYbmmO3CAtpHa_TFBJf0ipJVuWadsx2oTZkRYFrP8klwZzny6wfEGktAr/pub?gid=342004443&single=true&output=tsv"
 
-		self.questions_per_set = 3
-		self.points_per_full_answer = 30
-		self.points_per_half_answer = 15
+		self.questions_per_set = self.get_config('questions_per_set', 3)
+		self.points_per_full_answer = self.get_config('points_per_full_answer', 30)
+		self.points_per_half_answer = self.get_config('points_per_half_answer', 15)
 
 
 	def on_before_question(self, question, answer, params):

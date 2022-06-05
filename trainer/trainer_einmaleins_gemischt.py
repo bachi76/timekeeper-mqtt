@@ -17,17 +17,17 @@ class Trainer (QuizBase):
 		self.desc = "Alles wild durcheinander"
 
 		# Calcs per round
-		self.num_calcs = 10
+		self.num_calcs = self.get_config('num_calcs', 10)
 
 		# a and b of a x b
 		self.series = [3, 4, 6, 7, 8, 9, 11, 12, 15, 25, 50]
 		self.up_to = 12
 
 		# Points = max_time - actual_time
-		self.points_max_time = 12
+		self.points_max_time = self.get_config('points_max_time', 12)
 
 		# Penalty seconds for wrong answers
-		self.error_penalty = 4
+		self.error_penalty = self.get_config('error_penalty', 4)
 
 		self.balancer = Balance()
 		self.persisted.append('balancer')
