@@ -29,17 +29,20 @@ Clone this repo:
 
 Create a virtual env (Linux):
 ```
-python3 -m venv
+python3 -m venv venv
 source venv/bin/activate
 ```
 
 Install the requirements:
 
-`pip3 install -r requirements.txt`
+```
+pip3 install wheel
+pip3 install -r requirements.txt
+```
 
 In `./conf`, rename `config.py-dist` to `config.py` and adjust to your needs
 
-Ensure the user has write permissions on the application folder (at least to ./logs and ./trainer/data).
+Ensure the user has write permissions on the application folder (at least to ./logs, ./trainer/data and ./manager/data).
 
 
 ### Server
