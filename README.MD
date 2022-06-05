@@ -57,7 +57,7 @@ Poorman's service, example from a Raspberry Pi:
 ```
 Or configure it as a real system service.
 
-If you get a numpy error, do
+If you get a numpy error (on RPi), do
 ```sudo apt-get install libatlas-base-dev```
 (see https://github.com/numpy/numpy/issues/11110)
 

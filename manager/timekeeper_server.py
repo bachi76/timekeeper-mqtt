@@ -17,9 +17,8 @@ from trainer import history
 
 # Run from project root folder with ' python3 -m manager.timekpr-mqtt-subscriber'
 
-
 class Timekpr(object):
-	pickle_path = "manager/data/timekpr.pickle"
+	pickle_path = "manager/data/timekpr.json"
 
 	def __init__(self):
 		self.log = None
@@ -34,6 +33,16 @@ class Timekpr(object):
 		self.tick = False
 
 		self.update()
+
+
+	# Note: Pickling in a paho handler blocks (bug), thus we use a custom serialisation
+	def __getstate__(self):
+		return {
+			'time': self.time,
+			'spent': self.spent,
+			'points': self.points,
+			'date': self.date
+		}
 
 
 	# Must be called every minute
@@ -64,37 +73,43 @@ class Timekpr(object):
 			self.persist()
 
 
-	def persist(self):
-		"""
-		Periodically persist state to protect against malicious reboots :)
-		"""
-		try:
-			with open(Timekpr.pickle_path, "wb+") as handle:
-				pickle.dump(self, handle)
-				logger.info("Persisted timekpr")
-
-		except Exception (e):
-			logger.error('Error while trying to persist timekpr class!', exc_info=e)
-
-
 	@staticmethod
 	def get_instance():
 		"""
 		If there is a persisted instance from today, reload that one, otherwise instantiate a new one.
 		Kids find out about rebooting servers..
 		"""
+		timekpr = Timekpr()
+
 		try:
-			timekpr = pickle.load(open(Timekpr.pickle_path, "rb"))
+			with open(Timekpr.pickle_path, "r") as handle:
+				attribs = json.load(handle)
 
-			if timekpr.date.day == datetime.datetime.today().day:
+			attribs['date'] = datetime.datetime.fromisoformat(attribs['date'])
+
+			if attribs['date'].day == datetime.datetime.today().day:
+				for key, value in attribs.items():
+					setattr(timekpr, key, value)
 				logger.warning(f"Found an existing timekpr instance from today, using this one. {timekpr.spent} mins used / {timekpr.time} mins left today.")
-				return timekpr
-			else:
-				return Timekpr()
 
-		except Exception:
-			logger.warning("No valid previous Timekpr pickle data found.")
-			return Timekpr()
+		except Exception as e:
+			logger.warning("No valid previous Timekpr pickle data found.", exc_info=e)
+
+		finally:
+			return timekpr
+
+
+	def persist(self):
+		"""
+		Periodically persist state to protect against malicious reboots :)
+		"""
+		try:
+			with open(self.pickle_path, "w") as handle:
+				json.dump(timekpr.__getstate__(), handle, default=str)
+				logger.info("Persisted timekpr")
+
+		except Exception as e:
+			logger.error('Error while trying to persist timekpr class!', exc_info=e)
 
 
 def publish_stats():
