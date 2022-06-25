@@ -21,7 +21,7 @@ By default, the (non-ssl) port 1883 is used for communication and needs to be en
 
 ### Application
 
-Install Python on your system if needed
+Install Python on your system if needed. Windows note: Install python to c:\, not the user dir.
 
 Clone this repo: 
 
@@ -39,6 +39,8 @@ Install the requirements:
 pip3 install wheel
 pip3 install -r requirements.txt
 ```
+Windows note: Run this from an admin console / powershell, otherwise pip will install them in your personal folder
+(bad when running as service).
 
 In `./conf`, rename `config.py-dist` to `config.py` and adjust to your needs
 
@@ -85,6 +87,10 @@ Create a "Scheduled Task" that will run the script on user logon. Use pythonw.ex
 
 Note: The trigger is the user's logon and it runs as this user. A tech-savy kid will be able to locate the client in the Task Manager and kill it.
 I'll happily accept tested PRs that use a better method.
+
+##### Run as Windows Service
+Use the nssm (https://nssm.cc/). Start it with `nssm install`, then configure application=python.exe, working dir=timekeeper
+folder, arguments=timekpr-client-starter.py. Create an empty log file in logs/ and send stdout and stderr to that file.
 
 
 ## Access via MQTT
