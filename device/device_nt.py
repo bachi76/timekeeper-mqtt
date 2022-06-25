@@ -25,7 +25,8 @@ def user_is_active(username: str) -> bool:
 	# TODO: Is psutils really crossplatform? Then fetch the user like on linux
 	# For win, this is it! https://stackoverflow.com/questions/71854201/is-there-a-way-could-i-use-python-to-check-if-a-specific-user-is-logged-in-to-a
 
-	out = subprocess.getoutput('query user')
+	# Windows Home is missing the query.exe, so we add the underlying quser.exe and call it directly.
+	out = subprocess.getoutput('win-bins\\quser.exe')
 	if cfg.user.lower() in out:
 		logging.debug(f'{cfg.user} is logged in')
 		return True
