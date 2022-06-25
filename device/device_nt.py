@@ -1,5 +1,6 @@
 import logging
 import os
+import subprocess
 import time
 
 import conf.config as cfg
@@ -21,16 +22,18 @@ def logout(timer):
 
 
 def user_is_active(username: str) -> bool:
-	# TODO: Check for the actual user name also - maybe this? https://stackoverflow.com/questions/23498307/python-find-current-or-last-logged-on-user/23498954
 	# TODO: Is psutils really crossplatform? Then fetch the user like on linux
+	# For win, this is it! https://stackoverflow.com/questions/71854201/is-there-a-way-could-i-use-python-to-check-if-a-specific-user-is-logged-in-to-a
 
-	user32 = ctypes.windll.User32
-	if user32.GetForegroundWindow() % 10 == 0:
-		print('Locked')
-		return False
-	else:
-		print('Unlocked')
+	out = subprocess.getoutput('query user')
+	if cfg.user.lower() in out:
+		logging.debug(f'{cfg.user} is logged in')
 		return True
+	else:
+		logging.debug(f'{cfg.user} is logged out')
+		return False
+
+
 
 	# From https://stackoverflow.com/a/57258754
 
