@@ -135,7 +135,7 @@ if __name__ == '__main__':
 			continue
 
 		# Stop if time used + left is nearing (10m earlier) the daily max.
-		if timekpr.spent + timekpr.time + 10 >= cfg.max_mins_day:
+		if timekpr.spent + timekpr.time + 10 >= cfg.max_mins_day and not admin_mode:
 			print("\n[green bold] Für heute ist es genug, Zeit für etwas anderes :-)[/green bold]\n")
 			time.sleep(3)
 			exit()
@@ -149,7 +149,7 @@ if __name__ == '__main__':
 			print(selected_trainer.balancer.data)
 			print()
 			Prompt.ask("Drücke <Enter> für Weiter")
-			continue
+			# continue
 
 		logger.info("Starting {} trainer.".format(selected_trainer.name))
 		console = Console()
@@ -189,13 +189,15 @@ if __name__ == '__main__':
 
 		with console.status("Gamezeit anpassen: +{} Minuten...".format(addtime)) as status:
 			timekpr.log = ''
-			mqttc.publish(cfg.topic_command, "points:{}".format(round(stats.points)), qos=2)
+			if not admin_mode:
+				mqttc.publish(cfg.topic_command, "points:{}".format(round(stats.points)), qos=2)
 			time.sleep(1)
 			print("gemacht!")
 
 		# Publish the results. The server part will store them.
 		result.earned(addtime)
-		mqttc.publish(cfg.topic_results, result.to_json(), qos=2)
+		if not admin_mode:
+			mqttc.publish(cfg.topic_results, result.to_json(), qos=2)
 
 		print()
 		Prompt.ask("Drücke <Enter> für Weiter")

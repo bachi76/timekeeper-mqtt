@@ -4,6 +4,8 @@ import pandas as pd
 
 from trainer.trainer_gsheet_base import TrainerGsheetBase
 from random import randint, randrange
+from fractions import Fraction
+
 import logging
 
 class Trainer(TrainerGsheetBase):
@@ -17,13 +19,12 @@ class Trainer(TrainerGsheetBase):
 		self.name = "Mathe+"
 		self.desc = "Die reale Welt berechnen."
 
-		# TODO: re.findall('[^0-9abc\+\/\-\*\.]+', '1+1/5*2yxas')
-
 		# Google sheet: https://docs.google.com/spreadsheets/d/1yBvLqBpEKY-BeLPukEQVJjYsb9cDKuvCiI41zuKbd7s/edit#gid=1187028488
-		#self.questions_url = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQPxx1BTgxXKdHqqrTRPXrkYbmmO3CAtpHa_TFBJf0ipJVuWadsx2oTZkRYFrP8klwZzny6wfEGktAr/pub?gid=1187028488&single=true&output=tsv"
-
-		# Question TEST sheet
+		# Question sheet
 		self.questions_url = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQPxx1BTgxXKdHqqrTRPXrkYbmmO3CAtpHa_TFBJf0ipJVuWadsx2oTZkRYFrP8klwZzny6wfEGktAr/pub?gid=342004443&single=true&output=tsv"
+
+		# TEST SHEET, DO NOT DEPLOY
+		# self.questions_url = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQPxx1BTgxXKdHqqrTRPXrkYbmmO3CAtpHa_TFBJf0ipJVuWadsx2oTZkRYFrP8klwZzny6wfEGktAr/pub?gid=820404273&single=true&output=tsv"
 
 		self.questions_per_set = self.get_config('questions_per_set', 3)
 		self.points_per_full_answer = self.get_config('points_per_full_answer', 30)
@@ -44,12 +45,16 @@ class Trainer(TrainerGsheetBase):
 
 				# Replace the variable names in question and answer
 				question = question.replace('{' + params.index[i] + '}', str(params[i]))
-				answer = answer.replace(params.index[i], str(params[i]))
+				answer = answer.replace('{' + params.index[i] + '}', str(params[i]))
 
 			# Parse the result
 			# FIXME: Sanity check!
-			answer = str(int(eval(answer)))
+			answer = str(eval(answer))
+			# 456.0 -> 456
+			if answer.endswith('.0'):
+				answer = answer.replace('.0', '')
 
+			# print(answer)
 			return question, answer
 
 		except Exception as ex:
@@ -58,6 +63,7 @@ class Trainer(TrainerGsheetBase):
 
 """ Test run """
 if __name__ == '__main__':
+
 
 	t = Trainer()
 	t.load_data()
