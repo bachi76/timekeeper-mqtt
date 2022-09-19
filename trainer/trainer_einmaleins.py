@@ -15,9 +15,11 @@ class Trainer (QuizBase):
 		super(Trainer, self).__init__("Einmaleins")
 
 		self.name = "Einmaleins"
-		self.desc = "Schöne ganze Reihen"
+		self.desc = "Schöne ganze GROSSE Reihen"
 
-		self.series = [3, 4, 6, 7, 8, 9, 11, 12, 15, 25]
+		# self.series = [3, 4, 6, 7, 8, 9, 11, 12, 15, 25]
+		self.series = [7, 8, 9, 12, 13, 14, 15, 16, 17, 18, 19]
+
 		self.up_to = 12
 		self.random = False
 		self.error_penalty = 5
