@@ -32,14 +32,14 @@ def client_msg(msg):
     mqttc.publish(client_topic, msg, retain=True, qos=1)
 
 
-def on_connect(mqttc, obj, flags, rc):
+def on_connect(mqttc: client.Client, obj, flags, rc):
     mqttc.subscribe(cfg.topic_left, 0)
     mqttc.subscribe(cfg.topic_log, 0)
 
     client_msg("Connected")
 
 
-def on_message(mqttc, obj, msg):
+def on_message(mqttc: client.Client, obj, msg):
     global last_signal_from_server, status_time_left
 
     payload = msg.payload.decode('ascii')
@@ -55,11 +55,11 @@ def on_message(mqttc, obj, msg):
         last_signal_from_server = datetime.datetime.now()
 
 
-def on_subscribe(mqttc, obj, mid, granted_qos):
+def on_subscribe(mqttc: client.Client, obj, mid, granted_qos):
     pass
 
 
-def on_log(mqttc, obj, level, string):
+def on_log(mqttc: client.Client, obj, level, string):
     logging.debug(string)
 
 
@@ -103,7 +103,7 @@ try:
         if device.user_is_active(cfg.user):
 
             # Send out ticks if the device is actively used.
-            mqttc.publish(cfg.topic_command, "tick")
+            mqttc.publish(cfg.topic_command, "tick", qos=1)
 
             if status_time_left == 10:
                 device.notify('Timekeeper', 'Es verbleiben noch 10 Minuten.', 30)

@@ -153,13 +153,13 @@ def set_time_left(mode, time_requested):
 	return True
 
 
-def on_connect(mqttc, obj, flags, rc):
+def on_connect(mqttc: client.Client, obj, flags, rc):
 	logger.info("Connected to MQTT broker.")
-	mqttc.subscribe(cfg.topic_command, 2)
-	mqttc.subscribe(cfg.topic_results, 2)
+	mqttc.subscribe(cfg.topic_command, qos=2)
+	mqttc.subscribe(cfg.topic_results, qos=2)
 
 
-def on_message(mqttc, obj, msg):
+def on_message(mqttc: client.Client, obj, msg):
 	if msg.topic == cfg.topic_command:
 		on_command(msg)
 
@@ -209,15 +209,16 @@ def on_command(msg):
 		logger.error(e, exc_info=True)
 
 
-def on_publish(mqttc, obj, mid):
+def on_publish(mqttc: client.Client, obj, mid):
 	pass
 
 
-def on_subscribe(mqttc, obj, mid, granted_qos):
+def on_subscribe(mqttc: client.Client, obj, mid, granted_qos):
 	#print("Subscribed: " + str(mid) + " " + str(granted_qos))
 	pass
 
-def on_log(mqttc, obj, level, string):
+
+def on_log(mqttc: client.Client, obj, level, string):
 	logger.debug(string)
 
 
