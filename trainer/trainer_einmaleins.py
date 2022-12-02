@@ -18,7 +18,7 @@ class Trainer (QuizBase):
 		self.desc = "Schöne ganze GROSSE Reihen"
 
 		# self.series = [3, 4, 6, 7, 8, 9, 11, 12, 15, 25]
-		self.series = [7, 8, 9, 12, 13, 14, 15, 16, 17, 18, 19]
+		self.series = [7, 9, 12, 13, 14, 15, 16, 17, 18, 19]
 
 		self.up_to = 12
 		self.random = False
@@ -58,7 +58,7 @@ class Trainer (QuizBase):
 		print("Fehler: {} -> +{}s".format(errors, penalty))
 		print("Zeit total: {}s".format(total))
 
-		points = max(80 - total, 0)  # Fixme machwasschlaues..
+		points = max(160 - total, 0)  # Fixme machwasschlaues.. War: 80 bei kleinen Reihen
 		s = Stat(total, points)
 		self.stats.add(s)
 		self.balancer.update(reihe, points)
