@@ -165,8 +165,13 @@ if __name__ == '__main__':
 		result = selected_trainer.run()
 		selected_trainer.persist()
 
-		# Count the completed quiz
-		balancer.update(selected_trainer.key, 1)
+		# Count the completed quiz - if the percentage is high enough
+		if result.percentage >= cfg.min_percentage_to_count_quiz:
+			balancer.update(selected_trainer.key, 1)
+		else:
+			logger.warning("Quiz not counted, because the percentage was too low: {}%".format(result.percentage))
+
+
 		try:
 			pickle.dump(balancer, open(balancer_path, "wb+"))
 		except Exception as e:
