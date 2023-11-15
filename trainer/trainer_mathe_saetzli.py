@@ -43,9 +43,9 @@ class Trainer(TrainerGsheetBase):
 				else:
 					params[i] = randint(1, 20)
 
-				# Replace the variable names in question and answer
-				question = question.replace('{' + params.index[i] + '}', str(params[i]))
-				answer = answer.replace('{' + params.index[i] + '}', str(params[i]))
+				# Replace the variable names in question and answer. Ensure string!
+				question = str(question).replace('{' + params.index[i] + '}', str(params[i]))
+				answer = str(answer).replace('{' + params.index[i] + '}', str(params[i]))
 
 			# Parse the result
 			# FIXME: Sanity check!
