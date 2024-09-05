@@ -14,7 +14,7 @@ from trainer.trainer_gsheet_base import TrainerGsheetBase
 
 class Trainer(TrainerGsheetBase):
 	def __init__(self):
-		super(Trainer, self).__init__("English")
+		super(Trainer, self).__init__("Latin")
 
 		self.name = "Latin"
 		self.desc = "Per aspera ad astra."
