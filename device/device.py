@@ -14,8 +14,11 @@ def user_is_active(username: str) -> bool:
 
 
 def notify(title: str = '', text: str = '', timeout: int = 10):
-	notification.notify(title=title, message=text, timeout=timeout)
-	logging.info(f'Notify: "{title}" "{text}"')
+	# notification.notify(title=title, message=text, timeout=timeout)
+	# logging.info(f'Notify: "{title}" "{text}"')
+
+	pass  # Boy doesn't like notifications...
+
 
 
 # Map OS-specific functions to their implementation
