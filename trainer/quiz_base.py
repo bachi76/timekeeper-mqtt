@@ -88,10 +88,19 @@ class QuizBase:
 		pass
 
 
+	def is_active(self):
+		"""Check if this quiz is active in the Google Sheets configuration"""
+		return self.get_config('active', True)  # Default to True if not configured
+
+
 # Load the trainer config gsheet. Only once per session.
 if cfg.config_gsheet_url:
 	try:
 		QuizBase.pd_gsheet_config = pd.read_csv(cfg.config_gsheet_url, sep="\t", index_col=0)
+		# Convert 'x' markers to boolean values for the 'active' row
+		if 'active' in QuizBase.pd_gsheet_config.index:
+			QuizBase.pd_gsheet_config.loc['active'] = QuizBase.pd_gsheet_config.loc['active'].map(lambda x: bool(x == 'x'))
+			
 		logging.getLogger().info("Loaded gsheet remote config")
 
 	except Exception as e:

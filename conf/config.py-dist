@@ -23,9 +23,15 @@ free_mins_per_day = 1 * 60
 max_mins_day = 2 * 60
 
 # Online Config Overrides Gsheet URL
-config_gsheet_url = ''
+# Example sheet structure (tab separated):
+#            | English | Deutsch | Geografie | Einmaleins |
+# active     | x      |         | x         | x          |
+# questions  | 6      | 3       | 5         | 10         |
+# points_full| 10     | 10      | 18        | 15         |
+# points_half| 5      | 5       | 9         | 8          |
+config_gsheet_url = ''  # Add your published Google Sheet TSV URL here
 
-# Active trainer modules
+# Available trainer modules - active status is controlled by Google Sheet if config_gsheet_url is set
 trainers = ['einmaleins', 'einmaleins_gemischt', 'english', 'deutsch', 'geografie']
 
 # Points needed per additional minute game time

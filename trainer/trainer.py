@@ -76,11 +76,17 @@ if __name__ == '__main__':
 	trainers = []
 	for t in cfg.trainers:
 		m = importlib.import_module("trainer.trainer_" + t)
-		trainers.append(m.Trainer())
+		trainer = m.Trainer()
+		if trainer.is_active():  # Only add active trainers
+			trainers.append(trainer)
+		else:
+			logger.info(f"Skipping inactive trainer: {trainer.name}")
 
 	# Add the trainer keys to the balancer
-	balancer.set([t.key for t in trainers], balance=True, balance_below_min=6) # was: 3
-	# FIXME: Create a balancer.set() which sets a give set from cfg, keeping amounts and balancing
+	if trainers:  # Only proceed if we have active trainers
+		balancer.set([t.key for t in trainers], balance=True, balance_below_min=6) # was: 3
+	else:
+		logger.warning("No active trainers found in configuration!")
 	# print("Quiz data:")
 	print(balancer.data)
 	# time.sleep(3)
