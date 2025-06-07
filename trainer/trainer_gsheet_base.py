@@ -84,6 +84,20 @@ class TrainerGsheetBase (QuizBase):
 		points = 0
 		correct = 0
 
+		# Ensure numeric config values are integers, as they may be loaded as strings from gsheet.
+		# If not, use sane defaults.
+		try:
+			self.questions_per_set = int(self.questions_per_set)
+			self.points_per_full_answer = int(self.points_per_full_answer)
+			self.points_per_half_answer = int(self.points_per_half_answer)
+			
+		except (ValueError, TypeError):
+			logging.error(f"Could not convert config values to integers for quiz {self.name}. Check your gsheet config.")
+			# Use sane defaults
+			self.questions_per_set = 6
+			self.points_per_full_answer = 15
+			self.points_per_half_answer = 8
+
 		# print("Scores so far:")
 		# print(self.balancer.data)
 		print()
