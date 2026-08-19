@@ -40,6 +40,33 @@ points_per_minute = 10
 # Max. distance allowed from most often to least often run quiz (to balance quizzes)
 max_quiz_distance = 3
 
+# ── Sleep-time quiz gating ──────────────────────────────────────────
+# When enabled, the trainer refuses to start a new quiz if
+#   now + banked_minutes >= sleep_time
+# (banked_minutes = timekpr.time, the minutes the kid has left).
+# Banked time can still be spent past sleep — only new quizzes are blocked.
+sleep_time_enabled = False
+
+# Base sleep time as "HH:MM" (24h). Quizzes are blocked when this time is
+# reached or passed, relative to the current clock time.
+sleep_time = "22:15"
+
+# Per-weekday overrides. Keys use Python datetime.weekday(): 0=Mon, 1=Tue, …, 6=Sun.
+# Set to None to disable the sleep gate for that day (no limit).
+sleep_time_overrides = {
+	4: None,   # Friday    — no limit
+	5: None,   # Saturday  — no limit
+}
+
+# Morning start: the earliest time quizzes are allowed again after sleep.
+# Between sleep_time and morning_start the gate stays active.
+# This prevents a "23:59 -> 00:01" rollover loophole.
+sleep_time_morning_start = "06:00"
+
+# Message shown when the kid tries to start a quiz during sleep time.
+# Shown in the trainer CLI (rich console, magenta bold).
+sleep_time_message = "Es ist zu spät für neue Quizze — schlaf gut! 🌙"
+
 # Import config to have the root logger configured
 dir_path = os.path.dirname(os.path.realpath(__file__))
 logging.basicConfig(

@@ -18,6 +18,7 @@ from trainer.balance import Balance
 from trainer.quiz_base import QuizBase
 from trainer.stats import Stat
 from trainer.result import Result
+from trainer.sleep_time import is_quiz_blocked
 
 balancer_path = "trainer/data/trainer_balancer.pickle"
 admin_mode = False
@@ -143,6 +144,13 @@ if __name__ == '__main__':
 		# Stop if time used + left is nearing (10m earlier) the daily max.
 		if timekpr.spent + timekpr.time + 10 >= cfg.max_mins_day and not admin_mode:
 			print("\n[green bold] Für heute ist es genug, Zeit für etwas anderes :-)[/green bold]\n")
+			time.sleep(3)
+			exit()
+
+		# Sleep-time gate: block new quizzes when now + banked_minutes >= sleep_time.
+		# Banked time can still be spent past sleep (no client/server changes).
+		if is_quiz_blocked(cfg, banked_minutes=timekpr.time) and not admin_mode:
+			print(f"\n[magenta bold] {cfg.sleep_time_message}[/magenta bold]\n")
 			time.sleep(3)
 			exit()
 
