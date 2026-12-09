@@ -5,7 +5,7 @@ from urllib import request
 # Note that this could be a security issue depending on your setup.
 
 # ADJUST to point to your local helper webserver - or remove if not needed.
-remote_url = 'http://rex.local:9999/config'
+remote_url = 'http://192.168.1.65:9999/config'
 local_file = 'conf/config.py'
 
 try:
