@@ -44,7 +44,7 @@ def is_quiz_blocked(cfg, now=None, banked_minutes=0):
 	  1. If now is in the sleep period [sleep_time, morning_start) -> blocked.
 	     This covers the evening after sleep and the overnight hours.
 	  2. Else (active period), if now + banked_minutes >= sleep_time -> blocked.
-	     the kid has so much banked time that a quiz would push past sleep.
+	     The kid has so much banked time that a quiz would push past sleep.
 
 	The sleep period wraps midnight when sleep_time > morning_start
 	(e.g. sleep 22:15, morning 06:00 -> blocked from 22:15 to 06:00).

@@ -17,7 +17,7 @@ can't earn more. This keeps the feature simple — no client or server changes.
 | Decision | Choice |
 |----------|--------|
 | Scope | Trainer only (quiz gating). No server or client changes. |
-| Banked time at sleep | Can be spent past sleep. the kid plays until minutes run out. |
+| Banked time at sleep | Can be spent past sleep. The kid plays until minutes run out. |
 | Overshoot | A quiz started before sleep time may run past sleep — that's OK. |
 | Config location | `conf/config.py` (distributed via webserver `/config` as today) |
 | KISS | One helper module, ~40 lines of logic. No new dependencies. |
@@ -55,7 +55,7 @@ sleep_time_morning_start = "06:00"
 
 # Message shown when the kid tries to start a quiz during sleep time.
 # Shown in the trainer CLI (rich console, magenta bold).
-sleep_time_message = "Es ist zu spät für neue Quizze — schlaf gut, the kid! 🌙"
+sleep_time_message = "Es ist zu spät für neue Quizze — schlaf gut! 🌙"
 ```
 
 ### Why `None` for "no limit"
@@ -116,7 +116,7 @@ def is_quiz_blocked(cfg, now=None, banked_minutes=0):
       1. If now is in the sleep period [sleep_time, morning_start) → blocked.
          This covers the evening after sleep and the overnight hours.
       2. Else (active period), if now + banked_minutes >= sleep_time → blocked.
-         the kid has so much banked time that a quiz would push past sleep.
+         The kid has so much banked time that a quiz would push past sleep.
 
     The sleep period wraps midnight when sleep_time > morning_start
     (e.g. sleep 22:15, morning 06:00 → blocked from 22:15 to 06:00).
@@ -227,7 +227,7 @@ trainer.py main()
   │
   ├─ Load balancer, import trainers
   ├─ Show menu
-  ├─ the kid picks a quiz
+  ├─ Kid picks a quiz
   │
   ├─ [EXISTING] max_mins_day check  ← line ~144
   ├─ [NEW]      sleep-time check    ← inserted right after
@@ -249,11 +249,11 @@ existing pattern.
 |----------|----------|
 | **Normal evening** (20:00, 30 min banked, sleep 22:15) | Not in sleep period. `now + banked = 20:30 < 22:15` → allowed. |
 | **Near threshold** (21:50, 30 min banked) | Not in sleep period. `now + banked = 22:20 >= 22:15` → blocked. |
-| **Past sleep, before morning** (23:30) | In sleep period → blocked. the kid spends banked time. |
+| **Past sleep, before morning** (23:30) | In sleep period → blocked. The kid spends banked time. |
 | **After morning** (06:30, 0 banked) | Not in sleep period. `now + banked = 06:30 < 22:15` → allowed. |
 | **Friday/Saturday** | `override = None` → gate disabled entirely. No limit. |
 | **Large banked time** (120 min, 20:00) | Not in sleep period. `now + banked = 22:00 < 22:15` → allowed. At 20:16 → `22:16 >= 22:15` → blocked. |
-| **Huge banked time** (975 min, 06:00) | Not in sleep period. `now + banked = 360 + 975 = 1335 = 22:15` → blocked. the kid must spend bank first. |
+| **Huge banked time** (975 min, 06:00) | Not in sleep period. `now + banked = 360 + 975 = 1335 = 22:15` → blocked. The kid must spend bank first. |
 | **Midnight rollover** (00:30, sleep was 22:15) | In sleep period (00:30 < 06:00) → blocked. Correct — it's still "night". |
 | **Unusual: sleep after midnight** (23:00, sleep 01:00, 0 banked) | Not in sleep period. `now >= morning (06:00)` → `sleep_target = 60 + 1440 = 1500`. `1380 + 0 = 1380 < 1500` → allowed. Correct — 2h before sleep. |
 | **Unusual: sleep after midnight, near** (00:30, sleep 01:00, 20 banked) | Not in sleep period (00:30 < 01:00). `now < morning` → `sleep_target = 60`. `30 + 20 = 50 < 60` → allowed. Correct — quiz + bank ends at 00:50, before 01:00 sleep. |
@@ -269,7 +269,7 @@ is purely a trainer-side check based on wall-clock time and the current `timekpr
 value (which the trainer already receives via MQTT). No server changes needed.
 
 MQTT commands (adding time, ticking, etc.) continue to work during sleep time —
-the gate only prevents **new quizzes** from starting. the kid can still receive
+the gate only prevents **new quizzes** from starting. The kid can still receive
 manually-added time and spend his banked minutes past sleep.
 
 ---
@@ -289,7 +289,7 @@ def _cfg(**overrides):
         sleep_time="22:15",
         sleep_time_overrides={4: None, 5: None},
         sleep_time_morning_start="06:00",
-        sleep_time_message="Es ist zu spät für neue Quizze — schlaf gut, the kid! 🌙",
+        sleep_time_message="Es ist zu spät für neue Quizze — schlaf gut! 🌙",
     )
     base.update(overrides)
     return SimpleNamespace(**base)
@@ -346,7 +346,7 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    A[the kid starts trainer] --> B{max_mins_day check}
+    A[Kid starts trainer] --> B{max_mins_day check}
     B -->|over cap| C[Exit: genug für heute]
     B -->|under cap| D{sleep-time gate}
     D -->|blocked| E[Exit: zu spät, schlaf gut]
