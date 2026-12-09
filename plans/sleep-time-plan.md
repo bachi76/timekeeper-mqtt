@@ -314,7 +314,7 @@ def _cfg(**overrides):
 
 ```mermaid
 flowchart LR
-    A[Develop on gepard] --> B[git push to bitbucket]
+    A[Develop on gepard] --> B[git push to GitHub]
     B --> C[SSH rex: git pull]
     C --> D[Update conf/config.py on rex]
     D --> E[Restart trainer — no server restart needed]
@@ -323,7 +323,7 @@ flowchart LR
 ### Steps
 
 1. **On gepard**: clone the repo (if not already), implement the changes.
-2. `git push` to bitbucket.
+2. `git push` to GitHub.
 3. **On rex**: `cd /home/bachi/timekeeper-mqtt && git pull`.
 4. Update `conf/config.py` on rex with the new sleep-time settings.
 5. Update `conf/config.py-dist` in the repo (for documentation/future deploys).

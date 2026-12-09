@@ -25,7 +25,7 @@ Install Python on your system if needed. Windows note: Install python to c:\, no
 
 Clone this repo: 
 
-`git clone git@bitbucket.org:bachi76/timekeeper-mqtt.git`
+`git clone git@github.com:bachi76/timekeeper-mqtt.git`
 
 Create a virtual env (Linux):
 ```
